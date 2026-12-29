@@ -369,7 +369,7 @@ details[open]>summary>.chev{transform:rotate(225deg) translate(-2px,-2px)}
 #post .pk-rh span{color:var(--gold)}
 #post .pk-hl{background:#fff;color:var(--blue);border-radius:99px;font-weight:700;min-height:44px;display:inline-flex;align-items:center}
 #post .pk-sum{font-size:16px}
-.pk{display:grid;grid-template-columns:1.1fr 1fr;gap:22px;margin-top:10px}
+.pk{display:grid;grid-template-columns:1.1fr 1fr;gap:22px;margin-top:10px}.pk.one{grid-template-columns:minmax(0,1fr)}#post .pk a.note{color:#ffffffc2}
 @media (max-width:760px){.pk{grid-template-columns:1fr;gap:16px}}
 .pk-sum{margin:0;padding-left:20px;display:grid;gap:6px;line-height:1.5}
 .pk-says{display:grid;gap:10px;align-content:start}
@@ -994,9 +994,9 @@ h2+.sub{margin-bottom:0}.ot4{font-size:15px;font-weight:500;color:var(--mute);ma
         <div class="zones"><span><i style="background:var(--ucl)"></i>챔피언스리그</span><span><i style="background:var(--warn)"></i>유로파리그</span><span><i style="background:var(--rel)"></i>강등권</span></div>
       </div>
       <div class="side-col" id="scol" data-show="all">
-        <div class="seg scseg" id="scseg" role="group" aria-label="득점 순위 구분"><button data-v="all" aria-pressed="true">리그 득점</button><button data-v="che" aria-pressed="false">첼시 득점</button></div>
+        <div class="seg scseg" id="scseg" role="group" aria-label="득점 순위 구분"><button data-v="all" aria-pressed="true">리그 득점</button><button data-v="che" aria-pressed="false" id="csc-b">첼시 득점</button></div>
         <div class="card sc-all"><h3>리그 득점 순위</h3><div class="sc" id="sc"></div></div>
-        <div class="card sc-che"><h3>첼시 리그 득점</h3><div class="sc che" id="csc"></div></div>
+        <div class="card sc-che"><h3 id="csc-h">첼시 리그 득점</h3><div class="sc che" id="csc"></div></div>
       </div>
     </div>
     <div class="card" id="trend-card" style="margin-top:20px"><h3 id="trend-h">순위 추이</h3><svg id="trend" role="img" aria-label="라운드별 순위 추이"></svg><p class="note" id="trend-note"></p></div>
@@ -1041,8 +1041,8 @@ h2+.sub{margin-bottom:0}.ot4{font-size:15px;font-weight:500;color:var(--mute);ma
 
 <section class="band" id="transfers" data-tab="last" data-sub="transfers" hidden>
   <div class="wrap">
-    <div class="sec-h"><div><h2>1월 이적시장</h2><p id="tf-sub"></p></div><div class="seg" id="tfseg" role="group" aria-label="이적 구분"><button data-f="all" aria-pressed="true">전체</button><button data-f="in" aria-pressed="false">영입</button><button data-f="out" aria-pressed="false">방출·잔류</button></div></div>
-    <div class="railh"><span class="tf-legend"><span><span class="xlv xlv4">공식</span> 구단 발표</span><span><span class="xlv xlv3">신뢰도 높음</span> 1티어 기자</span><span><span class="xlv xlv2">보도</span> 매체 보도</span><span><span class="xlv xlv1">루머</span> 약한 소문</span></span><div class="rbtn"><button data-rail="tfg" data-dir="-1" aria-label="이전 카드">‹</button><button data-rail="tfg" data-dir="1" aria-label="다음 카드">›</button></div></div>
+    <div class="sec-h"><div><h2 id="tf-h">1월 이적시장</h2><p id="tf-sub"></p></div><div class="seg" id="tfseg" role="group" aria-label="이적 구분"><button data-f="all" aria-pressed="true">전체</button><button data-f="in" aria-pressed="false">영입</button><button data-f="out" aria-pressed="false">방출·잔류</button></div></div>
+    <div class="railh"><span class="tf-legend" id="tf-lg"><span><span class="xlv xlv4">공식</span> 구단 발표</span><span><span class="xlv xlv3">신뢰도 높음</span> 1티어 기자</span><span><span class="xlv xlv2">보도</span> 매체 보도</span><span><span class="xlv xlv1">루머</span> 약한 소문</span></span><div class="rbtn"><button data-rail="tfg" data-dir="-1" aria-label="이전 카드">‹</button><button data-rail="tfg" data-dir="1" aria-label="다음 카드">›</button></div></div>
     <div class="rail trg" id="tfg"></div>
     <p class="note" id="tf-note"></p>
   </div>
@@ -1064,7 +1064,7 @@ h2+.sub{margin-bottom:0}.ot4{font-size:15px;font-weight:500;color:var(--mute);ma
 <script src="config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js" crossorigin="anonymous"></script>
 <script src="web.js?v=7d04a9a7"></script>
-<script>{const v=Date.now();document.write('<script src="core.js?v='+v+'"><\/script><script src="data.js?v='+v+'"><\/script><script src="hist/'+BM.me+'.js?v='+v+'"><\/script>')}</script>
+<script>{const v=Date.now();document.write('<script src="core.js?v='+v+'"><\/script><script src="data.js?v='+v+'"><\/script><script src="clubs.js?v='+v+'"><\/script><script src="hist/'+BM.me+'.js?v='+v+'"><\/script>')}</script>
 <script>
 {
 const D = window.DATA, T = D.teams;
@@ -1161,9 +1161,23 @@ if(OTHER){
     if(hs != null){ f.s = H ? [hs, as] : [as, hs]; f.d = ko.slice(0, 10); }
     return f; });
   D.fixtures = []; D.preview = vs ? {CHE: {injuries: vs.injuries, lineups: vs.lineups, ref: vs.ref, injAsOf: vs.injAsOf}} : {}; D.h2h = {}; D.notes = {}; D.cupFixtures = []; D.cheScorers = [];
-  D.squad = null; D.transfers = null;
+  D.squad = null; D.transfers = null; D.post = null;
 }
-const DET = OTHER ? {} : C?.details || {};
+/* clubs.js (written by fetch_clubs.py): players, injuries, line-ups, cups and every match report for all 20 clubs. Hand-checked Chelsea parts in data.js win. */
+const CL = window.CLUBS?.t?.[ME] ? window.CLUBS : null, CM = CL?.t[ME], josa = (w, a, b) => { const c = w.charCodeAt(w.length - 1); return w + (c >= 0xac00 && c <= 0xd7a3 && (c - 0xac00) % 28 ? a : b); };
+const clubMatch = (ha, opp) => CL?.m[ha === "H" ? `${ME}-${opp}` : `${opp}-${ME}`];
+const DET = {};
+if(CL){
+  for(const f of C?.fixtures || D.fixtures){ const m = f.s && clubMatch(f.ha, f.opp); if(!m) continue; const H = f.ha === "H";
+    DET[f.md] = {events: m.ev.map(e => ({...e, che: e.t === ME})), stats: Object.fromEntries(Object.entries(m.st).map(([k, [h, a]]) => [k, H ? {che: h, opp: a} : {che: a, opp: h}])), best: m.best}; }
+  if(OTHER){
+    for(const [c, ko] of Object.entries(CL.foreign)) T[c] = {ko, c: "#5b6474", t: "#ffffff", mgr: ""};
+    D.cupFixtures = (CM.cup || []).map(f => ({...f, venue: D.stadiums?.[f.ha === "H" ? ME : f.ha === "A" ? f.opp : ""]?.name || ""}));
+    if(CM.tr?.length) D.transfers = {items: CM.tr, asOf: CL.asOf.slice(0, 10), window: "이번 시즌 완료된 이적", note: "여름부터 지금까지 끝난 이적과 임대만 모았어요. 소문은 넣지 않아요."};
+  }
+  for(const x of [["ESPN 경기 기록", "https://www.espn.com/soccer/league/_/name/eng.1"], ["판타지 프리미어리그 선수 기록·부상", "https://fantasy.premierleague.com/"]]) if(!D.sources.some(y => y[1] === x[1])) D.sources.push(x);
+}
+if(!OTHER) Object.assign(DET, C?.details || {});
 if(C){
   D.table = C.table.map(r => r.slice(0,8));
   const old = Object.fromEntries(D.fixtures.map(f => [f.md, f]));
@@ -1203,6 +1217,13 @@ D.table.forEach((r,i) => { rank[r[0]] = i+1; row[r[0]] = {p:r[1],w:r[2],d:r[3],l
 
 /* chelsea results */
 const played = D.fixtures.filter(f => f.s);
+if(CL){
+  /* the league scorer list is checked by hand: when it has more goals for a player, every screen uses that number */
+  (D.scorers || []).forEach(([n, c, g]) => { const m = (CL.t[c]?.p || []).filter(p => n === p.k || n.endsWith(" " + p.k)); if(m.length === 1) m[0].g = Math.max(m[0].g, g); });
+  if(OTHER) D.cheScorers = CM.p.filter(p => p.g).sort((x, y) => y.g - x.g || x.min - y.min).map(p => [p.k, p.g]);
+  const f = played[played.length - 1], got = f && clubMatch(f.ha, f.opp);
+  if(got && !f.xi && CM.last){ f.xi = CM.last.xi; }
+  if(OTHER) D.squad = {md: got ? played.length : played.length - 1, src: "ESPN·판타지 프리미어리그", players: CM.p.map(p => ({...p, n: p.k}))}; }
 const res = f => f.s[0] > f.s[1] ? "W" : f.s[0] < f.s[1] ? "L" : "D";
 const KO = {W:"승",D:"무",L:"패"};
 const cheL5 = played.slice(-5).reverse().map(f => ({r:res(f), t:`${tname(f.opp)} ${f.ha==="H"?"홈":"원정"} ${f.s[0]}-${f.s[1]}`}));
@@ -1223,6 +1244,52 @@ const nx = upAll[0] && row[upAll[0].opp] ? upAll[0] : nxL;
 const oppL5 = o => (D.oppForm[o]?.last5 || []).map(g => { const r = g[2]>g[3]?"W":g[2]<g[3]?"L":"D"; return {r, t:`${tname(g[0])} ${g[1]==="H"?"홈":"원정"} ${g[2]}-${g[3]}`}; });
 const chips = a => a.length ? `<div class="form">${a.map(x => `<span class="f ${x.r}" title="${esc(x.t)}">${KO[x.r]}</span>`).join("")}</div>` : `<span style="font-size:13px;opacity:.7">기록 없음</span>`;
 
+/* ===== the same preview and match report for every club, written from the numbers; hand-written parts win ===== */
+const banRule = n => n < 19 ? [5, 1] : n < 32 ? [10, 2] : [15, 3];
+function autoPV(o){
+  const A = CL?.t[ME], B = CL?.t[o]; if(!A || !B || !row[o]) return null;
+  const hm_ = nx.ha === "H", on = tname(o), GF = t => row[t].gf || 1, off = r => r[2] === "out" || r[2] === "ineligible";
+  const top = (X, L = X.p) => [...L].sort((x, y) => y.g - x.g || x.min - y.min)[0], fit = X => top(X, X.p.filter(p => !X.inj.some(r => r[0] === p.k && off(r)))), st = (X, k) => X.inj.find(r => r[0] === k);
+  const miss = X => X.inj.filter(off).map(r => [r, X.p.find(p => p.k === r[0])]).filter(x => x[1]?.min >= 400).sort((x, y) => y[1].min - x[1].min)[0];
+  const how = r => r[2] === "ineligible" ? "출전 정지로" : `${josa(r[3].replace(/ \(.*| ·.*/g, "").replace("부상 부위 비공개", "부상"), "으로", "로")}`;
+  const line = p => `리그 ${p.app}경기 ${p.g}골 ${p.a}도움${p.sh ? `, 슈팅 ${p.sh}개(유효 ${p.sog}개)` : ""}`;
+  const S = [], a = top(A), b = top(B), ma = miss(A), mb = miss(B), sa = st(A, a.k), sb = st(B, b.k), a1 = fit(A), b1 = fit(B), pct = r => r[4].replace(/^가능성 (\d+)%$/, "출전 가능성은 $1%다") || "출전이 불투명하다", back = r => r[4] && r[4] !== "미정" ? r[2] === "ineligible" && r[4].endsWith("까지") ? ` 징계 기간은 ${r[4]}다.` : ` 복귀 예상은 ${r[4]}.` : " 복귀 시점은 아직 나오지 않았다.";
+  if(ma && ma[1] !== a) S.push({tag: "결장", title: `${josa(ma[1].k, "이", "가")} 없는 ${MEN}`, body: `이번 시즌 리그 ${ma[1].min.toLocaleString("ko-KR")}분을 뛴 ${josa(ma[1].k, "이", "가")} ${how(ma[0])} 빠진다.${back(ma[0])}`});
+  S.push({tag: "선수", title: sa && off(sa) ? `팀 내 최다 득점 ${josa(a.k, "이", "가")} 못 나온다` : sa ? `${a.k}, 나올 수 있을까` : `${MEN} 골의 ${Math.round(a.g / GF(ME) * 100)}%, ${a.k}`, body: `${line(a)}. ${josa(MEN, "이", "가")} 리그에서 넣은 ${GF(ME)}골 가운데 ${a.g}골이 ${a.k}의 발과 머리에서 나왔다.${!sa ? "" : off(sa) ? ` 이번 경기는 ${how(sa)} 빠진다.${back(sa)}` : ` 다만 ${pct(sa)}.`}`});
+  S.push({tag: "상대", title: sb && off(sb) ? `${on}, ${b.k} 없이 나선다` : `막아야 할 선수는 ${b.k}`, body: `${line(b)}. ${on} 팀 내 최다 득점자다.${sb ? off(sb) ? ` 이번 경기는 ${how(sb)} 빠진다.` : ` 이번 경기 ${pct(sb)}.` : ""}${mb && mb[1] !== b ? ` 상대는 ${mb[1].min.toLocaleString("ko-KR")}분을 뛴 ${josa(mb[1].k, "이", "가")} ${how(mb[0])} 못 나온다.` : ""}`});
+  const X = Object.values(DET).filter(d => d.stats?.xg), G = X.length >= 8 && X.reduce((n, d) => n + d.stats.xg.che, 0), gf = X.reduce((n, d) => n + d.events.filter(e => e.che && e.type !== "red").length, 0);
+  if(G) S.push({tag: "흐름", title: gf - G > 3 ? "만든 기회보다 많이 넣고 있다" : G - gf > 3 ? "기회는 만드는데 골이 모자란다" : "만든 기회만큼 넣고 있다", body: `리그 ${X.length}경기에서 기대 득점은 ${G.toFixed(1)}, 실제로 넣은 골은 ${gf}골이다.`});
+  const lastF = ALLF.filter(f => f.s && f.d && f.d < kst(nx.ko).key).sort((x, y) => x.d < y.d ? 1 : -1)[0], nextF = upAll.find(f => f.ko > nx.ko), dd = (x, y) => Math.round((Date.parse(y) - Date.parse(x)) / 864e5);
+  if(lastF && nextF){ const r1 = dd(lastF.d, kst(nx.ko).key), r2 = dd(kst(nx.ko).key, kst(nextF.ko).key);
+    S.push({tag: "일정", title: r1 <= 4 ? `${r1}일 만에 다시 경기` : `${r1}일 만의 경기`, body: `지난 경기는 ${tname(lastF.opp)}전(${lastF.cup ? lastF.comp : "리그"})이었다. 이 경기가 끝나면 ${r2}일 뒤 ${tname(nextF.opp)}전(${nextF.cup ? nextF.comp : "리그"})이 기다린다.`}); }
+  const K = [], rec = v => v ? `${v[1]}승 ${v[2]}무 ${v[3]}패` : "", ra = D.oppForm[ME]?.[hm_ ? "home" : "away"], rb = D.oppForm[o]?.[hm_ ? "away" : "home"];
+  if(ra && rb) K.push(`${hm_ ? "안방" : "원정"} 성적: ${MEN} ${hm_ ? "홈" : "원정"} ${rec(ra)}, ${on} ${hm_ ? "원정" : "홈"} ${rec(rb)}`);
+  const as = [...A.p].sort((x, y) => y.a - x.a || y.min - x.min)[0]; if(as?.a) K.push(`기회를 만드는 선수: ${as.k}, 리그 ${as.a}도움으로 ${MEN} 최다`);
+  const late = Object.values(DET).flatMap(d => d.events.filter(e => e.che && e.type !== "red")), l8 = late.filter(e => e.min > 75).length; if(late.length > 9) K.push(`마지막 15분: ${MEN} 리그 골 ${late.length}개 중 ${l8}개가 76분 이후에 나왔다`);
+  const [lim, ban] = banRule(row[o].p), yb = B.p.filter(p => p.yc === lim - 1 && !st(B, p.k)).map(p => p.k); if(yb.length) K.push(`${on} 경고 관리: ${yb.slice(0, 4).join(", ")}, 한 장 더 받으면 ${ban}경기 정지`);
+  const g_ = A.inj.filter(off).sort((x, y) => (A.p.find(p => p.k === y[0])?.min || 0) - (A.p.find(p => p.k === x[0])?.min || 0)).map(r => r[0]), d_ = A.inj.filter(r => r[2] === "doubt").map(r => r[0]);
+  return {auto: true, headline: `${MEN} vs ${on}`, issues: S, keys: K, injuries: {[ME]: A.inj, [o]: B.inj}, injAsOf: CL.asOf.slice(0, 10),
+    brief: {out: [g_.length ? `${g_.slice(0, 4).join("·")}${g_.length > 4 ? ` 등 ${g_.length}명` : ""} 결장` : "", d_.length ? `${d_.slice(0, 3).join("·")} 불투명` : ""].filter(Boolean).join(", ") || "알려진 결장자 없음",
+      watch: ma ? `${ma[1].k} 자리를 누가 메울지, 상대 ${b1.k}(${b1.g}골)을 어떻게 막을지` : `${a1.k}(${a1.g}골)과 ${b1.k}(${b1.g}골)의 득점 대결`},
+    lineups: A.lu && B.lu ? {auto: true, src: "지난 경기 선발에서 부상·정지 선수만 바꾼 자동 예상이에요. 감독이 쉬게 하는 선수까지는 알 수 없어요. 자료: ESPN, 판타지 프리미어리그", [ME]: A.lu, [o]: B.lu} : null};
+}
+if(nx && CL){ const a = autoPV(nx.opp), p = D.preview[nx.opp]; if(a) D.preview[nx.opp] = {...a, ...Object.fromEntries(Object.entries(p || {}).filter(([, v]) => v))}; }
+/* hand-checked events and figures of the last match win over the automatic ones */
+{ const d = D.post && DET[D.post.md]; if(d && !C?.details?.[D.post.md]){ if(D.post.events?.length) d.events = D.post.events; for(const [k, v] of Object.entries(D.post.stats || {})) if(Array.isArray(v)) d.stats[k] = {che: v[0], opp: v[1]}; } }
+/* report on the last league match, when nobody has written one */
+{ const f = played[played.length - 1], d = f && DET[f.md];
+  if(d && D.post?.md !== f.md && Object.keys(d.stats).length){
+    const G = d.events.filter(e => e.type !== "red"), on = tname(f.opp), [x, y] = f.s, L = [], t = e => `${e.min}${e.extra ? `+${e.extra}` : ""}분 ${e.player}${e.type === "pen" ? "의 페널티킥" : e.type === "og" ? "의 자책골" : ""}`, S = d.stats;
+    if(!G.length) L.push(x + y ? `${MEN} ${x}골, ${on} ${y}골로 끝났다` : "두 팀 모두 골을 넣지 못했다");
+    else { const g0 = G[0], who = g0.che ? MEN : on; let c = 0, dec = null, eq = null; G.forEach(e => { const p = c; c += e.che ? 1 : -1; if(c === 0) eq = e; if(p === 0) dec = e; });
+      L.push(`${josa(t(g0), "으로", "로").replace(/(분 .*?)(으로|로)$/, (m, q, j) => g0.type === "goal" ? `${q}의 골로` : q + j)} ${josa(who, "이", "가")} 먼저 앞서 갔다`);
+      if(x === y) L.push(`${t(eq)}${eq.type === "goal" ? "의 동점골" : ""}이 나오면서 승점 1점씩 나눠 가졌다`); else if(dec !== g0) L.push(`승부를 가른 건 ${t(dec)}${dec.type === "goal" ? "의 골" : ""}이었다`); else if(G.length > 1) L.push(`${who === MEN ? on : MEN}에 한 번도 따라잡히지 않고 ${josa(who, "이", "가")} 끝까지 리드를 지켰다`); }
+    if(S.shots && S.xg){ const q = S.xg.che - S.xg.opp, w = x - y; L.push(`슈팅 ${S.shots.che} 대 ${S.shots.opp}, 기대 득점 ${S.xg.che.toFixed(2)} 대 ${S.xg.opp.toFixed(2)}. ${Math.abs(q) < .3 ? "기회의 질은 비슷했다" : (q > 0) === (w > 0) && w ? "기회도 결과와 같은 쪽이었다" : `기회는 ${q > 0 ? MEN : on} 쪽이 더 많았다`}`); }
+    if(d.best) L.push(`판타지 프리미어리그 점수로 뽑은 최고 선수는 ${tname(d.best[1])}의 ${d.best[0]}`);
+    const H = f.ha === "H" ? MEN : on, A_ = f.ha === "H" ? on : MEN;
+    D.post = {auto: true, statSrc: "ESPN 집계, 기대 득점은 판타지 프리미어리그 선수 기록 합계", md: f.md, sum: L, say: [], stats: Object.fromEntries(Object.entries(S).map(([k, v]) => [k, [v.che, v.opp]])), hl: {url: "https://www.youtube.com/results?search_query=" + encodeURIComponent(`${H} ${A_} 하이라이트`), t: "유튜브에서 하이라이트 찾기"}};
+  } }
+
 /* hero */
 const liveWin = f => { if(!f?.ko) return false; const t = Date.parse(f.ko) - Date.now(); return t < 3600e3 && t > -3 * 3600e3; };
 function hero(){
@@ -1241,7 +1308,7 @@ function hero(){
   </div>
   <div class="goal" id="goal"></div>
   <div class="meta">${tvKo(nx) ? `<span>중계 ${esc(tvKo(nx))}</span>` : ""}<span id="fresh"></span></div>
-  <div class="hcta">${liveWin(nx) ? `<button data-go="fan/ch" class="livebtn"><i></i>경기 채팅 열림</button>` : `<button data-go="fan/an">경기 분석 보기</button>`}<button data-share="next">공유 카드</button></div>${(l => l?.xi?.length && !OTHER && Date.now() - Date.parse(l.d) < 5 * 864e5 ? `<button class="lastb" data-go="last/game">지난 경기 <b>${esc(l.ha === "H" ? `${MEN} ${l.s[0]}-${l.s[1]} ${tname(l.opp)}` : `${tname(l.opp)} ${l.s[1]}-${l.s[0]} ${MEN}`)}</b> 기록 보기 ›</button>` : "")(played[played.length - 1])}`;
+  <div class="hcta">${liveWin(nx) ? `<button data-go="fan/ch" class="livebtn"><i></i>경기 채팅 열림</button>` : `<button data-go="fan/an">경기 분석 보기</button>`}<button data-share="next">공유 카드</button></div>${(l => l?.xi?.length && Date.now() - Date.parse(l.d) < 5 * 864e5 ? `<button class="lastb" data-go="last/game">지난 경기 <b>${esc(l.ha === "H" ? `${MEN} ${l.s[0]}-${l.s[1]} ${tname(l.opp)}` : `${tname(l.opp)} ${l.s[1]}-${l.s[0]} ${MEN}`)}</b> 기록 보기 ›</button>` : "")(played[played.length - 1])}`;
 }
 $("hero").innerHTML = hero();
 
@@ -1269,18 +1336,18 @@ if(row[ME]?.p){
   const m = row[ME], r = rank[ME], p4 = D.table[3][7], p18 = D.table[17][7];
   const cup = name => { const t = CUPS.filter(c => c.comp === name), up = t.find(c => !c.s), l = [...t].reverse().find(c => c.s);
     if(up){ const k = up.ko ? kst(up.ko) : null; return `${up.round} · ${tname(up.opp)} ${up.ha === "H" ? "홈" : up.ha === "A" ? "원정" : "중립"}${k ? `<small>${k.m}월 ${k.d}일 (${WK[k.wd]}) ${hm(k)}</small>` : ""}`; }
-    if(!l) return ""; return resC(l) === "L" ? `${l.round} 탈락<small>${tname(l.opp)}에 ${l.pen ? `승부차기 ${l.pen[0]}-${l.pen[1]}` : `${l.s[0]}-${l.s[1]}`} 패배</small>` : `${l.round} 통과<small>다음 상대는 아직 안 정해졌어요</small>`; };
+    if(!l) return ""; if(l.round === "리그 페이즈") return `리그 페이즈까지 치름<small>마지막 경기 ${tname(l.opp)}전 ${scoreT(l)}. 다음 일정은 아직 안 나왔어요</small>`; return resC(l) === "L" ? `${l.round} 탈락<small>${tname(l.opp)}에 ${l.pen ? `승부차기 ${l.pen[0]}-${l.pen[1]}` : `${l.s[0]}-${l.s[1]}`} 패배</small>` : `${l.round} 통과<small>다음 상대는 아직 안 정해졌어요</small>`; };
   const where = [r > 4 ? `챔스권까지 ${p4 - m.pts}점` : `챔스권 안`, r < 18 ? `강등권보다 ${m.pts - p18}점 위` : "강등권"].join(", ");
   const eu = CUPS.filter(c => !["FA컵", "리그컵"].includes(c.comp)).map(c => c.comp)[0];
   const per = h => { const s_ = split(h); return s_.p ? `${s_.w}승 ${s_.d}무 ${s_.l}패<small>${s_.p}경기 ${s_.gf}골 넣고 ${s_.ga}골 내줌</small>` : ""; };
   const rows = [["리그", `${r}위 · ${m.pts}점 (${m.w}승 ${m.d}무 ${m.l}패)<small>${where}. 이대로면 시즌 끝에 약 ${Math.round(m.pts / m.p * 38)}점</small>`],
-    ...(OTHER ? [["홈", per("H")], ["원정", per("A")]] : [[eu || "유럽대회", eu ? cup(eu) : "이번 시즌 출전 없음"], ["FA컵", cup("FA컵")], ["리그컵", cup("리그컵")]])].filter(x => x[1]);
+    ...(OTHER && !CL ? [["홈", per("H")], ["원정", per("A")]] : [[eu || "유럽대회", eu ? cup(eu) : "이번 시즌 출전 없음"], ["FA컵", cup("FA컵")], ["리그컵", cup("리그컵")]])].filter(x => x[1]);
   $("now-h").textContent = `이번 시즌 ${MEN}`;
   $("now-l").innerHTML = rows.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${b}</dd></div>`).join(""); $("now").hidden = false;
 }
 /* one booking away from a ban: 5 before the club's 20th league game, then 10 before the 33rd, then 15 */
-const YCW = (() => { const Q = D.squad, n = played.length; if(OTHER || !Q?.players || Q.md !== n) return null;
-  const [lim, ban] = n < 19 ? [5, 1] : n < 32 ? [10, 2] : [15, 3]; return {lim, ban, who: Q.players.filter(p => p.yc === lim - 1)}; })();
+const YCW = (() => { const Q = D.squad, n = played.length; if(!Q?.players || Q.md !== n) return null;
+  const [lim, ban] = banRule(n); return {lim, ban, who: Q.players.filter(p => p.yc === lim - 1)}; })();
 /* data freshness, shown up top */
 {
   const ts = [parseKST(C?.fetchedAt), parseKST(D.updatedAt)].filter(Boolean).sort((a, b) => b - a)[0];
@@ -1296,9 +1363,10 @@ if(nx){
 }
 
 /* fixture difficulty: by opponent rank, away adds a notch */
+const FDX = ["순위 비교 없음","#ffffff55"];  /* European opponents are not in our table */
 const FD = [["무난","#4f86e0"],["보통","#a9b8d0"],["어려움","#ff9b85"],["매우 어려움","#ff4d63"]];
 function fdLevel(f){ const r = rank[f.opp]; let l = r<=4 ? 3 : r<=8 ? 2 : r<=14 ? 1 : 0; if(f.ha==="A" && l<3 && r<=10) l++; return l; }
-$("fdr").innerHTML = upAll.slice(0,6).map(f => { const k = kst(f.ko), [lab,col] = FD[fdLevel(f)];
+$("fdr").innerHTML = upAll.slice(0,6).map(f => { const k = kst(f.ko), [lab,col] = !rank[f.opp] && !["FA컵","리그컵"].includes(f.comp) ? FDX : FD[fdLevel(f)];
   return `<div>${crest(f.opp)}<b>${f.ha==="H"?"vs":"@"} ${esc(tname(f.opp))}</b><small class="nw">${k.m}/${k.d} (${WK[k.wd]})</small><small class="nw">${f.cup ? `<span class="cx">${esc(f.comp)}</span>` : ""}${rank[f.opp] ? `${rank[f.opp]}위` : ""}</small><i style="--d:${col}">${lab}</i></div>`; }).join("");
 function tick(){
   const el = $("cd"); if(!el || !nx) return;
@@ -1348,7 +1416,7 @@ function preview(){
     const n = r => ol5.filter(g => g.r === r).length;
     const rows = [["결장", B.out || (gone.length ? gone.join(", ") : P ? "보도된 결장자 없음" : "")],
       ["상대", B.opp || `${rank[o]}위 · 감독 ${T[o].mgr}${ol5.length ? ` · 최근 5경기 ${n("W")}승 ${n("D")}무 ${n("L")}패` : ""}`],
-      ...(OTHER ? [["맞대결", hk ? `${hk[0]}. ${hk[1]}` : ""], ["걸린 것", $("goal").textContent]] : []),
+      ...(OTHER ? [["맞대결", (m => m?.length ? `최근 리그 ${m.length}번 ${[["승", g => g.f > g.a], ["무", g => g.f === g.a], ["패", g => g.f < g.a]].map(([k, f]) => m.filter(f).length + k).join(" ")}` : "")(meets(o)?.slice(-6))]] : []),
       ["볼 것", B.watch || (P?.keys?.[0] || "")]].filter(r => r[1]);
     if(OTHER) $("pv-title").textContent = hk?.[0] || `${MEN} vs ${tname(o)}`;
     $("brief").innerHTML = rows.map(([a, b]) => `<div><dt>${a}</dt><dd>${gl(b, seen)}</dd></div>`).join("");
@@ -1364,10 +1432,10 @@ function pitch(LU, H, A){
   if(!LU || !LU[H] || !LU[A]){ el.closest(".card").querySelector("h3").textContent = "라인업 · 발표 전"; el.hidden = true; $("bench").textContent = ""; return; }
   const lines = `<svg viewBox="0 0 68 100" preserveAspectRatio="none" fill="none" stroke="#ffffff73" stroke-width=".35"><rect x="3" y="3" width="62" height="94"/><path d="M3 50h62"/><circle cx="34" cy="50" r="8"/><rect x="17" y="3" width="34" height="14"/><rect x="26" y="3" width="16" height="5"/><rect x="17" y="83" width="34" height="14"/><rect x="26" y="92" width="16" height="5"/></svg>`;
   /* who changes from Chelsea's last starting XI */
-  const last = OTHER ? null : [...played].reverse().find(f => f.xi?.length >= 11), xiN = LU[ME] ? LU[ME].xi.flat().map(p => p[0]) : [];
+  const last = [...played].reverse().find(f => f.xi?.length >= 11), xiN = LU[ME] ? LU[ME].xi.flat().map(p => p[0]) : [];
   const st0 = last ? last.xi.slice(0, 11) : [], inn = xiN.filter(n => !st0.includes(n)), off = st0.filter(n => !xiN.includes(n));
   const diffOK = last && xiN.length === 11 && inn.length === off.length;
-  $("lud").hidden = !diffOK;
+  $("lud").hidden = !diffOK || (LU.auto && !inn.length);
   if(diffOK){
     const inj = D.preview[nx.opp]?.injuries?.[ME] || [], whyOff = n => { const r = inj.find(r => r[0] === n || r[0].endsWith(" " + n)); return r?.[2] === "ineligible" ? " <small>(정지)</small>" : r?.[2] === "out" ? " <small>(부상)</small>" : ""; };
     $("lud").innerHTML = inn.length ? `<h4>${esc(tname(last.opp))}전에서 ${inn.length}명 ${LU.official ? "바뀜" : "바뀔 전망"}</h4><p><b>들어옴</b><span>${inn.map(esc).join(", ")}</span></p><p><b>빠짐</b><span>${off.map(n => esc(n) + whyOff(n)).join(", ")}</span></p><small>금색 테두리가 새로 들어오는 선수</small>` : `<h4>${esc(tname(last.opp))}전 선발 그대로${LU.official ? "" : "일 전망"}</h4>`;
@@ -1377,7 +1445,7 @@ function pitch(LU, H, A){
     const bg = c==="CHE" && inAway(nx) ? AWAY.b : c===ME ? MEC : t.c, fg = c===ME ? "#fff" : t.t;
     return xi.map((row, i) => {
       const y = top ? 5.5 + i*(39/(n-1)) : 94.5 - i*(39/(n-1));
-      return row.map(([nm, no], j) => { const x = (j+1)/(row.length+1)*100;
+      return row.map(([nm, no], j) => { const x = (top ? j+1 : row.length-j)/(row.length+1)*100;  /* lines are stored right to left; the bottom team attacks upwards */
         return `<div class="pl${diffOK && c===ME && inn.includes(nm) ? " new" : ""}" style="left:${x}%;top:${y}%"><i style="background:${esc(bg)};color:${esc(fg)}">${esc(no)}</i><span>${esc(nm)}</span></div>`; }).join("");
     }).join("") + `<div class="pteam" style="${top?"top:10px":"bottom:10px"}">${cr(c,nx)}${esc(tname(c))} · ${esc(LU[c].f)}</div>`;
   };
@@ -1388,7 +1456,6 @@ function pitch(LU, H, A){
   $("bench").innerHTML = `<details class="fold" ${matchMedia("(max-width:820px)").matches ? "" : "open"}><summary>${LU.official ? "라인업 메모와 출처" : "예상 근거와 출처"}<i class="chev"></i></summary>${$("bench").innerHTML}</details>`;
 }
 /* history tab: every league meeting (hist/<my club>.js) plus this season, and hand-checked stories */
-const josa = (w, a, b) => { const c = w.charCodeAt(w.length - 1); return w + (c >= 0xac00 && c <= 0xd7a3 && (c - 0xac00) % 28 ? a : b); };
 function meets(o){
   const raw = window.HIST?.[o]; if(!raw) return null;
   const G = raw.split(" ").map(s => { const m = /^(\d{4})(\d\d)(\d\d)([HA])(\d+)-(\d+)(?:\/(\d))?$/.exec(s); return {y: +m[1], m: +m[2], d: +m[3], h: m[4], f: +m[5], a: +m[6], t: +(m[7] || 1)}; });
@@ -1546,7 +1613,7 @@ $("sc").innerHTML = D.scorers.map(([n,c,g]) => `<div>${crest(c)}<span class="${c
 if(!D.cheScorers?.length){ $("csc").closest(".card").hidden = true; $("scol").classList.add("solo"); }
 $("scseg").addEventListener("click", e => { const b = e.target.closest("button"); if(!b) return; $("scol").dataset.show = b.dataset.v;
   document.querySelectorAll("#scseg button").forEach(x => x.setAttribute("aria-pressed", x === b)); });
-const mc = D.cheScorers?.[0]?.[1] || 1;
+const mc = D.cheScorers?.[0]?.[1] || 1; $("csc-h").textContent = `${MEN} 리그 득점`; $("csc-b").textContent = `${MEN} 득점`;
 $("csc").innerHTML = (D.cheScorers || []).slice(0,6).map(([n,g]) => `<div><span>${esc(n)}</span><b>${g}</b><i style="--w:${g/mc*100}%"></i></div>`).join("");
 
 /* rank trend: Chelsea + next opponent highlighted, others faint */
@@ -1580,7 +1647,7 @@ if(TR && TR[ME]?.length > 1){
     const hs = home ? f.s[0] : f.s[1], as = home ? f.s[1] : f.s[0], k = dOnly(f.d), r = res(f);
     $("rp-sub").textContent = `${f.md}R · ${k.m}월 ${k.d}일 (${WK[k.wd]}) · ${home ? "홈" : "원정"} · ${{W:"승리",D:"무승부",L:"패배"}[r]}`;
     let tl = "";
-    const evs_ = det?.events?.length ? det.events : (!OTHER && D.post?.md === f.md ? D.post.events || [] : []);
+    const evs_ = det?.events?.length ? det.events : (D.post?.md === f.md ? D.post.events || [] : []);
     if(evs_.length){
       tl = `<ul class="tl">${evs_.map(e => { const left = (e.che === home), mn = `${e.min}'${e.extra ? "+"+e.extra : ""}`;
         const txt = `<span class="${e.type==="red"?"red":e.type==="var"?"var":""}">${e.type==="var" ? `<b>${esc(pname(e.player || ""))}</b><small>골 취소${e.why ? ` · ${esc(e.why)}` : ""}</small>` : esc(pname(e.player || ""))}${e.type==="pen" ? " (PK)" : e.type==="og" ? " (자책골)" : e.type==="red" ? " 퇴장" : ""}${e.assist && e.type!=="red" && e.type!=="var" ? `<small>도움 ${esc(pname(e.assist))}</small>` : ""}</span>`;
@@ -1588,7 +1655,7 @@ if(TR && TR[ME]?.length > 1){
     } else if(f.sc) tl = `<p class="note">${MEN} 득점: ${esc(f.sc)}</p>`;
     const board = `<div class="card"><div class="sb"><div>${cr(H,f)}${esc(tname(H))}</div><div class="fs"><div class="fsn"><span class="${hs < as ? "lo" : ""}">${hs}</span> - <span class="${as < hs ? "lo" : ""}">${as}</span></div><small>FT</small></div><div>${cr(A,f)}${esc(tname(A))}</div></div>${tl}</div>`;
     /* API stats when we have them; otherwise the sourced numbers in the post-match package ([CHE, OPP]) */
-    const PS = !OTHER && D.post?.md === f.md ? D.post.stats : null;
+    const PS = D.post?.md === f.md ? D.post.stats : null;
     const S = det?.stats || Object.fromEntries(Object.entries(PS || {}).filter(([, v]) => Array.isArray(v)).map(([k_, v]) => [k_, {che:v[0], opp:v[1]}]));
     const rows = [["점유율","poss",0,"%"],["슈팅","shots",0,""],["유효 슈팅","sot",0,""],["기대 득점 (xG)","xg",2,""],["코너킥","corners",0,""],["선방","saves",0,""]].filter(([, k_]) => S[k_] && S[k_].che != null && S[k_].opp != null);
     const oc = T[f.opp]?.c || "#888";
@@ -1613,21 +1680,21 @@ if(TR && TR[ME]?.length > 1){
     $("rp-title").textContent = `${tname(H)} ${hs}-${as} ${tname(A)}`;
     const recent = played.slice(-5).reverse().map(p => { const rr = res(p), kk = dOnly(p.d);
       return `<li class="${rr}"><span class="d">${kk.m}/${kk.d}</span>${crest(p.opp)}<span class="o">${esc(tname(p.opp))} <small>${p.ha==="H"?"홈":"원정"}</small></span><b>${p.s[0]}-${p.s[1]}</b><span class="r">${KO[rr]}</span></li>`; }).join("");
-    const recentCard = `<details class="card recd" ${!OTHER && matchMedia("(max-width:820px)").matches ? "" : "open"}><summary>최근 5경기${chips(cheL5)}<i class="chev"></i></summary><ul class="rec">${recent}</ul></details>`;
-    $("rp").innerHTML = `<div class="rpc">${board}${recentCard}</div>` + (stats || xsum ? `<div class="card rp-stats"><h3>경기 기록</h3>${stats}${xsum}${!det && rows.length && D.post?.statSrc ? `<p class="note">${esc(D.post.statSrc)} · 매체마다 조금씩 달라요</p>` : ""}</div>` : "");
+    const recentCard = `<details class="card recd" ${matchMedia("(max-width:820px)").matches ? "" : "open"}><summary>최근 5경기${chips(cheL5)}<i class="chev"></i></summary><ul class="rec">${recent}</ul></details>`;
+    $("rp").innerHTML = `<div class="rpc">${board}${recentCard}</div>` + (stats || xsum ? `<div class="card rp-stats"><h3>경기 기록</h3>${stats}${xsum}${!C?.details?.[f.md] && rows.length && D.post?.statSrc ? `<p class="note">${esc(D.post.statSrc)} · 매체마다 조금씩 달라요</p>` : ""}</div>` : "");
   }
 }
 
 /* post-match package: summary, manager, highlights, external ratings */
 {
   const f = played[played.length-1], PK = D.post;
-  if(f && PK && PK.md === f.md && !OTHER){
+  if(f && PK && PK.md === f.md){
     const box = $("post"); box.hidden = false;
     const rt = PK.rt?.list || [], mx = 10, top = rt[0], sumSeen = new Set();
     const say = (PK.say || []).map(x => `<details class="pk-say"><summary><span><b>${esc(x.who)}</b><span>${esc(x.pts[0] || "")}</span></span><i class="chev"></i></summary><ul>${x.pts.map(t => `<li>${esc(t)}</li>`).join("")}</ul><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.src)} ↗</a></details>`).join("");
     const rts = rt.map(([n, v], i) => `<li class="${i===0?"top":""}"><span>${esc(n)}</span><i><b style="width:${v/mx*100}%;background:${i===0?"var(--gold)":v>=6.5?"#8fb8ff":"#ffffff66"}"></b></i><em>${(+v).toFixed(1)}</em></li>`).join("");
     box.innerHTML = `<div class="rate-h"><h3>경기 후 정리</h3>${PK.hl ? `<a class="btn pk-hl" href="${esc(PK.hl.url)}" target="_blank" rel="noopener">▶ ${esc(PK.hl.t)}</a>` : ""}</div>
-      <div class="pk">
+      <div class="pk${rt.length || say ? "" : " one"}">
         <div>${PK.sum?.length ? `<ol class="pk-sum">${PK.sum.map(t => `<li>${gl(t, sumSeen)}</li>`).join("")}</ol>` : ""}${rt.length ? `<div class="pk-says" style="margin-top:14px">${say}</div>` : ""}</div>
         ${!rt.length ? `<div class="pk-says">${say}</div>` : ""}${rt.length ? `<div><div class="pk-rh"><b>외부 평점</b>${top ? `<span>최고 · ${esc(top[0])} ${(+top[1]).toFixed(1)}</span>` : ""}</div><ul class="pk-rt">${rts}</ul><a class="note" href="${esc(PK.rt.url)}" target="_blank" rel="noopener">${esc(PK.rt.src)} ↗</a></div>` : ""}
       </div>`;
@@ -1635,7 +1702,7 @@ if(TR && TR[ME]?.length > 1){
 }
 
 document.addEventListener("click", e => { const j = e.target.closest("[data-jump]"); if(!j) return; if(j.dataset.pv) document.querySelector(`#pvseg [data-p="${j.dataset.pv}"]`)?.click(); const t = $(j.dataset.jump), b = t.id === "issues" ? t.previousElementSibling : t.closest(".card") || t; b.scrollIntoView({block:"start"}); });
-{ const N = $("mnav"), B = [...N.querySelectorAll("[data-jump]")]; if(OTHER){ N.hidden = true; N.removeAttribute("data-tab"); }
+{ const N = $("mnav"), B = [...N.querySelectorAll("[data-jump]")]; if(OTHER && !CL){ N.hidden = true; N.removeAttribute("data-tab"); }
   else { let q = 0; addEventListener("scroll", () => { if(q || N.hidden) return; q = requestAnimationFrame(() => { q = 0; let on = B[0]; B.forEach(b => { if($(b.dataset.jump).getBoundingClientRect().top < 260) on = b; }); if(innerHeight + scrollY >= document.documentElement.scrollHeight - 4) on = B[B.length - 1]; if(on.dataset.pv) on = B.find(b => b.dataset.pv === (document.querySelector('#pvseg [data-p="hist"]').getAttribute("aria-pressed") === "true" ? "hist" : "lu")); B.forEach(b => b.setAttribute("aria-pressed", b === on)); }); }, {passive: true}); } }
 document.addEventListener("click", e => { if(e.target.closest("[data-lu]")){ document.querySelector('#pvseg [data-p="lu"]')?.click(); $("pitch").scrollIntoView({block:"center"}); } });
 
@@ -1738,7 +1805,7 @@ $("src").innerHTML = D.sources.map(([n,u]) => `<li><a href="${esc(u)}">${esc(n)}
     const LV = {4:"공식",3:"신뢰도 높음",2:"보도",1:"루머"}, DIR = {in:"영입 타깃",out:"방출 후보",stay:"잔류"};
     { const ck = TF.checked || (D.updatedAt || "").slice(0, 10), stale = ck && TF.asOf && ck > TF.asOf;
       $("tf-sub").textContent = `${TF.window ? TF.window + " · " : ""}${niceT(TF.asOf)} 보도까지${stale ? ` · ${niceT(ck)} 확인, 그 뒤 새 소식 없음` : ""} · 신뢰도 순`; }
-    $("tf-note").textContent = TF.note || "";
+    $("tf-note").textContent = TF.note || ""; if(OTHER){ $("tf-h").textContent = "이번 시즌 이적"; $("tf-lg").hidden = true; document.querySelector('#tfseg [data-f="out"]').textContent = "방출·임대"; }
     let tf = "all";
     const drawTF = () => {
       const it = TF.items.filter(x => tf==="all" || (tf==="in" ? x.dir==="in" : x.dir!=="in")).sort((a,b) => (b.lv||0)-(a.lv||0));
@@ -1860,13 +1927,13 @@ const SHARE = {pred: null};
   function scorers(l){
     const TOP = new Map((D.scorers || []).map(x => [x[0], x])); (C?.scorers || []).forEach(([n, c, g]) => { const k = pname(n); if(!TOP.has(k)) TOP.set(k, [k, c, g]); });
     const list = t => {
-      const xg = t===H ? l.l : l.m, G = done.filter(g => g[2]===t || g[3]===t), tg = sum(G.map(g => g[2]===t ? g[4] : g[5])), Q = CHESQ;
+      const xg = t===H ? l.l : l.m, G = done.filter(g => g[2]===t || g[3]===t), tg = sum(G.map(g => g[2]===t ? g[4] : g[5])), Q = t==="CHE" && CHESQ?.players ? CHESQ : CL?.t[t] ? {md: row[t].p, players: CL.t[t].p.map(p => ({...p, n: p.k}))} : null;
       if(!tg) return [];
-      if(t==="CHE" && Q?.players?.some(p => p.min)){
-        const mean = {FW:.35, MF:.15, DF:.05}, LU = PV?.lineups?.CHE, xi = LU?.xi ? new Set(LU.xi.flat().map(p => p[0])) : null, off = LU?.official;
-        const is = (p, a) => a.some(n => n === p.n || n === p.k), gone = inj("CHE", "out", "ineligible"), dbt = inj("CHE", "doubt"), sh = [...Q.players].sort((a, b) => (b.sh || 0) - (a.sh || 0));
+      if(Q?.players?.some(p => p.min)){
+        const mean = {FW:.35, MF:.15, DF:.05}, LU = PV?.lineups?.[t] ? {...PV.lineups[t], official: PV.lineups.official} : null, xi = LU?.xi ? new Set(LU.xi.flat().map(p => p[0])) : null, off = LU?.official;
+        const is = (p, a) => a.some(n => n === p.n || n === p.k), gone = inj(t, "out", "ineligible"), dbt = inj(t, "doubt"), sh = [...Q.players].sort((a, b) => (b.sh || 0) - (a.sh || 0));
         return Q.players.filter(p => mean[p.pos] && p.min && !is(p, gone)).map(p => {
-          const db = !off && is(p, dbt), st = xi?.has(p.k), av = Math.min(88, p.min / (Q.md || 1)), mins = db || st ? 80 : xi ? 25 : av, r = ((p.g + (p.sh || 0) * .11) / 2 + 4 * mean[p.pos]) / (p.min / 90 + 4), k = sh.indexOf(p) + 1;
+          const db = !off && is(p, dbt), st = xi?.has(p.k), av = Math.min(88, p.min / (Q.md || 1)), mins = db || st ? 80 : xi ? 25 : av, r = ((p.g + (p.xg ?? (p.sh || 0) * .11)) / 2 + 4 * mean[p.pos] * Math.min(1.4, tg / G.length / 1.4)) / (p.min / 90 + 4), k = sh.indexOf(p) + 1;
           return {n: p.k, v: 1 - Math.exp(-r * mins / 90 * xg / (tg / G.length)), tag: db ? "출전 불투명 · 나온다면" : st ? (off ? "선발" : "예상 선발") : xi ? (off ? "벤치에서 나온다면" : "교체 예상") : `경기당 ${Math.round(av)}분 출전`,
             why: `${p.app}경기 ${p.g}골${p.g >= 4 ? `, ${Math.round(p.min / p.g)}분마다 한 골` : ""}${p.sh ? ` · 슈팅 ${p.sh}개${k < 4 ? `(팀 내 ${k===1 ? "최다" : k + "위"})` : ""}` : ""}`}; }).sort((a, b) => b.v - a.v).slice(0, 4);
       }
@@ -1889,7 +1956,7 @@ const SHARE = {pred: null};
       ${scorers(l)}<p class="sub blk0">${WARN}</p>`;
   }
   function anPost(){
-    const X = MY[MY.length - 1], {g, l, r, pt} = X, [md,, h, w, x, y] = g, s = side(x, y), f = byMd[md] || null, P = !OTHER && D.post?.md === md ? D.post : null, S = P?.stats || {}, at = k => S[k]?.length > 1 ? (h===ME ? S[k] : [S[k][1], S[k][0]]) : null;
+    const X = MY[MY.length - 1], {g, l, r, pt} = X, [md,, h, w, x, y] = g, s = side(x, y), f = byMd[md] || null, P = D.post?.md === md ? D.post : null, S = P?.stats || {}, at = k => S[k]?.length > 1 ? (h===ME ? S[k] : [S[k][1], S[k][0]]) : null;
     const hd = pt===3 ? "분석이 스코어까지 맞혔어요" : pt ? `분석대로 ${s===1 ? "비겼어요" : `${tname(s ? w : h)} 승리였어요`}` : "분석이 빗나갔어요";
     const df = [[h, x, l.l], [w, y, l.m]].map(([t, a, e]) => li(`${tname(t)} ${a}골`, `예상은 ${e.toFixed(1)}골이었어요. ${Math.abs(a - e) < .6 ? "거의 예상대로예요." : a > e ? `${(a - e).toFixed(1)}골 더 넣었어요.` : `${(e - a).toFixed(1)}골 덜 넣었어요.`}`)).join("");
     const xg = at("xg"), ps = at("poss"), sh = at("shots"), st = at("sot"), ev = [];
@@ -2166,12 +2233,11 @@ const SHARE = {pred: null};
     $("peek").innerHTML = `<div class="wrap"><img class="crest" src="${badge(ME)}" alt=""><span><b>${esc(MEN)}</b> 살펴보는 중</span><button data-mine="${ME}">응원팀으로</button><button class="back" data-peek="${FAV}">${esc(tname(FAV))} 보기</button></div>`;
   }
   if(OTHER){
-    const vs = D.preview.CHE;
-    document.querySelector('[data-tab-btn="last"] span').textContent = "지난 경기";
-    $("issues").hidden = true; $("issues").previousElementSibling.hidden = true;
-    if(!vs?.injuries){ $("inj").closest(".card").hidden = true; document.querySelector(".pv").classList.add("solo"); }
-    if(!vs?.lineups) document.querySelector('#pvseg [data-p="lu"]').hidden = true;
-    document.querySelector("#preview .wrap").insertAdjacentHTML("beforeend", `<p class="note">${vs ? "이슈·선수 기록은" : "부상·예상 라인업·선수 기록은"} 지금 첼시만 있어요. 다른 팀도 차례로 넣을 거예요.</p>`);
+    const p = D.preview[nx?.opp];
+    if(!p?.issues) $("issues").hidden = $("issues").previousElementSibling.hidden = true;
+    if(!p?.injuries){ $("inj").closest(".card").hidden = true; document.querySelector(".pv").classList.add("solo"); }
+    if(!p?.lineups) document.querySelector('#pvseg [data-p="lu"]').hidden = true;
+    if(!CL){ document.querySelector('[data-tab-btn="last"] span').textContent = "지난 경기"; document.querySelector("#preview .wrap").insertAdjacentHTML("beforeend", `<p class="note">부상·예상 라인업·선수 기록을 지금 불러오지 못했어요.</p>`); }
   }
   if(BM.ask) open("fav");
 }
@@ -2200,7 +2266,7 @@ document.addEventListener("click", e => {
   const TABS = ["match", "last", "sched", "league", "fan"];
   const SUBS = {last: $("transfers").dataset.tab ? ["game", "squad", "transfers"] : ["game", "squad"], league: ["table", "round"], fan: ["an", "my", "ch"]}, subNow = {last: "game", league: "table", fan: "an"};
   if(!$("squad").dataset.tab){ delete SUBS.last; const n = document.querySelector('.subnav[data-tab="last"]'); n.hidden = true; n.removeAttribute("data-tab"); }
-  if(OTHER) document.querySelector("main").classList.add("peeking");
+  if(PEEK) document.querySelector("main").classList.add("peeking");
   const pos = {}; let cur = null;
   try{ history.scrollRestoration = "manual"; }catch(e){}
   /* o.user: a tap (adds a history entry); o.top: open at the top instead of where it was left */
