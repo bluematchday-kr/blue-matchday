@@ -8,16 +8,17 @@
   /* linking Kakao to a nickname account comes back with an error when that Kakao account already has its own record */
   const taken = /identity_already_exists/.test(location.search + location.hash);
   if(taken) history.replaceState(null, "", location.pathname + "#fan/my");
-  let me = null, nick = null, admin = false, anon = false, todo = null;
+  let me = null, nick = null, club = null, admin = false, anon = false, todo = null;
   const must = r => { if(r.error) throw r.error; return r.data; };
   async function all(make){ const out = []; for(let i = 0; i < 20; i++){ const d = must(await make().range(i * 1000, i * 1000 + 999)); out.push(...d); if(d.length < 1000) break; } return out; }
 
   const load = {
     /* picks = every club, keyed by match; preds = Chelsea rounds saved before that (read only) */
-    async preds(){ const o = {}, put = (r, k) => { (o[r.uid] = o[r.uid] || {uid: r.uid, p: {}}).p[k] = [r.h, r.a]; };
-      const [old, now] = await Promise.all([all(() => sb.from("preds").select("uid,md,h,a").order("uid").order("md")), all(() => sb.from("picks").select("uid,mk,h,a").order("uid").order("mk"))]);
+    async preds(){ const o = {}, put = (r, k) => { (o[r.uid] = o[r.uid] || {uid: r.uid, p: {}}).p[k] = r.h == null ? [r.w] : [r.h, r.a]; };
+      const [old, now] = await Promise.all([all(() => sb.from("preds").select("uid,md,h,a").order("uid").order("md")), all(() => sb.from("picks").select("uid,mk,h,a,w").order("uid").order("mk"))]);
       old.forEach(r => put(r, r.md)); now.forEach(r => put(r, r.mk)); return o; },
-    async chat(){ const o = {}; const d = must(await sb.from("posts").select("id,uid,tk,t,lab,hidden,created_at").in("hidden", admin ? [false, true] : [false]).in("tk", window.BM_TK || []).order("created_at", {ascending: false}).limit(300));
+    async chat(){ const o = {}, room = async (tks, n) => tks.length ? must(await sb.from("posts").select("id,uid,tk,t,lab,hidden,created_at").in("hidden", admin ? [false, true] : [false]).in("tk", tks).order("created_at", {ascending: false}).limit(n)) : [];
+      const d = (await Promise.all([room(window.BM_TK || [], 200), room(["ALL"], 150)])).flat().sort((x, y) => x.created_at < y.created_at ? 1 : -1);
       d.reverse().forEach(r => { const m = (o[r.uid] = o[r.uid] || {uid: r.uid, m: {}}).m; (m[r.tk] = m[r.tk] || []).push([Date.parse(r.created_at), r.t, r.lab, r.id, r.hidden]); }); return o; }
   };
   const subs = {}, last = {};
@@ -35,12 +36,15 @@
     collection: c => ({onSnapshot(ok, bad){ subs[c] = {ok, bad}; refresh(c); }}),
     doc: path => ({async set(v){
       const c = path.split("/")[0]; if(c !== "preds") throw new Error("read only");
-      const old = cur(c).p || {}, rows = Object.entries(v.p).filter(([k, x]) => !/^\d+$/.test(k) && !same(x, old[k])).map(([mk, x]) => ({uid: me, mk, h: x[0], a: x[1]}));
+      const old = cur(c).p || {}, on = Object.entries(v.p), old1 = k => /^\d+$/.test(k);
+      const rows = on.filter(([k, x]) => x && !old1(k) && !same(x, old[k])).map(([mk, x]) => ({uid: me, mk, w: x.length === 1 ? x[0] : x[0] > x[1] ? 0 : x[0] === x[1] ? 1 : 2, h: x.length === 1 ? null : x[0], a: x.length === 1 ? null : x[1]}));
+      /* null = taken back */
+      for(const [k, x] of on) if(x === null && k in old) must(await (old1(k) ? sb.from("preds").delete().eq("uid", me).eq("md", +k) : sb.from("picks").delete().eq("uid", me).eq("mk", k)));
       if(rows.length) must(await sb.from("picks").upsert(rows, {onConflict: "uid,mk"}));
       await refresh(c); }})
   };
   const user = {id: async () => me, async profiles(ids){ const o = {};
-    for(let i = 0; i < ids.length; i += 100) must(await sb.from("profiles").select("id,nick").in("id", ids.slice(i, i + 100))).forEach(r => { o[r.id] = {name: r.nick}; });
+    for(let i = 0; i < ids.length; i += 100) must(await sb.from("profiles").select("id,nick,club").in("id", ids.slice(i, i + 100))).forEach(r => { o[r.id] = {name: r.nick, club: r.club}; });
     return o; }};
   const downloads = {async save({filename, data}){ const u = URL.createObjectURL(data instanceof Blob ? data : new Blob([data], {type: "text/calendar"}));
     const a = document.createElement("a"); a.href = u; a.download = filename; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 10000); }};
@@ -49,13 +53,15 @@
     if(!sb) return;
     const s = (await sb.auth.getSession()).data?.session; if(!s) return;
     me = s.user.id; anon = !!s.user.is_anonymous;
-    const p = must(await sb.from("profiles").select("id,nick").in("id", [me])); nick = p[0]?.nick || null;
+    const p = must(await sb.from("profiles").select("id,nick,club").in("id", [me])); nick = p[0]?.nick || null; club = p[0]?.club || null;
     admin = !!must(await sb.from("admins").select("uid"))?.length;
   })().catch(() => { me = null; });
   window.claude = {use: async n => { if(n === "downloads") return downloads; await ready; return !sb ? null : n === "db" ? db : n === "user" ? user : null; }};
 
   window.WEB = {
     admin: () => admin,
+    nick: () => nick,
+    async counts(mks){ return must(await sb.rpc("pick_counts", {mks})) || []; },
     hint: () => !sb ? "" : !(me && nick) ? "로그인 없이 닉네임만 정하면 돼요." : `<span><b>${nick}</b> 님으로 저장돼요</span>` + (anon ? `<button data-ac="keep">기록 지키기</button>` : ""),
     async ban(id){ must(await sb.rpc("ban_author", {p: id})); await refresh("chat"); },
     async restore(id){ must(await sb.rpc("restore_post", {p: id})); await refresh("chat"); },
@@ -78,9 +84,9 @@
   async function join(v){
     if(!/^[가-힣A-Za-z0-9_]{2,12}$/.test(v)) throw {code: "23514"};
     if(!me){ const r = await sb.auth.signInAnonymously(); if(r.error) throw r.error; me = r.data.user.id; anon = true; }
-    must(await sb.from("profiles").insert({nick: v})); nick = v; bar(); $("acdlg").close();
+    must(await sb.from("profiles").insert(window.BM_CLUB ? {nick: v, club: window.BM_CLUB} : {nick: v})); nick = v; club = window.BM_CLUB || null; bar(); $("acdlg").close();
     document.dispatchEvent(new Event("bm-me")); const k = todo; todo = null;
-    setTimeout(() => { if(k === "pred") $("fz-psave")?.click(); if(k === "chat" && $("thr-text").value.trim()) $("thr-form").requestSubmit(); }, 80);
+    setTimeout(() => { if(k?.startsWith("pick:")) [...document.querySelectorAll("[data-pk]")].find(b => b.dataset.f === k.slice(5))?.click(); if(k === "chat" && $("thr-text").value.trim()) $("thr-form").requestSubmit(); }, 80);
   }
   async function kakao(link){ try{ sessionStorage.setItem("bm-back", "#fan/my"); }catch(e){}
     const o = {provider: "kakao", options: {redirectTo: location.origin + location.pathname, scopes: "profile_nickname"}};
@@ -94,8 +100,8 @@
       else if(mode === "nick"){ must(await sb.from("profiles").update({nick: v}).eq("id", me)); location.reload(); }
       if(mode === "bye"){ must(await sb.rpc("delete_me")); await sb.auth.signOut({scope: "local"}); location.reload(); }
     }catch(e){ say(why(e)); } finally{ b.disabled = false; } }
-  const need = e => { if(!sb || (me && nick)) return; e.preventDefault(); e.stopImmediatePropagation(); todo = e.target.closest("#fz-psave") ? "pred" : e.target.closest("#thr-form") ? "chat" : null; open(me ? "nick" : "start"); };
-  addEventListener("click", e => { if(e.target.closest?.("#fz-psave,#thr-send,.tm-r")) need(e); }, true);
+  const need = e => { if(!sb || (me && nick)) return; e.preventDefault(); e.stopImmediatePropagation(); const pb = e.target.closest("[data-pk]"); todo = pb ? "pick:" + pb.dataset.f : e.target.closest("#thr-form") ? "chat" : null; open(me ? "nick" : "start"); };
+  addEventListener("click", e => { if(e.target.closest?.("[data-pk],#thr-send,.tm-r")) need(e); }, true);
   addEventListener("submit", e => { if(e.target.id === "thr-form") need(e); }, true);
   function bar(){ const a = $("acct"); if(!a) return; if(!sb){ a.hidden = true; return; }
     if(me){ a.innerHTML = `<span></span><button data-ac="nick">${nick ? "닉네임 바꾸기" : "닉네임 정하기"}</button>${anon ? `<button data-ac="keep">기록 지키기</button>` : `<button data-ac="out">로그아웃</button>`}<button data-ac="bye">탈퇴</button>`; a.firstChild.textContent = nick ? `${nick} 님` : "닉네임을 정해 주세요"; }
@@ -104,6 +110,8 @@
     $("ac-go").onclick = go; $("ac-no").onclick = () => $("acdlg").close();
     $("ac-old").onclick = () => open("login"); $("ac-nick").onkeydown = e => { if(e.key === "Enter" && !e.isComposing) go(); };
     await ready; bar(); if(!sb) return;
+    /* the ranking and the chat show which club a fan follows */
+    if(me && nick && window.BM_CLUB && club !== window.BM_CLUB) sb.from("profiles").update({club: window.BM_CLUB}).eq("id", me).then(r => { if(!r.error) club = window.BM_CLUB; });
     document.addEventListener("click", async e => { const m = e.target.closest?.("[data-ac]")?.dataset.ac; if(m === "start" || m === "nick") todo = null; if(m === "out"){ await sb.auth.signOut({scope: "local"}); location.reload(); } else if(m) open(m); });
     if(me && !nick) open("nick"); else if(taken && anon) open("login");
   });
