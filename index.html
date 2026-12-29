@@ -409,7 +409,7 @@ details[open]>summary>.chev{transform:rotate(225deg) translate(-2px,-2px)}
 .thr-in input{flex:1;min-width:0;font:inherit;font-size:16px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
 .thr-in button{background:var(--blue);color:#fff;border-color:var(--blue);font-weight:700}
 #sharedlg{border:0;border-radius:20px;padding:20px;width:min(460px,calc(100vw - 24px));max-height:calc(100dvh - 30px);background:var(--card);color:var(--ink);box-shadow:0 20px 60px #0006}
-#sharedlg::backdrop{background:#0009}
+#sharedlg::backdrop{background:#0009}#shseg{display:flex;gap:16px;overflow-x:auto;scrollbar-width:none}#shseg button{flex:none;white-space:nowrap;font-size:15px}
 #shseg{margin:10px 0 12px}
 .sh-img img{display:block;width:100%;max-height:52dvh;object-fit:contain;border-radius:12px;background:#0a1f44}
 .sh-b{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
@@ -896,6 +896,15 @@ h2+.sub{margin-bottom:0}.ot4{font-size:15px;font-weight:500;color:var(--mute);ma
 .rs{display:flex;align-items:center;justify-content:center;gap:clamp(14px,4vw,40px);margin:20px 0}.rs>div{display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:700;min-width:80px}.rs .crest{width:72px;height:72px}.rs>b{font-size:88px;white-space:nowrap}
 @media(max-width:640px){.why2,.duo{grid-template-columns:minmax(0,1fr)}.why2 div+div{margin-top:22px}.blk{margin-top:28px}.rs>b{font-size:68px}.rs .crest{width:56px;height:56px}}
 .anseg{margin-bottom:22px}.blk0{margin-top:24px}.sub a{color:var(--acc)}.fz-save{margin-top:20px}.duo>.blk{margin-top:28px}.log small{line-height:1.5}.lb small{font-size:13px}.log .two{display:grid;gap:2px;text-align:right}
+.l3{list-style:none;margin:18px 0 0;padding:0;border-top:2px solid var(--rule)}.l3 li{display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;padding:13px 0;border-bottom:1px solid var(--line);font-size:17px;line-height:1.5;word-break:keep-all}.l3 span{color:var(--mute);font-size:15px;padding-top:2px}
+.ms2{display:grid;grid-template-columns:1fr 1fr;gap:0 40px}.ms{padding:16px 0;border-top:1px solid var(--line);min-width:0}.ms2>.ms{border:0;padding-top:4px}
+.ms .h{display:flex;align-items:center;gap:8px;font-size:18px;font-weight:700}.ms .h .crest{width:24px;height:24px}.ms .h em{font-style:normal;font-size:13px;font-weight:700;border-radius:4px;padding:2px 7px;margin-left:auto;white-space:nowrap;background:#c21f39;color:#fff}.ms .h .q{background:#f2b705;color:#241a00}
+.ms .g{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:15px}.ms .g i{flex:1;height:10px;border-radius:3px;background:var(--line);overflow:hidden}.ms .g i u{display:block;height:100%;background:var(--acc)}.ms .g b{font:700 24px/1 "Sofia Sans Extra Condensed","IBM Plex Sans KR",sans-serif}
+.ms .w{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}.ms .w div{font-size:14px;color:var(--mute)}.ms .w b{display:block;font-size:17px;color:var(--ink);margin-top:2px}
+.whyb{padding-top:4px}.whyb .fold2{margin:0}.whyb summary{justify-content:space-between;padding-right:4px}.whyb h3{margin:0;color:var(--ink)}
+.nt{font-size:14px;color:var(--mute);line-height:1.55;margin:10px 0 0;word-break:keep-all}
+.ch{display:grid;grid-template-columns:minmax(0,1fr) 26px minmax(0,1fr);gap:8px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}.ch div{font-size:14px;color:var(--mute);line-height:1.45}.ch b{display:block;font-size:17px;color:var(--ink)}.ch s{text-decoration:none;text-align:center;font-size:20px;color:var(--mute)}.ch div:first-child b{color:var(--mute);font-weight:500}
+@media(max-width:640px){.ms2{grid-template-columns:minmax(0,1fr)}.ms2>.ms+.ms{border-top:1px solid var(--line);padding-top:16px}}
 .duo>div{min-width:0}.duo>div>.blk:first-child{margin-top:20px}
 .gm{border-top:1px solid var(--line);padding:8px 0}.dy{font-size:15px;color:var(--mute);margin:18px 0 4px;font-weight:600}.dy+.gm{border:0}
 .gm .o{display:grid;grid-template-columns:minmax(0,1fr) 52px minmax(0,1fr);gap:6px}
@@ -965,7 +974,7 @@ h2+.sub{margin-bottom:0}.ot4{font-size:15px;font-weight:500;color:var(--mute);ma
 
 <dialog id="sharedlg" aria-labelledby="sharedlg-h">
   <div class="td-h"><h2 id="sharedlg-h">공유 카드</h2><button id="shclose" aria-label="닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-  <div class="seg" id="shseg" role="group" aria-label="카드 종류"><button data-k="next" aria-pressed="true">다음 경기</button><button data-k="last" aria-pressed="false">지난 결과</button><button data-k="picks" aria-pressed="false" hidden>내 예측</button></div>
+  <div class="seg" id="shseg" role="group" aria-label="카드 종류"><button data-k="next" aria-pressed="true">다음 경기</button><button data-k="last" aria-pressed="false">지난 결과</button><button data-k="picks" aria-pressed="false" hidden>내 예측</button><button data-k="brief" aria-pressed="false" hidden>3줄 요약</button></div>
   <div class="sh-img"><img id="shimg" alt="공유 카드 미리보기"></div>
   <div class="sh-b"><button id="sh-go" class="fz-save">공유하기</button><button id="sh-save">이미지 저장</button><button id="sh-copy">문구 복사</button></div>
   <p class="td-n" id="sh-msg" role="status"></p>
@@ -2127,11 +2136,51 @@ const predTxt = (p, f) => p.length === 1 ? (p[0] ? `${p[0] > 0 ? MEN : tname(f.o
   function extra(){
     const hm = H===ME, G = (meets(OPP) || []).filter(g => g.h === (hm ? "H" : "A")).slice(-6), c = (a, r) => a.filter(x => x === r).length;
     const h2 = G.map(g => +g.f > +g.a ? "승" : +g.f < +g.a ? "패" : "무"), l5 = cheL5.map(x => KO[x.r]), wdl = a => `${c(a, "승")}승 ${c(a, "무")}무 ${c(a, "패")}패`, out = [];
-    if(PV?.injuries?.[ME]){ const o = inj(ME, "out", "ineligible"), d = inj(ME, "doubt"); out.push(["결장·불투명", PV.brief?.out || [o.length ? `${o.join("·")} 결장` : "", d.length ? `${d.join("·")} 불투명` : ""].filter(Boolean).join(", ") || "알려진 결장 없음"]); }
     if(l5.length) out.push([`최근 ${l5.length}경기`, wdl(l5)]);
     if(h2.length) out.push([`${tname(OPP)} ${hm ? "상대 홈" : "원정"} 최근 ${h2.length}번`, wdl(h2)]);
     return `<h4 class="ot4">계산에 넣지 않은 정보</h4><dl class="brief facts">${out.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl>`;
   }
+  /* who is missing: goals, starts and the results with and without them. Tested on 750 matches: putting this into the odds did not make them better, so it stays out of them */
+  const club = t => CL?.t[t], plr = (t, n) => { const L = club(t)?.p || []; return L.find(p => p.k === n) || (m => m.length === 1 ? m[0] : null)(L.filter(p => n.endsWith(" " + p.k))); };
+  const starts = (t, k) => { const R = club(t)?.res, b = club(t)?.st?.[k]; if(!R || !b || b.length !== R.length) return null;
+    const f = v => { const o = {n: 0, W: 0, D: 0, L: 0}; [...b].forEach((x, i) => { if(x === v){ o.n++; o[R[i]]++; } }); return o; }; return {on: f("1"), off: f("0"), n: R.length, l8: [...b.slice(-8)].filter(x => x === "1").length}; };
+  const tgOf = t => sum(done.filter(g => g[2]===t || g[3]===t).map(g => g[2]===t ? g[4] : g[5]));
+  /* goals scored for another league club this season would be counted too, so they are left out for anyone who moved */
+  const own = (p, r) => p.app - p.sub === r.on.n;
+  const offXI = t => pm === nx && PV?.official?.[t]?.xi ? PV.official[t].xi.flat().map(p => p[0]) : null;
+  function absent(t){ const x = offXI(t), tg = tgOf(t) || 1, seen = new Set();
+    return (PV?.injuries?.[t] || club(t)?.inj || []).filter(r => ["out", "ineligible", "doubt"].includes(r[2])).map(r => { const p = plr(t, r[0]), s = p && starts(t, p.k); return p && s && {t, p, s, st: r[2], g: own(p, s) ? p.g : null}; })
+      .filter(q => q && q.p.min >= 270 && q.s.on.n >= 2 && !seen.has(q.p.k) && seen.add(q.p.k) && !(x && (x.includes(q.p.k) || q.st === "doubt"))).sort((a, b) => w8(b, tg) - w8(a, tg)); }
+  const w8 = (q, tg) => (q.g || 0) / tg * 2 + q.s.on.n / q.s.n;
+  const mis = q => { const R = r => r.n ? `${r.W}승 ${r.D}무 ${r.L}패` : "없음", G = q.g > 1, tg = tgOf(q.t);
+    return `<div class="ms"><div class="h">${crest(q.t)}<span>${esc(q.p.k)}</span><em class="${q.st === "doubt" ? "q" : ""}">${{out: "결장", ineligible: "출전 정지", doubt: "불투명"}[q.st]}</em></div><div class="g"><span>${G ? `팀 ${tg}골 중` : `리그 ${q.s.n}경기 중 선발`}</span><i><u style="width:${(G ? q.g / tg : q.s.on.n / q.s.n) * 100}%"></u></i><b>${G ? q.g + "골" : q.s.on.n + "번"}</b></div><div class="w"><div>선발로 나온 ${q.s.on.n}경기<b>${R(q.s.on)}</b></div><div>선발이 아닌 ${q.s.off.n}경기<b>${R(q.s.off)}</b></div></div></div>`; };
+  function missing(){
+    if(!club(ME)?.res) return ""; const A = [ME, OPP].map(absent), one = A.map(a => a[0]).filter(Boolean), rest = A.flatMap(a => a.slice(1, 4));
+    return `<div class="blk"><h3>누가 빠지나</h3>${one.length ? `<div class="ms2">${one.map(mis).join("")}</div>${rest.length ? `<details class="fold2"><summary>${rest.length}명 더 보기</summary><div>${rest.map(mis).join("")}</div></details>` : ""}<p class="nt">경기 수가 적어 우연일 수 있어요. 결장을 넣어 봐도 더 잘 맞지 않아서 승률 계산에는 넣지 않았어요.</p>` : `<p class="sub">두 팀 모두 자주 나오던 선수 가운데 알려진 결장자가 없어요.</p>`}</div>`; }
+  /* official eleven against the last league match: only the names that changed */
+  function changed(){
+    const C2 = [ME, OPP].map(t => { const x = offXI(t), y = club(t)?.last?.xi; if(x?.length !== 11 || y?.length !== 11) return null; const inn = x.filter(n => !y.includes(n)), out = y.filter(n => !x.includes(n)); if(inn.length !== out.length) return null;
+      const pos = n => plr(t, n)?.pos, pairs = [], left = [...inn]; for(const o of [...out].sort((a, b) => (inn.some(n => pos(n) === pos(b)) ? 1 : 0) - (inn.some(n => pos(n) === pos(a)) ? 1 : 0))){ const i = Math.max(0, left.findIndex(n => pos(n) === pos(o))); pairs.push([o, left.splice(i, 1)[0]]); } return {t, pairs}; });
+    if(!C2[0]) return "";
+    const why = (t, n) => { const r = (PV?.injuries?.[t] || []).find(r => plr(t, r[0])?.k === n); return {out: "부상", ineligible: "출전 정지"}[r?.[2]]; };
+    const fact = (t, n) => { const p = plr(t, n), s = p && starts(t, p.k); return !p || !s ? "이번 시즌 리그 첫 선발" : own(p, s) && p.g ? `${p.g}골 ${p.a}도움` : `최근 ${Math.min(8, s.n)}경기 선발 ${s.l8}번`; };
+    const rowC = t => ([o, i]) => `<div class="ch"><div><b>${esc(o)}</b>${why(t, o) || fact(t, o)}</div><s aria-label="대신">→</s><div><b>${esc(i)}</b>${fact(t, i)}</div></div>`;
+    const [a, b] = C2, n = a.pairs.length, ob = b && (b.pairs.length ? `<details class="fold2"><summary>${esc(tname(OPP))} ${b.pairs.length}명 바뀜</summary><div>${b.pairs.map(rowC(OPP)).join("")}</div></details>` : `<p class="sub" style="margin-top:12px">${josa(esc(tname(OPP)), "은", "는")} 지난 경기 11명 그대로예요.</p>`);
+    return `<div class="blk"><h3>${n ? `${esc(MEN)}, 지난 경기에서 ${n}명 바뀌었어요` : `${esc(MEN)}, 지난 경기 11명 그대로예요`}</h3>${n ? `<p class="sub" style="margin-bottom:8px">공식 라인업과 지난 리그 경기 비교 · 왼쪽이 빠진 선수, 오른쪽이 들어온 선수</p>` : ""}${a.pairs.slice(0, 4).map(rowC(ME)).join("")}${n > 4 ? `<details class="fold2"><summary>${n - 4}명 더 보기</summary><div>${a.pairs.slice(4).map(rowC(ME)).join("")}</div></details>` : ""}${ob || ""}<button class="fz-save" data-go="match" data-lu2>공식 라인업 보기</button></div>`; }
+  $("fz-an").addEventListener("click", e => { if(e.target.closest("[data-lu2]")) setTimeout(() => { document.querySelector('#pvseg [data-p="lu"]')?.click(); luShow("off"); $("pvseg").scrollIntoView({block: "start"}); }, 60); });
+  /* the two points to read before the odds; also on the card people send */
+  function points(M){
+    const lead = (t, q) => { const top = Math.max(...club(t).p.map(p => p.g)), L = q.g > 0 && q.g === top ? `팀 최다 득점자 ${q.p.k}(${q.g}골)` : q.g > 1 ? `${q.p.k}(${q.g}골)` : `${q.s.on.n}경기에 선발로 나온 ${q.p.k}`, z = josa(q.p.k, "이", "가").slice(-1);
+      return `${josa(tname(t), "은", "는")} ${L}${z} ${q.st === "doubt" ? "나올지 불투명해요" : q.st === "ineligible" ? "출전 정지로 빠져요" : "못 나와요"}.`; };
+    const A = [ME, OPP].map(t => [t, club(t)?.res ? absent(t)[0] : null]), some = A.filter(x => x[1]), one = !club(ME)?.res ? "" : some.length ? some.map(x => lead(...x)).join(" ") : "두 팀 모두 자주 나오던 선수 가운데 알려진 결장자가 없어요.";
+    const per = (t, mine_) => { const G = done.filter(g => g[2]===t || g[3]===t); return (sum(G.map(g => (g[2]===t) === mine_ ? g[4] : g[5])) / G.length).toFixed(1); };
+    const F = [[ME, OPP], [OPP, ME]].flatMap(([t, o]) => { const T1 = tname(t), O1 = tname(o), a = M.at(t), d = M.df(t); return [
+      [a, a > 1 ? `경기당 ${per(t, true)}골을 넣는 ${T1} 공격을 ${josa(O1, "이", "가")} 막을 수 있을까` : `경기당 ${per(t, true)}골에 그친 ${T1} 공격이 ${O1} 수비를 뚫을 수 있을까`],
+      [d, d > 1 ? `경기당 ${per(t, false)}골을 내준 ${T1} 수비가 ${O1} 공격을 버틸 수 있을까` : `경기당 ${per(t, false)}골만 내준 ${T1} 수비를 ${josa(O1, "이", "가")} 뚫을 수 있을까`]]; }).sort((x, y) => Math.abs(Math.log(y[0])) - Math.abs(Math.log(x[0])));
+    return [one, F[0][1]].filter(Boolean); }
+  const headOf = l => { const mi = H===ME ? 0 : 2; return l.top===1 || Math.max(...l.p) < .42 ? "어느 쪽도 장담 못 해요" : l.top===mi ? `${MEN} 승리가 가장 유력해요` : `${tname(OPP)} 쪽이 앞서요. ${MEN} 승리 확률은 ${l.q[mi]}%`; };
+  SHARE.brief = () => L0 ? {f: pm, h: H, a: A, head: headOf(L0), lines: [...points(fit(done)), `${tname(H)} 승 ${L0.q[0]}%, 무승부 ${L0.q[1]}%, ${tname(A)} 승 ${L0.q[2]}%`]} : null;
+
   /* who may score: goals and shots per 90 (pulled toward the position average) x expected minutes x this match's expected goals */
   function scorers(l){
     const TOP = new Map((D.scorers || []).map(x => [x[0], x])); (C?.scorers || []).forEach(([n, c, g]) => { const k = pname(n); if(!TOP.has(k)) TOP.set(k, [k, c, g]); });
@@ -2151,17 +2200,18 @@ const predTxt = (p, f) => p.length === 1 ? (p[0] ? `${p[0] > 0 ? MEN : tname(f.o
     };
     const S = [ME, OPP].map(t => [t, list(t)]), has = S.filter(x => x[1].length), no = S.filter(x => !x[1].length).map(x => esc(tname(x[0]))).join("·");
     const box = ([t, a]) => `<div><h4>${esc(tname(t))}</h4><ul class="who">${a.map(p => `<li><b>${esc(p.n)}<em>${esc(p.tag)}</em></b><span>${esc(p.why)}</span><strong class="num">${Math.round(p.v * 100)}%</strong></li>`).join("")}</ul></div>`;
-    return `<div class="blk"><h3>누가 넣을까</h3>${has.length ? `<p class="sub" style="margin-bottom:14px">이 경기에서 한 골 이상 넣을 확률이에요. 득점 기록에 이번 경기의 예상 골을 곱했어요.</p><div class="${has.length > 1 ? "why2" : "one"}">${has.map(box).join("")}</div>` : ""}${no ? `<p class="sub">${no} 선수 기록은 아직 없어서 계산하지 못했어요.</p>` : ""}</div>`;
+    return `<div class="blk"><h3>누가 넣을까</h3>${has.length ? `<p class="sub" style="margin-bottom:14px">이 경기에서 한 골 이상 넣을 확률이에요. 득점 기록에 이번 경기의 예상 골을 곱했어요.</p><div class="${has.length > 1 ? "why2" : "one"}">${has.map((x, i) => i && innerWidth <= 640 ? `<details class="fold2" style="margin:0"><summary>${esc(tname(x[0]))} 선수 보기</summary>${box(x)}</details>` : box(x)).join("")}</div>` : ""}${no ? `<p class="sub">${no} 선수 기록은 아직 없어서 계산하지 못했어요.</p>` : ""}</div>`;
   }
-  const WARN = "부상, 휴식일, 선발 명단은 승부 확률 계산에 들어가지 않아요. 재미로 보는 분석이고 베팅 참고용이 아니에요.";
+  const WARN = "결장, 휴식일, 선발 명단은 승부 확률 계산에 들어가지 않아요. 재미로 보는 분석이고 베팅 참고용이 아니에요.";
 
   /* -- view 1: analysis (next match / last match marked) -- */
   function anPre(){
-    const l = L0, M = fit(done), mi = H===ME ? 0 : 2, w = l.top===mi;
-    const hd = l.top===1 || Math.max(...l.p) < .42 ? "어느 쪽도 장담 못 해요" : w ? `${MEN} 승리가 가장 유력해요` : `${tname(OPP)} 쪽이 앞서요. ${MEN} 승리 확률은 ${l.q[mi]}%`;
-    return `<h2>${esc(hd)}</h2><p class="sub">${pm.md}라운드 ${esc(tname(H))} vs ${esc(tname(A))} · 이번 시즌 ${done.length}경기의 골 기록으로 계산</p>${bars(l, H, A, pm)}
+    const l = L0, M = fit(done), hd = headOf(l), Q = points(M);
+    return `<h2>${esc(hd)}</h2><p class="sub">${pm.md}라운드 ${esc(tname(H))} vs ${esc(tname(A))} · 이번 시즌 ${done.length}경기의 골 기록으로 계산</p><ul class="l3">${Q.map((x, i) => `<li><span>${Q.length > 1 && !i ? "빠지는 선수" : "승부처"}</span><div>${esc(x)}</div></li>`).join("")}</ul>${bars(l, H, A, pm)}<button class="sharep" data-share="brief">3줄 요약 카드 보내기</button>
+      ${changed()}
       <div class="blk"><h3>나올 만한 스코어</h3><div class="sc3">${l.S.slice(0, 3).map((s, i) => `<div class="${i ? "" : "top"}"><b class="num">${s[0]}-${s[1]}</b><span>${Math.round(s[2] * 100)}%</span></div>`).join("")}</div><p class="flow"><span>두 팀 다 득점 <b>${Math.round(l.bt * 100)}%</b></span><span>3골 이상 <b>${Math.round(l.o3 * 100)}%</b></span><span>예상 골 <b>${l.l.toFixed(1)} : ${l.m.toFixed(1)}</b></span></p>${l.S[0] !== l.pk && l.top !== 1 ? `<p class="sub" style="margin-top:10px">가장 흔한 스코어는 ${l.S[0][0]}-${l.S[0][1]}이지만, 이기는 스코어를 모두 더하면 ${esc(tname(l.top ? A : H))} 승이 더 많아요.</p>` : ""}<button class="fz-save" data-go="fan/my">나도 스코어 예측하기</button></div>
-      <div class="blk"><h3>왜 이렇게 봤나</h3>${reasons(M)}${extra()}</div>
+      ${missing()}
+      <div class="blk whyb"><details class="fold2"><summary><h3>왜 이렇게 봤나</h3></summary><div>${reasons(M)}${extra()}</div></details></div>
       ${scorers(l)}<p class="sub blk0">${WARN}</p>`;
   }
   function anPost(){
@@ -2188,9 +2238,13 @@ const predTxt = (p, f) => p.length === 1 ? (p[0] ? `${p[0] > 0 ? MEN : tname(f.o
 
   const V = {pre: !!L0, post: !!MY.length}; let S = V.post && (!V.pre || (TM === lastDone && !TM?.cup)) ? "post" : "pre";
   function drawAn(){
+    const op = [...$("fz-an").querySelectorAll("details[open]>summary")].map(x => x.textContent);
     $("fz-an").innerHTML = (V.pre && V.post ? `<div class="seg anseg" role="group" aria-label="경기 고르기"><button data-an="pre" aria-pressed="${S==="pre"}">다음 경기</button><button data-an="post" aria-pressed="${S==="post"}">지난 경기 채점</button></div>` : "") +
       (V[S] ? (S==="pre" ? anPre() : anPost()) : `<h2>분석 준비 중</h2><p class="sub">경기 기록이 충분히 모이고 다음 일정이 나오면 열려요.</p>`);
+    $("fz-an").querySelectorAll("summary").forEach(x => { if(op.includes(x.textContent)) x.parentElement.open = true; });
   }
+  /* the 30-second summary on the first screen names the same key point */
+  if(OTHER && pm === nx && L0){ const d = [...$("brief").children].find(x => x.firstChild.textContent === "볼 것"); if(d) d.lastChild.textContent = points(fit(done)).at(-1); }
   document.addEventListener("bm-official", drawAn);  /* likely scorers follow the official eleven */
   $("fz-an").addEventListener("click", e => { const b = e.target.closest("[data-an]"); if(!b) return; S = b.dataset.an; drawAn(); scrollTo(0, 0); $("fz-an").querySelector(`[data-an="${S}"]`).focus({preventScroll: true}); });
 
@@ -2387,6 +2441,18 @@ const predTxt = (p, f) => p.length === 1 ? (p[0] ? `${p[0] > 0 ? MEN : tname(f.o
         x.v.length === 1 ? T_(w === 1 ? "무" : "승", W / 2, y + 14, 38, 700, "#fff") : T_(x.v.join(" : "), W / 2, y + 20, 60, 700, "#fff", "center", NF); }
       T_("밝은 쪽이 내가 고른 결과", W / 2, 1296, 30, 500, "#ffffffb3");
       cv.txt = `⚽ ${L[0].md}라운드 내 예측\n` + L.map(x => `${tname(x.h)} vs ${tname(x.a)}: ${x.v.length === 1 ? (x.v[0] === 1 ? "무승부" : `${tname(x.v[0] ? x.a : x.h)} 승`) : x.v.join("-")}`).join("\n"); return cv; }
+    if(kind === "brief"){
+      const X = SHARE.brief(), k = kst(X.f.ko), bg = g.createLinearGradient(0, 0, W * .3, H); [[0, CD], [.5, CM], [1, CD]].forEach(([p, c]) => bg.addColorStop(p, c)); g.fillStyle = bg; g.fillRect(0, 0, W, H); g.fillStyle = CA; g.fillRect(0, 0, W, 12);
+      T_("MATCHDAY", M, 112, 58, 700, "#fff", "left", NF); T_(compL(X.f), W - M, 108, 38, 500, "#fff", "right"); line(148);
+      for(const [c, x] of [[X.h, 250], [X.a, 830]]){ const own = !HAVE.has(c), im = await img(own ? badge(c, inAway(c, X.f)) : `crests/${c}.png`); if(im){ const q = Math.min(230 / im.width, 230 / im.height); g.drawImage(im, x - im.width * q / 2, 300 - im.height * q / 2, im.width * q, im.height * q); } T_(tname(c), x, 478, 48); }
+      T_(hm(k), W / 2, 345, 150, 700, "#fff", "center", NF); T_(`${k.m}월 ${k.d}일 (${WK[k.wd]})`, W / 2, 402, 36, 500, "#ffffffd9");
+      /* break lines between words */
+      const wrap = (t, size, w) => { g.font = `${w} ${size}px ${FONT}`; const o = [""]; t.split(" ").forEach(x => { const n = (o[o.length - 1] + " " + x).trim(); if(g.measureText(n).width > W - 2 * M && o[o.length - 1]) o.push(x); else o[o.length - 1] = n; }); return o; };
+      const hd = wrap(X.head, 62, 700), P = X.lines.map(t => wrap(t, 42, 500)), need = hd.length * 78 + P.reduce((n, p) => n + p.length * 60 + 56, 0); let y = 560 + Math.max(0, (700 - need) / 2);
+      hd.forEach(t => { T_(t, M, y + 46, 62, 700, "#fff", "left"); y += 78; });
+      P.forEach((p, i) => { y += 24; line(y, "#ffffff40"); y += 32; p.forEach(t => { T_(t, M, y + 34, 42, i === P.length - 1 ? 700 : 500, i === P.length - 1 ? "#fff" : "#ffffffe0", "left"); y += 60; }); });
+      T_("이번 시즌 골 기록으로 계산 · 재미로 보는 분석", W / 2, 1304, 28, 500, "#ffffffa6");
+      cv.txt = `⚽ ${tname(X.h)} vs ${tname(X.a)} · ${k.m}/${k.d} (${WK[k.wd]}) ${hm(k)}\n${X.head}\n${X.lines.map(t => "- " + t).join("\n")}`; cv.bottom = y; return cv; }
     if(!f){ T_("경기 정보 없음", W / 2, H / 2, 60); return cv; }
     const home = f.ha === "H", Hc = home ? ME : f.opp, Ac = home ? f.opp : ME, sp = ST[Hc], ph = sp ? await img(`stadiums/${Hc}.jpg`) : null;
     if(ph){ const r = Math.max(W / ph.width, H / ph.height); g.drawImage(ph, (W - ph.width * r) / 2, (H - ph.height * r) * .4, ph.width * r, ph.height * r);
@@ -2458,8 +2524,8 @@ const predTxt = (p, f) => p.length === 1 ? (p[0] ? `${p[0] > 0 ? MEN : tname(f.o
   if(!lastF) document.querySelector('#shseg [data-k="last"]').hidden = true;
   if(!nx) document.querySelector('#shseg [data-k="next"]').hidden = true;
   document.addEventListener("click", e => { const b = e.target.closest("[data-share]"); if(!b) return;
-    const mp = !!SHARE.picks?.().length; document.querySelector('#shseg [data-k="picks"]').hidden = !mp;
-    kind = b.dataset.share === "picks" && mp ? "picks" : b.dataset.share === "last" || !nx ? "last" : "next"; dlg.showModal(); render(); });
+    const mp = !!SHARE.picks?.().length; document.querySelector('#shseg [data-k="picks"]').hidden = !mp; const br = !!SHARE.brief?.(); document.querySelector('#shseg [data-k="brief"]').hidden = !br;
+    kind = b.dataset.share === "brief" && br ? "brief" : b.dataset.share === "picks" && mp ? "picks" : b.dataset.share === "last" || !nx ? "last" : "next"; dlg.showModal(); render(); });
 }
 
 /* ===== my team, a look at another team, and parts only Chelsea has so far ===== */
