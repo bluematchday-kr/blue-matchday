@@ -836,10 +836,11 @@ const $ = id => document.getElementById(id);
 const WK = ["일","월","화","수","목","금","토"];
 const HAVE = new Set();  /* web: own badges, no club crests */
 const tname = c => T[c]?.ko || c;
+/* own badge in the club's colours, for clubs without a crest file; an <img> so that every size rule for crests applies */
+const badge = c => { const t = T[c] || {c:"#5b6b82",t:"#fff"}; return "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 100 100"><path d="M50 3 93 13v38c0 25-19 39-43 46C26 90 7 76 7 51V13Z" fill="${esc(t.c)}" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="M50 10.500 86.500 19v32c0 20.500-15.500 32.500-36.500 38.800C29 83.500 13.500 71.500 13.500 51V19Z" fill="none" stroke="${esc(t.t)}" stroke-opacity=".5" stroke-width="2"/><text x="50" y="61" text-anchor="middle" textLength="62" lengthAdjust="spacingAndGlyphs" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="34" fill="${esc(t.t)}">${esc(c)}</text></svg>`); };
 function crest(c){
   if(HAVE.has(c)) return `<img class="crest" src="crests/${c}.png" alt="${esc(tname(c))}" loading="lazy">`;
-  const t = T[c] || {c:"#888",t:"#fff"};
-  return `<svg class="crest" viewBox="0 0 100 116" role="img" aria-label="${esc(tname(c))}"><path d="M50 4 94 18v38c0 28-19 47-44 56C25 103 6 84 6 56V18Z" fill="${esc(t.c)}"/><text x="50" y="68" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="30" fill="${esc(t.t)}">${esc(c)}</text></svg>`;
+  return `<img class="crest" src="${badge(c)}" alt="${esc(tname(c))}">`;
 }
 
 /* time — everything in Asia/Seoul */
@@ -1753,7 +1754,7 @@ fz: {
     if(!f){ T_("경기 정보 없음", W / 2, H / 2, 60); return cv; }
     const home = f.ha === "H", Hc = home ? ME : f.opp, Ac = home ? f.opp : ME;
     T_(kind === "next" ? compL(f) : `${f.md}R 결과`, W / 2, 200, 44, 600, "#dbe7ff");
-    const crestAt = async (c, x) => { const im = HAVE.has(c) ? await img(`crests/${c}.png`) : null;
+    const crestAt = async (c, x) => { const im = await img(HAVE.has(c) ? `crests/${c}.png` : badge(c));
       g.fillStyle = "#ffffff"; g.beginPath(); g.arc(x, 430, 150, 0, Math.PI * 2); g.fill();
       if(im){ const r = Math.min(200 / im.width, 200 / im.height); g.drawImage(im, x - im.width * r / 2, 430 - im.height * r / 2, im.width * r, im.height * r); }
       else T_(c, x, 455, 70, 800, T[c]?.c || "#333");
