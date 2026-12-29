@@ -902,6 +902,9 @@ h2+.sub{margin-bottom:0}.ot4{font-size:15px;font-weight:500;color:var(--mute);ma
 .tm-r{margin:-12px 0 -12px auto;font-size:13px;font-weight:500;color:var(--mute)}
 #acdlg{border:0;border-radius:16px;padding:24px;width:min(400px,calc(100vw - 32px));background:var(--card);color:var(--ink)}#acdlg::backdrop{background:#0008}#acdlg h3{margin:0 0 8px}
 #acdlg label{display:flex;gap:10px;align-items:flex-start;font-size:14px}#acdlg [hidden]{display:none}#acdlg input[type=checkbox]{width:22px;height:22px;flex:none}#acdlg a{color:var(--acc)}
+#acdlg #ac-agree{font-size:14px;color:var(--mute);margin:12px 0 0}#ac-old{width:100%;min-height:44px;border:0;background:none;color:var(--acc);font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.ac-hint{display:flex;justify-content:center;align-items:center;gap:0 12px;flex-wrap:wrap;min-height:44px;margin:4px 0 -8px;font-size:15px}.ac-hint button{border:0;background:none;color:var(--acc);font:inherit;font-weight:700;min-height:44px;padding:0 4px;cursor:pointer}
+.tm-o{border:0;background:none;color:var(--acc);font:inherit;font-weight:700;min-height:44px;padding:0 4px;margin:-12px 0;cursor:pointer}.tmsg.hid p{opacity:.55}.tm-h{flex-wrap:wrap}.tm-h>*{white-space:nowrap}
 #ac-nick{width:100%;font-size:16px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}#ac-no{width:100%;min-height:44px;border:0;background:none;color:var(--mute);font:inherit;cursor:pointer}
 .fz-save.bye{background:#c21f39}
 </style>
@@ -1103,12 +1106,11 @@ h2+.sub{margin-bottom:0}.ot4{font-size:15px;font-weight:500;color:var(--mute);ma
   </div>
 </footer>
 <dialog id="acdlg" aria-labelledby="ac-h"><h3 id="ac-h"></h3><p id="ac-p"></p>
-<label id="ac-agree"><input type="checkbox" id="ac-ok"><span>만 14세 이상이고, <a href="rules.html" target="_blank" rel="noopener">이용 규칙과 개인정보 안내</a>에 동의해요.</span></label>
-<input id="ac-nick" maxlength="12" autocomplete="off" aria-label="닉네임"><p class="note" id="ac-msg" role="status"></p><button class="fz-save" id="ac-go"></button><button id="ac-no">닫기</button></dialog>
+<input id="ac-nick" maxlength="12" placeholder="닉네임 (2~12자)" autocomplete="off" aria-label="닉네임"><p id="ac-agree">계속하면 만 14세 이상이고 <a href="rules.html" target="_blank" rel="noopener">이용 규칙과 개인정보 안내</a>에 동의하는 거예요.</p><p class="note" id="ac-msg" role="status"></p><button class="fz-save" id="ac-go"></button><button id="ac-old">전에 카카오로 참여했어요</button><button id="ac-no">닫기</button></dialog>
 
 <script src="config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js" crossorigin="anonymous"></script>
-<script src="web.js?v=7d04a9a7"></script>
+<script src="web.js?v=488422c0"></script>
 <script>{const v=Date.now();document.write('<script src="core.js?v='+v+'"><\/script><script src="data.js?v='+v+'"><\/script><script src="clubs.js?v='+v+'"><\/script><script src="hist/'+BM.me+'.js?v='+v+'"><\/script>')}</script>
 <script>
 {
@@ -2093,7 +2095,7 @@ const SHARE = {pred: null};
     const lock = closed(), has = !!minePred()[PK_], l = L0, sd = side(...mine), v = l ? pois(l.l, mine[0]) * pois(l.m, mine[1]) * 100 : 0;
     $("fz-mine").innerHTML = `<div class="pick">${[H, A].map((t, i) => `<div class="t">${cr(t, pm)}${esc(tname(t))}<div class="stp">${lock ? "" : `<button data-d="${i},-1" aria-label="${esc(tname(t))} 골 줄이기">−</button>`}<b class="num">${mine[i]}</b>${lock ? "" : `<button data-d="${i},1" aria-label="${esc(tname(t))} 골 늘리기">+</button>`}</div></div>`).join('<span class="num" style="font-size:36px">:</span>')}</div>` +
       (l ? `<p class="say">분석은 이 스코어가 나올 확률을 <b>${v < 1 ? "1% 미만으" : Math.round(v) + "%"}</b>로 봐요.<br>${sd===l.top ? "승무패는 분석과 <b>같은 쪽</b>이에요." : "분석과 <b>다른 쪽</b>이에요. 맞히면 이번 경기는 분석을 이겨요."}</p>` : "") +
-      (lock ? `<p class="sub" style="text-align:center;margin-top:14px">${pm.ko ? "킥오프가 지나 예측이 마감됐어요." : "킥오프 시간이 정해지면 열려요."}</p>` : `<button class="fz-save" id="fz-psave" ${FZ.db ? "" : "disabled"}>${has ? "예측 수정하기" : "예측 저장하기"}</button><p class="sub" style="text-align:center;margin-top:8px">마감: ${esc(longK(pm.ko))} 킥오프</p>`);
+      (lock ? `<p class="sub" style="text-align:center;margin-top:14px">${pm.ko ? "킥오프가 지나 예측이 마감됐어요." : "킥오프 시간이 정해지면 열려요."}</p>` : `<button class="fz-save" id="fz-psave" ${FZ.db ? "" : "disabled"}>${has ? "예측 수정하기" : "예측 저장하기"}</button><p class="ac-hint">${WEB.hint()}</p><p class="sub" style="text-align:center;margin-top:8px">마감: ${esc(longK(pm.ko))} 킥오프</p>`);
   }
   $("fz-mine").addEventListener("click", async e => {
     const b = e.target.closest("button"); if(!b || closed()) return;
@@ -2146,11 +2148,11 @@ const SHARE = {pred: null};
   function drawThread(){
     const box = $("thr-list"); if(!TK){ box.innerHTML = `<p class="note" style="margin:0">다음 경기 일정이 나오면 열려요.</p>`; return; }
     const all = [];
-    Object.entries(FZ.C).forEach(([id, d]) => posts(d).forEach(x => { if(Array.isArray(x) && typeof x[1] === "string") all.push({id, ts: +x[0] || 0, t: x[1].slice(0, 200), l: String(x[2] || ""), pid: +x[3]}); }));
+    Object.entries(FZ.C).forEach(([id, d]) => posts(d).forEach(x => { if(Array.isArray(x) && typeof x[1] === "string") all.push({id, ts: +x[0] || 0, t: x[1].slice(0, 200), l: String(x[2] || ""), pid: +x[3], hid: x[4] === true}); }));
     all.sort((a, b) => a.ts - b.ts);
     const near = box.scrollHeight - box.scrollTop - box.clientHeight < 60;
     box.innerHTML = all.length ? all.slice(-150).map(x => { const me = x.id === FZ.uid, k = kst(new Date(x.ts));
-      return `<div class="tmsg ${me ? "me" : ""}"><div class="tm-h"><b>${esc(FZ.names[x.id] || (me ? "나" : "참가자"))}</b><span class="tm-l">${esc(x.l)}</span><span>${hm(k)}</span>${me || WEB.admin() ? `<button class="tm-x" data-ts="${x.pid}" aria-label="글 지우기">×</button>` : `<button class="tm-r" data-id="${x.pid}">신고</button>`}</div><p>${esc(x.t)}</p></div>`; }).join("")
+      return `<div class="tmsg ${me ? "me" : ""} ${x.hid ? "hid" : ""}"><div class="tm-h"><b>${esc(FZ.names[x.id] || (me ? "나" : "참가자"))}</b><span class="tm-l">${esc(x.l)}</span><span>${hm(k)}${x.hid ? " · 숨겨짐" : ""}</span>${me || WEB.admin() ? `${WEB.admin() && !me ? `<button class="tm-o" data-op="${x.hid ? "restore" : "ban"}" data-id="${x.pid}">${x.hid ? "되살리기" : "차단"}</button>` : ""}<button class="tm-x" data-ts="${x.pid}" aria-label="글 지우기">×</button>` : `<button class="tm-r" data-id="${x.pid}">신고</button>`}</div><p>${esc(x.t)}</p></div>`; }).join("")
       : `<p class="note" style="margin:0">${TM.s ? "아직 글이 없어요. 경기 소감을 남겨 보세요." : liveWin(TM) && Date.parse(TM.ko) <= Date.now() ? "경기 중이에요. 첫 반응을 남겨 보세요." : "아직 글이 없어요. 킥오프 전 각오부터 남겨 보세요."}</p>`;
     if(near || !drawThread.done){ box.scrollTop = box.scrollHeight; drawThread.done = true; }
   }
@@ -2174,6 +2176,9 @@ const SHARE = {pred: null};
   $("thr-list").addEventListener("click", async e => { const b = e.target.closest(".tm-r"); if(!b) return;
     if(!b.dataset.sure){ b.dataset.sure = 1; b.textContent = "한 번 더 누르면 신고"; return; }
     try{ await WEB.report(+b.dataset.id); b.textContent = "신고했어요"; b.disabled = true; }catch(err){ thrMsg("신고하지 못했어요."); } });
+  $("thr-list").addEventListener("click", async e => { const b = e.target.closest(".tm-o"); if(!b) return;
+    if(!b.dataset.sure){ b.dataset.sure = 1; b.textContent = b.dataset.op === "ban" ? "한 번 더 누르면 차단" : "한 번 더 누르면 되살리기"; return; }
+    try{ await WEB[b.dataset.op](+b.dataset.id); thrMsg(b.dataset.op === "ban" ? "차단했어요. 이 사람 글은 모두 숨겼어요." : "글을 되살리고 차단도 풀었어요."); }catch(err){ thrMsg("처리하지 못했어요. 잠시 후 다시 해 주세요."); } });
   $("thr-list").addEventListener("click", async e => {
     const b = e.target.closest(".tm-x"); if(!b || !FZ.db || !FZ.liveC) return;
     const ts = +b.dataset.ts;
@@ -2190,7 +2195,7 @@ const SHARE = {pred: null};
     (async () => {
       const [db, user] = await Promise.all([claude.use("db"), claude.use("user")]);
       if(!db || !user){ clearTimeout(T0); msg("지금은 참여 기능을 쓸 수 없어요. 잠시 후 다시 열어 주세요."); return; }
-      FZ.db = db; FZ.user = user; FZ.uid = await user.id(); drawAll();
+      FZ.db = db; FZ.user = user; FZ.uid = await user.id(); drawAll(); document.addEventListener("bm-me", async () => { FZ.uid = await user.id(); drawAll(); drawThread(); });
       db.collection("preds").onSnapshot(s => {
         clearTimeout(T0); msg("");
         FZ.P = docsOf(s); FZ.liveP = FZ.liveP || !s.metadata?.fromCache; N = Object.fromEntries(Object.entries(FZ.P).map(([id, d]) => [id, norm(d?.p)]));

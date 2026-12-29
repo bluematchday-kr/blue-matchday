@@ -5,7 +5,10 @@
   const sb = window.BM_MOCK || (C.url && C.key && window.supabase ? window.supabase.createClient(C.url, C.key, {auth: {flowType: "pkce"}}) : null);
   /* the login round trip drops the #tab, so put it back */
   try{ const h = sessionStorage.getItem("bm-back"); if(h){ sessionStorage.removeItem("bm-back"); if(!location.hash) history.replaceState(null, "", location.pathname + location.search + h); } }catch(e){}
-  let me = null, nick = null, admin = false;
+  /* linking Kakao to a nickname account comes back with an error when that Kakao account already has its own record */
+  const taken = /identity_already_exists/.test(location.search + location.hash);
+  if(taken) history.replaceState(null, "", location.pathname + "#fan/my");
+  let me = null, nick = null, admin = false, anon = false, todo = null;
   const must = r => { if(r.error) throw r.error; return r.data; };
   async function all(make){ const out = []; for(let i = 0; i < 20; i++){ const d = must(await make().range(i * 1000, i * 1000 + 999)); out.push(...d); if(d.length < 1000) break; } return out; }
 
@@ -14,8 +17,8 @@
     async preds(){ const o = {}, put = (r, k) => { (o[r.uid] = o[r.uid] || {uid: r.uid, p: {}}).p[k] = [r.h, r.a]; };
       const [old, now] = await Promise.all([all(() => sb.from("preds").select("uid,md,h,a").order("uid").order("md")), all(() => sb.from("picks").select("uid,mk,h,a").order("uid").order("mk"))]);
       old.forEach(r => put(r, r.md)); now.forEach(r => put(r, r.mk)); return o; },
-    async chat(){ const o = {}; const d = must(await sb.from("posts").select("id,uid,tk,t,lab,created_at").eq("hidden", false).in("tk", window.BM_TK || []).order("created_at", {ascending: false}).limit(300));
-      d.reverse().forEach(r => { const m = (o[r.uid] = o[r.uid] || {uid: r.uid, m: {}}).m; (m[r.tk] = m[r.tk] || []).push([Date.parse(r.created_at), r.t, r.lab, r.id]); }); return o; }
+    async chat(){ const o = {}; const d = must(await sb.from("posts").select("id,uid,tk,t,lab,hidden,created_at").in("hidden", admin ? [false, true] : [false]).in("tk", window.BM_TK || []).order("created_at", {ascending: false}).limit(300));
+      d.reverse().forEach(r => { const m = (o[r.uid] = o[r.uid] || {uid: r.uid, m: {}}).m; (m[r.tk] = m[r.tk] || []).push([Date.parse(r.created_at), r.t, r.lab, r.id, r.hidden]); }); return o; }
   };
   const subs = {}, last = {};
   async function refresh(c){ if(!subs[c]) return;
@@ -45,7 +48,7 @@
   const ready = (async () => {
     if(!sb) return;
     const s = (await sb.auth.getSession()).data?.session; if(!s) return;
-    me = s.user.id;
+    me = s.user.id; anon = !!s.user.is_anonymous;
     const p = must(await sb.from("profiles").select("id,nick").in("id", [me])); nick = p[0]?.nick || null;
     admin = !!must(await sb.from("admins").select("uid"))?.length;
   })().catch(() => { me = null; });
@@ -53,6 +56,9 @@
 
   window.WEB = {
     admin: () => admin,
+    hint: () => !sb ? "" : !(me && nick) ? "로그인 없이 닉네임만 정하면 돼요." : `<span><b>${nick}</b> 님으로 저장돼요</span>` + (anon ? `<button data-ac="keep">기록 지키기</button>` : ""),
+    async ban(id){ must(await sb.rpc("ban_author", {p: id})); await refresh("chat"); },
+    async restore(id){ must(await sb.rpc("restore_post", {p: id})); await refresh("chat"); },
     async post(tk, t, lab){ must(await sb.from("posts").insert({tk: String(tk), t, lab})); await refresh("chat"); },
     async unpost(id){ must(await sb.from("posts").delete().eq("id", id)); await refresh("chat"); },
     async report(id){ const r = await sb.from("reports").insert({post: id}); if(r.error && r.error.code !== "23505") throw r.error; await refresh("chat"); }
@@ -61,28 +67,44 @@
   /* -- account bar and dialog -- */
   const say = t => { $("ac-msg").textContent = t; };
   function open(mode){ const d = $("acdlg");
-    $("ac-h").textContent = {login: "로그인하고 참여하기", nick: nick ? "닉네임 바꾸기" : "닉네임 정하기", bye: "탈퇴하기"}[mode];
-    $("ac-p").textContent = {login: "예측과 채팅을 남기려면 카카오 계정으로 로그인해 주세요. 보기만 할 때는 필요 없어요.", nick: "2~12자, 한글·영문·숫자로 정해 주세요. 다른 팬들에게 이 이름만 보여요.", bye: "계정과 예측, 채팅 글이 모두 지워지고 되돌릴 수 없어요."}[mode];
-    $("ac-agree").hidden = mode !== "login"; $("ac-nick").hidden = mode !== "nick"; $("ac-nick").value = nick || "";
-    $("ac-go").textContent = {login: "카카오로 로그인", nick: "저장하기", bye: "모두 지우고 탈퇴"}[mode]; $("ac-go").dataset.mode = mode; $("ac-go").className = "fz-save " + mode; say(""); if(!d.open) d.showModal(); }
-  const why = e => e?.code === "23505" ? "이미 쓰고 있는 닉네임이에요." : e?.code === "23514" ? "쓸 수 없는 닉네임이에요. 2~12자, 한글·영문·숫자만 가능해요." : "처리하지 못했어요. 잠시 후 다시 해 주세요.";
+    $("ac-h").textContent = {start: "닉네임만 정하면 끝", keep: "기록 지키기", login: "카카오로 이어하기", nick: nick ? "닉네임 바꾸기" : "닉네임 정하기", bye: "탈퇴하기"}[mode];
+    $("ac-p").textContent = {start: "로그인 없이 바로 참여해요. 이메일이나 전화번호는 받지 않아요.",
+      keep: "지금은 예측 기록이 이 기기에만 이어져요. 카카오를 연결해 두면 폰을 바꿔도 그대로 이어서 쓸 수 있어요. 안 해도 괜찮아요.",
+      login: anon ? "이 카카오 계정에는 이미 다른 기록이 있어요. 그 기록으로 들어가면 지금 닉네임으로 남긴 기록은 이어지지 않아요." : "카카오로 참여했던 기록을 그대로 이어서 써요.", nick: "2~12자, 한글·영문·숫자로 정해 주세요. 다른 팬들에게 이 이름만 보여요.", bye: "닉네임과 예측, 채팅 글이 모두 지워지고 되돌릴 수 없어요."}[mode];
+    const first = !nick && mode !== "bye"; $("ac-agree").hidden = !first; $("ac-old").hidden = mode !== "start"; $("ac-nick").hidden = mode !== "nick" && mode !== "start"; $("ac-no").textContent = mode === "keep" ? "나중에 할게요" : "닫기"; $("ac-nick").value = nick || "";
+    $("ac-go").textContent = {start: "시작하기", keep: "카카오 연결하기", login: "카카오로 들어가기", nick: "저장하기", bye: "모두 지우고 탈퇴"}[mode]; $("ac-go").dataset.mode = mode; $("ac-go").className = "fz-save " + mode; say(""); if(!d.open) d.showModal(); }
+  const why = e => e?.code === "23505" ? "이미 쓰고 있는 닉네임이에요." : e?.code === "23514" ? "쓸 수 없는 닉네임이에요. 2~12자, 한글·영문·숫자만 가능해요." : e?.status === 429 ? "지금 새로 참여하는 사람이 많아요. 잠시 후 다시 해 주세요." : "처리하지 못했어요. 잠시 후 다시 해 주세요.";
+  /* first nickname: make an account without a login, then carry on with whatever was pressed */
+  async function join(v){
+    if(!/^[가-힣A-Za-z0-9_]{2,12}$/.test(v)) throw {code: "23514"};
+    if(!me){ const r = await sb.auth.signInAnonymously(); if(r.error) throw r.error; me = r.data.user.id; anon = true; }
+    must(await sb.from("profiles").insert({nick: v})); nick = v; bar(); $("acdlg").close();
+    document.dispatchEvent(new Event("bm-me")); const k = todo; todo = null;
+    setTimeout(() => { if(k === "pred") $("fz-psave")?.click(); if(k === "chat" && $("thr-text").value.trim()) $("thr-form").requestSubmit(); }, 80);
+  }
+  async function kakao(link){ try{ sessionStorage.setItem("bm-back", "#fan/my"); }catch(e){}
+    const o = {provider: "kakao", options: {redirectTo: location.origin + location.pathname, scopes: "profile_nickname"}};
+    const r = await (link ? sb.auth.linkIdentity(o) : sb.auth.signInWithOAuth(o)); if(r.error) throw r.error; }
   async function go(){ const mode = $("ac-go").dataset.mode, b = $("ac-go"); b.disabled = true;
     try{
-      if(mode === "login"){ if(!$("ac-ok").checked){ say("위 내용을 확인하고 체크해 주세요."); return; }
-        try{ sessionStorage.setItem("bm-back", location.hash); }catch(e){}
-        const r = await sb.auth.signInWithOAuth({provider: "kakao", options: {redirectTo: location.origin + location.pathname, scopes: "profile_nickname"}}); if(r.error) throw r.error; }
-      if(mode === "nick"){ const v = $("ac-nick").value.trim(); must(nick ? await sb.from("profiles").update({nick: v}).eq("id", me) : await sb.from("profiles").insert({nick: v})); location.reload(); }
+      const v = $("ac-nick").value.trim();
+      if(mode === "login") await kakao(false);
+      if(mode === "keep") await kakao(true);
+      if(mode === "start" || (mode === "nick" && !nick)) await join(v);
+      else if(mode === "nick"){ must(await sb.from("profiles").update({nick: v}).eq("id", me)); location.reload(); }
       if(mode === "bye"){ must(await sb.rpc("delete_me")); await sb.auth.signOut({scope: "local"}); location.reload(); }
     }catch(e){ say(why(e)); } finally{ b.disabled = false; } }
-  const need = e => { if(!sb || (me && nick)) return; e.preventDefault(); e.stopImmediatePropagation(); open(me ? "nick" : "login"); };
+  const need = e => { if(!sb || (me && nick)) return; e.preventDefault(); e.stopImmediatePropagation(); todo = e.target.closest("#fz-psave") ? "pred" : e.target.closest("#thr-form") ? "chat" : null; open(me ? "nick" : "start"); };
   addEventListener("click", e => { if(e.target.closest?.("#fz-psave,#thr-send,.tm-r")) need(e); }, true);
   addEventListener("submit", e => { if(e.target.id === "thr-form") need(e); }, true);
+  function bar(){ const a = $("acct"); if(!a) return; if(!sb){ a.hidden = true; return; }
+    if(me){ a.innerHTML = `<span></span><button data-ac="nick">${nick ? "닉네임 바꾸기" : "닉네임 정하기"}</button>${anon ? `<button data-ac="keep">기록 지키기</button>` : `<button data-ac="out">로그아웃</button>`}<button data-ac="bye">탈퇴</button>`; a.firstChild.textContent = nick ? `${nick} 님` : "닉네임을 정해 주세요"; }
+    else a.innerHTML = `<span>닉네임만 정하면 예측과 채팅에 참여할 수 있어요.</span><button data-ac="start">닉네임 정하기</button>`; }
   document.addEventListener("DOMContentLoaded", async () => {
     $("ac-go").onclick = go; $("ac-no").onclick = () => $("acdlg").close();
-    await ready; const a = $("acct"); if(!sb){ a.hidden = true; return; }
-    if(me){ a.innerHTML = `<span></span><button data-ac="nick">닉네임</button><button data-ac="out">로그아웃</button><button data-ac="bye">탈퇴</button>`; a.firstChild.textContent = nick ? `${nick} 님` : "닉네임을 정해 주세요"; }
-    else a.innerHTML = `<span>로그인하면 예측과 채팅에 참여할 수 있어요.</span><button data-ac="login">로그인</button>`;
-    a.addEventListener("click", async e => { const m = e.target.dataset?.ac; if(m === "out"){ await sb.auth.signOut({scope: "local"}); location.reload(); } else if(m) open(m); });
-    if(me && !nick) open("nick");
+    $("ac-old").onclick = () => open("login"); $("ac-nick").onkeydown = e => { if(e.key === "Enter" && !e.isComposing) go(); };
+    await ready; bar(); if(!sb) return;
+    document.addEventListener("click", async e => { const m = e.target.closest?.("[data-ac]")?.dataset.ac; if(m === "start" || m === "nick") todo = null; if(m === "out"){ await sb.auth.signOut({scope: "local"}); location.reload(); } else if(m) open(m); });
+    if(me && !nick) open("nick"); else if(taken && anon) open("login");
   });
 })();
