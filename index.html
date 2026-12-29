@@ -897,6 +897,15 @@ h2+.sub{margin-bottom:0}.ot4{font-size:15px;font-weight:500;color:var(--mute);ma
 @media(max-width:640px){.why2,.duo{grid-template-columns:minmax(0,1fr)}.why2 div+div{margin-top:22px}.blk{margin-top:28px}.rs>b{font-size:68px}.rs .crest{width:56px;height:56px}}
 .anseg{margin-bottom:22px}.blk0{margin-top:24px}.sub a{color:var(--acc)}.fz-save{margin-top:20px}.duo>.blk{margin-top:28px}.log small{line-height:1.5}.lb small{font-size:13px}.log .two{display:grid;gap:2px;text-align:right}
 }
+/* live match */
+.lvt{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:17px}.lvt i{width:9px;height:9px;border-radius:50%;background:#ff4d5e;animation:blink 1.2s infinite}.htop .rt{margin-left:auto;font-size:14px;color:#ffffffc2}.htop button.rt{border:0;background:none;font-family:inherit;text-decoration:underline;text-underline-offset:4px;min-height:44px;padding:0 4px;margin-block:-12px;cursor:pointer}
+.lsc{font:700 clamp(76px,27vw,104px)/.9 "Sofia Sans Extra Condensed",sans-serif;letter-spacing:-.02em;white-space:nowrap}.lsc span{opacity:.55;margin:0 3px}
+.lgo{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:16px 0 0;font-size:15px;line-height:1.6}.lgo>div:first-child{text-align:right}.lgo span{color:#ffffffc2}
+.now2{margin:20px auto 0;border-top:1px solid #ffffff2e;max-width:720px}.now2 div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid #ffffff2e;font-size:16px}.now2 span{color:#ffffffc2}.now2 b{font-size:18px;text-align:right}.now2 em{font-style:normal;color:var(--gold)}
+#livebox{margin-bottom:28px;scroll-margin-top:128px}#livebox .pv{margin:0}.flow2{list-style:none;margin:6px 0 0;padding:0}.flow2 li{display:grid;grid-template-columns:52px 1fr auto;gap:10px;align-items:center;padding:12px 0;border-top:1px solid var(--line);font-size:16px}.flow2 li:first-child{border:0}.flow2 .m{font:700 22px/1 "Sofia Sans Extra Condensed",sans-serif;color:var(--mute)}.flow2 small{display:block;color:var(--mute);font-size:14px;margin-top:2px}.flow2 .s{font:700 24px/1 "Sofia Sans Extra Condensed",sans-serif}.flow2 i{display:inline-block;width:11px;height:15px;border-radius:2px;background:#f2b705;vertical-align:-2px;margin-right:7px}.flow2 i.r{background:#d61f3a}
+.st2{display:grid;gap:14px;margin-top:10px}.st2 p{display:grid;grid-template-columns:52px 1fr 52px;margin:0;text-align:center;font-size:15px;color:var(--mute)}.st2 b{font:700 23px/1 "Sofia Sans Extra Condensed",sans-serif;color:var(--ink)}.st2 .bar{display:flex;gap:3px;height:7px;margin-top:6px}.st2 .bar i{border-radius:2px;background:#9aa7ba;min-width:3px}.st2 .bar i.me{background:var(--acc)}
+#cald{border:0;border-radius:16px;padding:24px;width:min(400px,calc(100vw - 32px));background:var(--card);color:var(--ink)}#cald::backdrop{background:#0008}#cald h3{margin:0 0 8px}#cald p{margin:0 0 14px;line-height:1.55}#cald ul{list-style:none;margin:0 0 18px;padding:0}#cald li{padding:9px 0;border-top:1px solid var(--line);font-size:15px}#cald li b{display:inline-block;min-width:92px}
+#cald a,#cald button{display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;border-radius:6px;font:inherit;font-weight:700;margin:0 0 8px;cursor:pointer;box-sizing:border-box;text-decoration:none;border:1px solid var(--line);background:none;color:var(--ink)}#cald a:first-of-type{border:0;background:var(--blue);color:#fff}#cald #cal-x{border:0;color:var(--mute);min-height:44px;margin:0}#cald .note{font-size:14px;margin:4px 0 8px}
 .acct{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;margin:0 0 16px;font-size:15px}.acct span{margin-right:auto}
 .acct button,.tm-r{border:0;background:none;color:var(--acc);font:inherit;font-weight:700;min-height:44px;padding:0 4px;cursor:pointer}
 .tm-r{margin:-12px 0 -12px auto;font-size:13px;font-weight:500;color:var(--mute)}
@@ -947,6 +956,8 @@ h2+.sub{margin-bottom:0}.ot4{font-size:15px;font-weight:500;color:var(--mute);ma
   <div class="sh-b"><button id="sh-go" class="fz-save">공유하기</button><button id="sh-save">이미지 저장</button><button id="sh-copy">문구 복사</button></div>
   <p class="td-n" id="sh-msg" role="status"></p>
 </dialog>
+<dialog id="cald" aria-labelledby="cald-h"><h3 id="cald-h"></h3><p>한 번만 추가해 두면 새 경기와 바뀐 킥오프 시간이 저절로 반영돼요.</p><ul id="cald-l"></ul>
+<a id="cal-1"></a><a id="cal-2"></a><button id="cal-f">파일로 한 번만 받기</button><p class="note" id="cald-n"></p><button id="cal-x">닫기</button></dialog>
 <dialog id="teamdlg" aria-labelledby="teamdlg-h">
   <div class="td-h"><h2 id="teamdlg-h">응원팀 고르기</h2><button id="teamclose" aria-label="닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <p class="td-n" id="teamnote"></p>
@@ -967,6 +978,7 @@ h2+.sub{margin-bottom:0}.ot4{font-size:15px;font-weight:500;color:var(--mute);ma
 <div class="subnav" id="mnav" data-tab="match"><div class="wrap"><div class="seg" role="group" aria-label="프리뷰 바로가기"><button data-jump="brief" aria-pressed="true">요약</button><button data-jump="cmp" aria-pressed="false">전력</button><button data-jump="inj" aria-pressed="false">부상</button><button data-jump="issues" aria-pressed="false">이슈</button><button data-jump="pvseg" data-pv="lu" aria-pressed="false">라인업</button><button data-jump="pvseg" data-pv="hist" aria-pressed="false">역사</button></div></div></div>
 <section class="band" id="preview" data-tab="match">
   <div class="wrap">
+    <div id="livebox" hidden></div>
     <div class="sec-h"><div><h2 id="pv-title">매치 프리뷰</h2><p id="pv-sub"></p></div><button class="peekb" id="oppbtn" hidden>상대 팀 자세히 보기</button></div>
     <div class="card keyc"><h3>30초 요약</h3><dl class="brief" id="brief"></dl><details class="fold" id="keysf"><summary>관전 포인트 더 보기<i class="chev"></i></summary><ol class="keys" id="keys"></ol></details></div>
     <div class="pv">
@@ -1323,7 +1335,7 @@ function autoPV(o){
   const g_ = A.inj.filter(off).sort((x, y) => (A.p.find(p => p.k === y[0])?.min || 0) - (A.p.find(p => p.k === x[0])?.min || 0)).map(r => r[0]), d_ = A.inj.filter(r => r[2] === "doubt").map(r => r[0]);
   return {auto: true, headline: `${MEN} vs ${on}`, issues: S, keys: K, injuries: {[ME]: A.inj, [o]: B.inj}, injAsOf: CL.asOf.slice(0, 10),
     brief: {out: [g_.length ? `${g_.slice(0, 4).join("·")}${g_.length > 4 ? ` 등 ${g_.length}명` : ""} 결장` : "", d_.length ? `${d_.slice(0, 3).join("·")} 불투명` : ""].filter(Boolean).join(", ") || "알려진 결장자 없음",
-      watch: ma ? `${ma[1].k} 자리를 누가 메울지, 상대 ${b1.k}(${b1.g}골)을 어떻게 막을지` : `${a1.k}(${a1.g}골)과 ${b1.k}(${b1.g}골)의 득점 대결`},
+      watch: ma ? `${ma[1].k} 자리를 누가 메울지, 상대 ${b1.k}(${b1.g}골)${josa(b1.k, "을", "를").slice(-1)} 어떻게 막을지` : `${a1.k}(${a1.g}골)${josa(a1.k, "과", "와").slice(-1)} ${b1.k}(${b1.g}골)의 득점 대결`},
     lineups: A.lu && B.lu ? {auto: true, src: "지난 경기 선발에서 부상·정지 선수만 바꾼 자동 예상이에요. 감독이 쉬게 하는 선수까지는 알 수 없어요. 자료: ESPN, 판타지 프리미어리그", [ME]: A.lu, [o]: B.lu} : null};
 }
 /* older data kept the official eleven in place of the forecast */
@@ -1557,6 +1569,71 @@ if(window.WEB && nx?.ko && !nx.tbc && CL?.ids){
       if(ev && useOfficial(await g(`${B}summary?event=${ev}`))) got = true;
     }catch(e){} busy = false; };
   look(); setInterval(look, 15e3); document.addEventListener("visibilitychange", look);
+}
+/* live score, goals, cards, table as it stands and my prediction, straight from ESPN (public site only). Nothing changes on screen when it cannot be reached. */
+if(window.WEB && nx?.ko && !nx.tbc && CL?.ids){
+  const B = "https://site.api.espn.com/apis/site/v2/sports/soccer/", ko = Date.parse(nx.ko), home = nx.ha === "H", HC = home ? ME : nx.opp, AC = home ? nx.opp : ME, KEY = `${HC}-${AC}-${nx.ko.slice(0, 10)}`;
+  const CODE = Object.fromEntries(Object.entries(CL.ids).map(([c, i]) => [i, c])), day = nx.ko.slice(0, 10).replace(/-/g, "");
+  const mem = (k, v) => { try{ if(v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); }catch(e){} return null; };
+  const veiled = k => mem("bm-hide") === "1" && mem("bm-seen") !== k;
+  { const l = played[played.length - 1], b = document.querySelector("#hero .lastb"); if(l && b && veiled("L" + l.md)){ b.innerHTML = "지난 경기 <b>결과 보기</b> ›"; b.addEventListener("click", () => mem("bm-seen", "L" + l.md)); } }
+  const get = async u => { const r = await fetch(B + u, {credentials: "omit", referrerPolicy: "no-referrer", cache: "no-store"}); if(!r.ok) throw r.status; return r.json(); };
+  const read = e => { const c = e.competitions[0], s = c.status || e.status, by = w => c.competitors.find(x => x.homeAway === w), h = by("home"), a = by("away");
+    return {id: e.id, ko: Date.parse(e.date), H: CODE[h.team.id], A: CODE[a.team.id], ids: [h.team.id, a.team.id], hs: +h.score || 0, as: +a.score || 0, st: s.type.state, per: s.period, half: s.type.name === "STATUS_HALFTIME", pens: /PEN/.test(s.type.name), off: /POSTPONED|CANCEL|ABANDON|SUSPEND/.test(s.type.name), clk: s.displayClock || "", det: c.details || [],
+      stat: k => [h, a].map(t => parseFloat(t.statistics?.find(x => x.name === k)?.displayValue))}; };
+  const past = {}; let next = 0, busy = false, over = false, shown = null, state = "", helps = {}, goalsN = -1;
+  /* league matches our table does not count yet, from earlier days as well */
+  async function behind(){
+    const ds = [...new Set((C?.all || []).filter(g => g[1] && !Number.isFinite(g[4]) && Date.parse(g[1]) < Date.now()).map(g => g[1].slice(0, 10).replace(/-/g, "")))].filter(d => d !== day);
+    if(ds.length > 3) return null; const out = [];
+    for(const d of ds){ past[d] = past[d] || (await get(`eng.1/scoreboard?dates=${d}`)).events; out.push(...past[d]); }
+    return out; }
+  function place(evs){
+    const R = D.table.map(r => ({c: r[0], gd: r[5] - r[6], gf: r[5], pts: r[7]})), m = Object.fromEntries(R.map(r => [r.c, r])); let going = false;
+    evs.map(read).forEach(x => { const g = C?.all?.find(g => g[2] === x.H && g[3] === x.A); if(!g || Number.isFinite(g[4]) || x.off || x.st === "pre") return; if(x.st === "in") going = true;
+      for(const [c, f, a] of [[x.H, x.hs, x.as], [x.A, x.as, x.hs]]){ const r = m[c]; r.gd += f - a; r.gf += f; r.pts += f > a ? 3 : f === a ? 1 : 0; } });
+    R.sort((p, q) => q.pts - p.pts || q.gd - p.gd || q.gf - p.gf); return {to: R.findIndex(r => r.c === ME) + 1, going}; }
+  function paint(x, tb){
+    const fin = x.st === "post", hid = veiled(KEY), who = (t, p) => CL.t[t]?.nm?.[p?.id] || p?.shortName || p?.displayName || "", side = d => String(d.team?.id) === String(x.ids[0]) ? HC : AC;
+    let a = 0, b = 0; const ev = x.det.filter(d => !d.shootout && (d.scoringPlay || d.redCard || d.yellowCard)).map(d => { const t = side(d), p = d.athletesInvolved?.[0], m = d.clock?.displayValue || "", own = d.ownGoal;
+      if(d.scoringPlay) t === HC ? a++ : b++; const pt = own ? (t === HC ? AC : HC) : t;
+      return {m, t, n: who(pt, p) || "선수 확인 중", g: d.scoringPlay, r: d.redCard, tag: own ? "자책골" : d.penaltyKick ? "페널티" : "", as: helps[m + "|" + p?.id], s: d.scoringPlay ? `${a}-${b}` : ""}; });
+    const goals = t => { const o = new Map(); ev.filter(e => e.g && e.t === t).forEach(e => { const k = e.n + (e.tag === "자책골" ? " (자책)" : ""); o.set(k, [...(o.get(k) || []), e.m + (e.tag === "페널티" ? " PK" : "")]); }); return [...o].map(([n, m]) => `<b>${esc(n)}</b> <span>${esc(m.join(", "))}</span>`).join("<br>"); };
+    const mn = x.clk.replace(/'$/, "").replace("'+", "+").replace(/'/g, ""), when = fin ? "경기 종료" : x.half ? "하프타임" : x.pens ? "승부차기" : `${x.per === 1 ? "전반" : x.per === 2 ? "후반" : "연장"} ${mn}분`;
+    const my = !nx.cup && nx === nxL ? SHARE.pred : null, gm = home ? x.hs : x.as, go = home ? x.as : x.hs, sg = Math.sign, hit = my && (my[0] === gm && my[1] === go ? 3 : sg(my[0] - my[1]) === sg(gm - go) ? 1 : 0);
+    const pr = my ? `<div><span>내 예측 ${home ? my.join("-") : [my[1], my[0]].join("-")}</span><b>${hit ? `<em>${fin ? (hit === 3 ? "스코어 적중 +3점" : "승무패 적중 +1점") : hit === 3 ? "지금 적중 중" : "승무패 맞는 중"}</em>` : fin ? "빗나감" : "아직 빗나가는 중"}</b></div>` : "";
+    const from = rank[ME], mv = tb && from ? `<div><span>${fin && !tb.going ? "리그 순위" : fin ? "다른 경기가 이대로 끝나면" : "모든 경기가 이대로 끝나면"}</span><b>${tb.to === from ? `${from}위 그대로` : `${from}위 → <em>${tb.to}위</em>`}</b></div>` : "";
+    const nn = fin && upAll.find(f => f !== nx && Date.parse(f.ko) > ko), nk = nn && kst(nn.ko);
+    const Q = $("hero"), top = `<span class="lvt">${fin ? "" : "<i></i>"}${esc(when)}</span>${fin && !hid ? `<button class="rt" data-lv="hide">결과 가리기</button>` : `<span class="rt" id="lv-rt">${hid ? esc(compL(nx)) : "저절로 바뀌어요"}</span>`}`;
+    const mid = hid ? `<div class="lsc" role="img" aria-label="결과를 가렸어요">?<span>:</span>?</div>` : `<div class="lsc" role="img" aria-label="${esc(tname(HC))} ${x.hs}, ${esc(tname(AC))} ${x.as}">${x.hs}<span>:</span>${x.as}</div>`;
+    const gl = goals(HC), ga = goals(AC), low = hid ? `<p style="text-align:center;margin:18px 0 0;color:#ffffffc2">결과를 가렸어요. 다시보기를 다 본 뒤에 눌러 주세요.</p>` : `${gl || ga ? `<div class="lgo"><div>${gl}</div><div>${ga}</div></div>` : ""}<div class="now2">${mv}${pr}${nn ? `<div><span>다음 경기</span><b>${nk.m}/${nk.d} (${WK[nk.wd]}) ${esc(tname(nn.opp))} ${nn.ha === "H" ? "홈" : nn.ha === "A" ? "원정" : ""}</b></div>` : ""}</div>`;
+    const cta = hid ? `<button data-lv="show">결과 보기</button>` : fin ? `<button data-lv="down">경기 기록 보기</button><button data-share="last">결과 공유 카드</button>` : `<button data-go="fan/ch">채팅 들어가기</button><button data-lv="hide">결과 가리기</button>`;
+    const L = [...ev].reverse(), li = e => `<li><span class="m">${esc(e.m)}</span><span>${e.g ? "" : `<i class="${e.r ? "r" : ""}"></i>`}<b>${esc(e.n)}</b><small>${esc(tname(e.t))} ${e.g ? "골" : e.r ? "퇴장" : "경고"}${e.tag ? ` · ${e.tag}` : ""}${e.as ? ` · 도움 ${esc(e.as)}` : ""}</small></span><span class="s">${e.s}</span></li>`;
+    const st = [["점유율", "possessionPct", "%"], ["슈팅", "totalShots", ""], ["유효 슈팅", "shotsOnTarget", ""], ["코너킥", "wonCorners", ""]].map(([n, k, u_]) => [n, x.stat(k), u_]).filter(r => r[1].every(Number.isFinite) && r[1][0] + r[1][1] > 0);
+    const box = hid ? "" : `<div class="pv"><div class="card"><h3>경기 흐름</h3>${L.length ? `<ul class="flow2">${L.slice(0, 6).map(li).join("")}</ul>${L.length > 6 ? `<details class="fold"><summary>${L.length - 6}개 더 보기<i class="chev"></i></summary><ul class="flow2">${L.slice(6).map(li).join("")}</ul></details>` : ""}` : `<p class="note">아직 골이나 카드가 없어요.</p>`}</div>${st.length ? `<div class="card"><h3>${fin ? "경기 기록" : "지금까지 기록"}</h3><div class="st2">${st.map(([n, [p, q], u_]) => `<div><p><b>${Math.round(p)}${u_}</b><span>${n}</span><b>${Math.round(q)}${u_}</b></p><div class="bar"><i class="${home ? "me" : ""}" style="flex:${p}"></i><i class="${home ? "" : "me"}" style="flex:${q}"></i></div></div>`).join("")}</div><p class="note">ESPN 집계 · 실제 경기보다 조금 늦을 수 있어요</p></div>` : ""}</div>`;
+    const now = JSON.stringify([top, mid, low, cta, box]); if(now === state) return; state = now;
+    Q.querySelector(".htop").innerHTML = top; Q.querySelector(".mid").innerHTML = mid;
+    for(const s of [".strip", ".goal", ".meta", ".lastb", "#lv-low"]) Q.querySelector(s)?.remove();
+    Q.querySelector(".vs").insertAdjacentHTML("afterend", `<div id="lv-low">${low}</div>`); Q.querySelector(".hcta").innerHTML = cta;
+    const op = !!$("livebox").querySelector("details[open]"); $("livebox").innerHTML = box; $("livebox").hidden = !box; if(op) $("livebox").querySelector("details")?.setAttribute("open", "");
+    if(fin && !hid) SHARE.now = {...nx, s: [gm, go], d: kst(nx.ko).key, sc: ev.filter(e => e.g && e.t === ME).map(e => e.n + (e.tag === "페널티" ? "(PK)" : e.tag ? "(자책 유도)" : "")).join(", ")}; else SHARE.now = null;
+  }
+  const again = () => { if(shown) paint(...shown); };
+  $("hero").addEventListener("click", e => { const b = e.target.closest("[data-lv]"); if(!b) return; const v = b.dataset.lv;
+    if(v === "down"){ $("livebox").scrollIntoView({block: "start"}); return; }
+    if(v === "hide"){ mem("bm-hide", "1"); mem("bm-seen", ""); } else { mem("bm-seen", KEY); } again(); $("hero").querySelector("[data-lv]")?.focus({preventScroll: true}); });
+  document.addEventListener("bm-pred", again);
+  const live = async () => {
+    const n = Date.now(); if(busy || over || document.hidden || n < next || n < ko - 6e4 || n > ko + 1296e5) return;
+    busy = true; next = n + 19e3;
+    try{ const evs = (await get(`${nx.cup ? "all" : "eng.1"}/scoreboard?dates=${day}`)).events, e = evs.find(e => { const x = read(e); return x.H === HC && x.A === AC; }), x = e && read(e);
+      if(x && !x.off && x.st !== "pre"){
+        const g = x.det.filter(d => d.scoringPlay).length; shown = [x, shown?.[1] || null]; paint(...shown);  /* the score first, the rest follows */
+        if(g !== goalsN){ try{ if(g) for(const k of (await get(`all/summary?event=${x.id}`)).keyEvents || []){ const [s, h] = k.participants || []; if(k.scoringPlay && h?.athlete) helps[(k.clock?.displayValue || "") + "|" + s.athlete.id] = CL.t[CODE[k.team?.id]]?.nm?.[h.athlete.id] || h.athlete.displayName; } goalsN = g; }catch(err){} }
+        let tb = null; if(!nx.cup){ try{ const old = await behind(); tb = old && place([...old, ...evs]); }catch(err){} }
+        shown = [x, tb]; paint(x, tb); over = x.st === "post" && !tb?.going && goalsN === g; }
+    }catch(err){ if(shown && $("lv-rt") && shown[0].st === "in"){ $("lv-rt").textContent = "연결이 잠시 끊겼어요"; state = ""; } } busy = false; };
+  live(); setInterval(live, 5e3); document.addEventListener("visibilitychange", live);
 }
 /* history tab: every league meeting (hist/<my club>.js) plus this season, and hand-checked stories */
 function meets(o){
@@ -1929,12 +2006,13 @@ $("src").innerHTML = D.sources.map(([n,u]) => `<li><a href="${esc(u)}">${esc(n)}
   const icsE = s => String(s).replace(/[\\;,]/g, m => "\\" + m).replace(/\n/g, "\\n");
   const enc = new TextEncoder();
   const fold = line => { let out = "", cur = "", n = 0; for(const ch of line){ const b = enc.encode(ch).length; if(n + b > 73){ out += cur + "\r\n "; cur = ""; n = 1; } cur += ch; n += b; } return out + cur; };
-  const buildICS = () => {
-    const now = icsT(new Date()), L = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Matchday//KO","CALSCALE:GREGORIAN","METHOD:PUBLISH",`X-WR-CALNAME:${MEN} 경기 일정`,"X-WR-TIMEZONE:Asia/Seoul"];
-    upAll.forEach(f => {
+  /* sub: the file phones subscribe to. it keeps past matches (never a score) and changes only when the schedule does */
+  const buildICS = sub => {
+    const now = sub ? "20260801T000000Z" : icsT(new Date()), L = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Matchday//KO","CALSCALE:GREGORIAN","METHOD:PUBLISH",`X-WR-CALNAME:${MEN} 경기 일정`,"X-WR-TIMEZONE:Asia/Seoul", ...(sub ? ["REFRESH-INTERVAL;VALUE=DURATION:PT12H","X-PUBLISHED-TTL:PT12H"] : [])];
+    (sub ? ALLF.map(f => f.ko ? f : {...f, ko: C?.fixtures?.find(x => !f.cup && x.md === f.md)?.ko}).filter(f => f.ko).sort((a, b) => a.ko < b.ko ? -1 : 1) : upAll).forEach(f => {
       const s = new Date(f.ko), e = new Date(s.getTime() + 2*3600e3);
       const title = `⚽ ${f.ha==="H" ? `${MEN} vs ${tname(f.opp)}` : `${tname(f.opp)} vs ${MEN}`}${f.tbc ? " (시간 미정)" : ""}`;
-      L.push("BEGIN:VEVENT", `UID:${ME.toLowerCase()}-${f.cup ? "cup-" + f.comp + "-" + f.round : "pl"}-2026-${f.md ?? ""}@blue-matchday`, `DTSTAMP:${now}`, `DTSTART:${icsT(s)}`, `DTEND:${icsT(e)}`,
+      L.push("BEGIN:VEVENT", `UID:${ME.toLowerCase()}-${f.cup ? "cup-" + f.comp + "-" + f.round + "-" + f.opp + f.ha : "pl"}-2026-${f.md ?? ""}@blue-matchday`, `DTSTAMP:${now}`, `DTSTART:${icsT(s)}`, `DTEND:${icsT(e)}`,
         `SUMMARY:${icsE(title)}`, `DESCRIPTION:${icsE(`${compL(f)} · ${f.ha==="H" ? "홈" : "원정"}${tvKo(f) ? " · 중계 " + tvKo(f) : ""}`)}`);
       if(f.venue) L.push(`LOCATION:${icsE(f.venue)}`);
       L.push("BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:킥오프 1시간 전","TRIGGER:-PT1H","END:VALARM","END:VEVENT");
@@ -1943,7 +2021,16 @@ $("src").innerHTML = D.sources.map(([n,u]) => `<li><a href="${esc(u)}">${esc(n)}
     return L.map(fold).join("\r\n") + "\r\n";
   };
   const showTxt = t => { $("icsbox").hidden = false; const ta = $("icsbox").querySelector("textarea"); ta.value = t; ta.focus(); ta.select(); };
-  $("ics").onclick = async () => {
+  if(window.WEB) window.ICS = () => buildICS(true);
+  const viaPhone = () => { const p = location.host + location.pathname.replace(/[^/]*$/, "") + `cal/${ME}.ics`, ios = /iPhone|iPad|Macintosh/.test(navigator.userAgent), L = [["아이폰·맥 캘린더에 추가", "webcal://" + p], ["구글 캘린더에 추가", "https://calendar.google.com/calendar/r?cid=" + encodeURIComponent("webcal://" + p)]];
+    if(!ios) L.reverse(); L.forEach(([t, u], i) => { const a = $("cal-" + (i + 1)); a.textContent = t; a.href = u; if(u.startsWith("https")){ a.target = "_blank"; a.rel = "noopener"; } });
+    $("cald-h").textContent = `${MEN} 일정, 폰 캘린더로 받기`;
+    $("cald-l").innerHTML = upAll.slice(0, 3).map(f => { const k = kst(f.ko); return `<li><b>${k.m}/${k.d} (${WK[k.wd]})</b>${f.tbc ? "시간 미정" : hm(k)} ${esc(tname(f.opp))} ${f.ha === "H" ? "홈" : f.ha === "A" ? "원정" : ""}</li>`; }).join("");
+    $("cald-n").textContent = ios ? "추가할 때 '알림 제거'가 켜져 있으면 꺼 주세요. 그래야 킥오프 1시간 전에 알려줘요." : "구글 캘린더 앱에서 바로 안 되면 PC에서 한 번 추가해 주세요. 알림은 구글 캘린더 설정에서 켜야 해요. '파일로 받기'에는 킥오프 1시간 전 알림이 들어 있지만, 바뀐 시간은 반영되지 않아요.";
+    $("cald").showModal(); };
+  $("cal-x").onclick = () => $("cald").close(); $("cal-f").onclick = () => { $("cald").close(); saveICS(); };
+  $("ics").onclick = () => window.WEB ? viaPhone() : saveICS();
+  const saveICS = async () => {
     const txt = buildICS(), msg = $("ics-msg"), n = upAll.length;
     if(!DL){ msg.textContent = ""; showTxt(txt); return; }
     try{ await DL.save({filename:"matchday.ics", data:txt}); msg.textContent = `남은 ${n}경기(컵 포함)를 저장했어요. 파일을 열면 캘린더 앱에 추가되고, 킥오프 1시간 전에 알림이 옵니다.`; }
@@ -2199,7 +2286,7 @@ const SHARE = {pred: null};
       db.collection("preds").onSnapshot(s => {
         clearTimeout(T0); msg("");
         FZ.P = docsOf(s); FZ.liveP = FZ.liveP || !s.metadata?.fromCache; N = Object.fromEntries(Object.entries(FZ.P).map(([id, d]) => [id, norm(d?.p)]));
-        const my = minePred()[PK_]; SHARE.pred = my ? (pm.ha==="H" ? my.slice(0, 2) : [my[1], my[0]]) : null;
+        const my = minePred()[PK_]; SHARE.pred = my ? (pm.ha==="H" ? my.slice(0, 2) : [my[1], my[0]]) : null; document.dispatchEvent(new Event("bm-pred"));
         if(!touched && my) mine = my.slice(0, 2);
         drawAll(); resolveNames();
       }, () => { clearTimeout(T0); msg("예측을 불러오지 못했어요."); });
@@ -2220,7 +2307,7 @@ const SHARE = {pred: null};
   const lastF = played[played.length - 1];
   async function draw(kind){
     const W = 1080, H = 1350, M = 72, cv = document.createElement("canvas"); cv.width = W; cv.height = H;
-    const g = cv.getContext("2d"), f = kind === "next" ? nx : lastF, NF = '"Sofia Sans Extra Condensed",' + FONT;
+    const g = cv.getContext("2d"), f = kind === "next" ? nx : SHARE.now || lastF, NF = '"Sofia Sans Extra Condensed",' + FONT;
     try{ await Promise.all([document.fonts.load(`700 100px ${NF}`, "0123"), document.fonts.load(`700 60px ${FONT}`, "첼시")]); }catch(e){}
     const [CB, CD, CA] = BM.P[ME], CM = rgb(mix(hex2rgb(CD), hex2rgb(CB), .5));
     g.fillStyle = CD; g.fillRect(0, 0, W, H);
@@ -2253,9 +2340,9 @@ const SHARE = {pred: null};
       T_("-", W / 2, 1000, 220, 500, dim, "center", NF); T_(String(hs), W / 2 - 80, 1020, 330, 700, hs < as ? dim : "#fff", "right", NF); T_(String(as), W / 2 + 80, 1020, 330, 700, as < hs ? dim : "#fff", "left", NF);
       T_(`${MEN} ${{W: "승리", D: "무승부", L: "패배"}[r]} · ${k.m}월 ${k.d}일`, W / 2, 1090, 44, 700);
       if(f.sc){ const t = `득점 ${f.sc}`; T_(t.length > 36 ? t.slice(0, 35) + "…" : t, W / 2, 1146, 36, 500, "#ffffffd9"); }
-      const PK = D.post?.md === f.md ? D.post : null, top = PK?.rt?.list?.[0];
+      const PK = !SHARE.now && D.post?.md === f.md ? D.post : null, top = PK?.rt?.list?.[0];
       if(top){ T_(`최고 평점 ${top[0]} ${(+top[1]).toFixed(1)}`, W / 2, 1212, 42, 700, CA); T_(PK.rt.src, W / 2, 1254, 28, 500, "#ffffffb3"); }
-      cv.txt = `⚽ ${tname(Hc)} ${hs}-${as} ${tname(Ac)} (${f.md}R · ${k.m}/${k.d})${f.sc ? `\n${MEN} 득점: ${f.sc}` : ""}${top ? `\n최고 평점 ${top[0]} ${(+top[1]).toFixed(1)}` : ""}`;
+      cv.txt = `⚽ ${tname(Hc)} ${hs}-${as} ${tname(Ac)} (${compS(f)} · ${k.m}/${k.d})${f.sc ? `\n${MEN} 득점: ${f.sc}` : ""}${top ? `\n최고 평점 ${top[0]} ${(+top[1]).toFixed(1)}` : ""}`;
     }
     if(ph) T_(`사진 ${sp.by} · ${sp.lic}`, W / 2, 1316, 26, 500, "#ffffff99");
     return cv;
