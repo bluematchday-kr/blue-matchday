@@ -760,6 +760,78 @@ window.DATA = {
       "by": "Trevor Littlewood",
       "lic": "CC BY-SA 2.0",
       "src": "https://commons.wikimedia.org/wiki/File:St_James_Park_seen_over_intervening_buildings_-_geograph.org.uk_-_6051661.jpg"
+    },
+    "ARS": {
+      "name": "에미레이츠 스타디움",
+      "by": "Arne Müseler",
+      "lic": "CC BY-SA 3.0 de",
+      "src": "https://commons.wikimedia.org/wiki/File:London_Emirates_Stadium_arsenal.jpg"
+    },
+    "BHA": {
+      "name": "아멕스 스타디움",
+      "by": "Hassocks5489",
+      "lic": "CC0 1.0",
+      "src": "https://commons.wikimedia.org/wiki/File:American_Express_Community_Stadium_on_09-08-2011_(BHAFC_v_Gillingham,_League_Cup_First_Round)_(5).JPG"
+    },
+    "BOU": {
+      "name": "바이탈리티 스타디움",
+      "by": "Matthew Jackson",
+      "lic": "CC BY-SA 3.0",
+      "src": "https://commons.wikimedia.org/wiki/File:Deancourt_14092013_vblackpool.jpg"
+    },
+    "BRE": {
+      "name": "지테크 커뮤니티 스타디움",
+      "by": "AndyScott",
+      "lic": "CC BY-SA 4.0",
+      "src": "https://commons.wikimedia.org/wiki/File:Brentford_Community_Stadium_2020.jpg"
+    },
+    "EVE": {
+      "name": "힐 디킨슨 스타디움",
+      "by": "Idontremembermylogin",
+      "lic": "CC0 1.0",
+      "src": "https://commons.wikimedia.org/wiki/File:Everton_Stadium_in_Rugby_League_Formation.jpg"
+    },
+    "FUL": {
+      "name": "크레이븐 코티지",
+      "by": "Quintin Soloviev",
+      "lic": "CC BY 4.0",
+      "src": "https://commons.wikimedia.org/wiki/File:Craven_Cottage_(Fulham).jpg"
+    },
+    "HUL": {
+      "name": "MKM 스타디움",
+      "by": "BigDom",
+      "lic": "퍼블릭 도메인",
+      "src": "https://commons.wikimedia.org/wiki/File:KC_Stadium_before_Hull_v_Burnley.jpg"
+    },
+    "LIV": {
+      "name": "안필드",
+      "by": "FYI2023",
+      "lic": "CC0 1.0",
+      "src": "https://commons.wikimedia.org/wiki/File:Anfield_Road_Stand_in_May_2024.jpg"
+    },
+    "MCI": {
+      "name": "에티하드 스타디움",
+      "by": "Espandero, Blackcat 보정",
+      "lic": "CC BY-SA 4.0",
+      "src": "https://commons.wikimedia.org/wiki/File:Man_City_v_Swansea_oct_2012_retouched.jpg"
+    },
+    "NFO": {
+      "name": "시티 그라운드",
+      "by": "NottinghamNinja",
+      "lic": "CC BY 4.0",
+      "src": "https://commons.wikimedia.org/wiki/File:NFFC_The_Bridgford_Stand_2025.jpg"
+    },
+    "SUN": {
+      "name": "스타디움 오브 라이트",
+      "by": "Quintin Soloviev",
+      "lic": "CC BY 4.0",
+      "src": "https://commons.wikimedia.org/wiki/File:Stadium_of_Light_(Sunderland).jpg"
+    },
+    "TOT": {
+      "name": "토트넘 홋스퍼 스타디움",
+      "by": "Bluejam",
+      "lic": "CC BY-SA 4.0",
+      "src": "https://commons.wikimedia.org/wiki/File:Tottenham_Hotspur_Stadium_South_Stand.jpg"
     }
   },
   "h2h": {
