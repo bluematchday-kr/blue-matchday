@@ -449,7 +449,7 @@ h3 .asof{font-size:13px;font-weight:400;color:var(--mute);margin-left:6px}
 .subnav .seg button{flex:1}
 .band[data-sub]{padding-top:28px}
 .scseg{display:none}
-#fz-msg{margin:0 0 8px}.fanft{padding-top:0!important}#fanp,#fanc{padding-bottom:16px!important}
+.chatoff #thr,.chatoff #thr-room,.chatoff #thr-h+.sub{display:none!important}.choff p{margin:14px 0 0;font-size:17px;line-height:1.6;word-break:keep-all}#fz-msg{margin:0 0 8px}.fanft{padding-top:0!important}#fanp,#fanc{padding-bottom:16px!important}
 @media(max-width:920px){.scseg{display:flex}.scseg button{flex:1}.side-col{gap:12px}.side-col[data-show=all] .sc-che,.side-col[data-show=che] .sc-all{display:none}.side-col.solo .scseg{display:none}}
 @media(max-width:640px){
   .subnav{top:52px}.subnav .seg{max-width:none}
@@ -1148,7 +1148,7 @@ h2+.sub{margin-bottom:0}.ot4{font-size:15px;font-weight:500;color:var(--mute);ma
 
 <script src="config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js" crossorigin="anonymous"></script>
-<script src="web.js?v=7cbc0114"></script>
+<script src="web.js?v=23e9b326"></script>
 <script>{const v=Date.now();document.write('<script src="core.js?v='+v+'"><\/script><script src="data.js?v='+v+'"><\/script><script src="clubs.js?v='+v+'"><\/script><script src="hist/'+BM.me+'.js?v='+v+'"><\/script>')}</script>
 <script>
 {
@@ -1234,6 +1234,7 @@ const niceT = s => { const m = /^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{2}):(\d{2}))?
 const C = window.CORE && window.CORE.table?.length === 20 ? window.CORE : null;
 const NM = D.names || {};
 const pname = n => NM[n] || n;
+const CHATOFF = window.BM_CONFIG?.chat === "closed";  /* web/config.json "chat": "closed" pauses the chat; the database refuses posts by itself (set_chat) */
 /* ===== team mode: whose matchday is this? (the visitor's own club, or one being looked at) ===== */
 const ME = T[BM.me] && (BM.me === "CHE" || C?.all?.length) ? BM.me : "CHE", FAV = BM.fav, PEEK = ME !== FAV;
 if(ME !== BM.me) BM.paint(ME);
@@ -1402,7 +1403,7 @@ function hero(){
   </div>
   <div class="goal" id="goal"></div>
   <div class="meta">${tvKo(nx) ? `<span>중계 ${esc(tvKo(nx))}</span>` : ""}<span id="fresh"></span></div>
-  <div class="hcta">${liveWin(nx) ? `<button data-go="fan/ch" class="livebtn"><i></i>경기 채팅 열림</button>` : `<button data-go="fan/an">경기 분석 보기</button>`}<button data-share="next">공유 카드</button></div>${(l => l?.xi?.length && Date.now() - Date.parse(l.d) < 5 * 864e5 ? `<button class="lastb" data-go="last/game">지난 경기 <b>${esc(l.ha === "H" ? `${MEN} ${l.s[0]}-${l.s[1]} ${tname(l.opp)}` : `${tname(l.opp)} ${l.s[1]}-${l.s[0]} ${MEN}`)}</b> 기록 보기 ›</button>` : "")(played[played.length - 1])}`;
+  <div class="hcta">${liveWin(nx) && !CHATOFF ? `<button data-go="fan/ch" class="livebtn"><i></i>경기 채팅 열림</button>` : `<button data-go="fan/an">경기 분석 보기</button>`}<button data-share="next">공유 카드</button></div>${(l => l?.xi?.length && Date.now() - Date.parse(l.d) < 5 * 864e5 ? `<button class="lastb" data-go="last/game">지난 경기 <b>${esc(l.ha === "H" ? `${MEN} ${l.s[0]}-${l.s[1]} ${tname(l.opp)}` : `${tname(l.opp)} ${l.s[1]}-${l.s[0]} ${MEN}`)}</b> 기록 보기 ›</button>` : "")(played[played.length - 1])}`;
 }
 $("hero").innerHTML = hero();
 
@@ -1633,7 +1634,7 @@ if(window.WEB && nx?.ko && !nx.tbc && CL?.ids){
     const Q = $("hero"), top = `<span class="lvt">${fin ? "" : "<i></i>"}${esc(when)}</span>${fin && !hid ? `<button class="rt" data-lv="hide">결과 가리기</button>` : `<span class="rt" id="lv-rt">${hid ? esc(compL(nx)) : "저절로 바뀌어요"}</span>`}`;
     const mid = hid ? `<div class="lsc" role="img" aria-label="결과를 가렸어요">?<span>:</span>?</div>` : `<div class="lsc" role="img" aria-label="${esc(tname(HC))} ${x.hs}, ${esc(tname(AC))} ${x.as}">${x.hs}<span>:</span>${x.as}</div>`;
     const gl = goals(HC), ga = goals(AC), low = hid ? `<p style="text-align:center;margin:18px 0 0;color:#ffffffc2">결과를 가렸어요. 다시보기를 다 본 뒤에 눌러 주세요.</p>` : `${gl || ga ? `<div class="lgo"><div>${gl}</div><div>${ga}</div></div>` : ""}<div class="now2">${mv}${pr}${nn ? `<div><span>다음 경기</span><b>${nk.m}/${nk.d} (${WK[nk.wd]}) ${esc(tname(nn.opp))} ${nn.ha === "H" ? "홈" : nn.ha === "A" ? "원정" : ""}</b></div>` : ""}</div>`;
-    const cta = hid ? `<button data-lv="show">결과 보기</button>` : fin ? `<button data-lv="down">경기 기록 보기</button><button data-share="last">결과 공유 카드</button>` : `<button data-go="fan/ch">채팅 들어가기</button><button data-lv="hide">결과 가리기</button>`;
+    const cta = hid ? `<button data-lv="show">결과 보기</button>` : fin ? `<button data-lv="down">경기 기록 보기</button><button data-share="last">결과 공유 카드</button>` : `${CHATOFF ? `<button data-go="fan/an">경기 분석 보기</button>` : `<button data-go="fan/ch">채팅 들어가기</button>`}<button data-lv="hide">결과 가리기</button>`;
     const L = [...ev].reverse(), li = e => `<li><span class="m">${esc(e.m)}</span><span>${e.g ? "" : `<i class="${e.r ? "r" : ""}"></i>`}<b>${esc(e.n)}</b><small>${esc(tname(e.t))} ${e.g ? "골" : e.r ? "퇴장" : "경고"}${e.tag ? ` · ${e.tag}` : ""}${e.as ? ` · 도움 ${esc(e.as)}` : ""}</small></span><span class="s">${e.s}</span></li>`;
     const st = [["점유율", "possessionPct", "%"], ["슈팅", "totalShots", ""], ["유효 슈팅", "shotsOnTarget", ""], ["코너킥", "wonCorners", ""]].map(([n, k, u_]) => [n, x.stat(k), u_]).filter(r => r[1].every(Number.isFinite) && r[1][0] + r[1][1] > 0);
     const box = hid ? "" : `<div class="pv"><div class="card"><h3>경기 흐름</h3>${L.length ? `<ul class="flow2">${L.slice(0, 6).map(li).join("")}</ul>${L.length > 6 ? `<details class="fold"><summary>${L.length - 6}개 더 보기<i class="chev"></i></summary><ul class="flow2">${L.slice(6).map(li).join("")}</ul></details>` : ""}` : `<p class="note">아직 골이나 카드가 없어요.</p>`}</div>${st.length ? `<div class="card"><h3>${fin ? "경기 기록" : "지금까지 기록"}</h3><div class="st2">${st.map(([n, [p, q], u_]) => `<div><p><b>${Math.round(p)}${u_}</b><span>${n}</span><b>${Math.round(q)}${u_}</b></p><div class="bar"><i class="${home ? "me" : ""}" style="flex:${p}"></i><i class="${home ? "" : "me"}" style="flex:${q}"></i></div></div>`).join("")}</div><p class="note">ESPN 집계 · 실제 경기보다 조금 늦을 수 있어요</p></div>` : ""}</div>`;
@@ -2341,6 +2342,7 @@ const predTxt = (p, f) => p.length === 1 ? (p[0] ? `${p[0] > 0 ? MEN : tname(f.o
   /* two rooms: this match first, and one for everybody */
   let room = TK ? "m" : "all"; const RK = () => room === "all" ? "ALL" : TK, tid = k => { const n = kst(new Date()); return k.key === n.key ? hm(k) : `${k.m}/${k.d} ${hm(k)}`; }, when = tid;
   const seenAll = v => { try{ if(v === undefined) return +localStorage.getItem("bm-all") || 0; localStorage.setItem("bm-all", v); }catch(e){} return 0; };
+  if(CHATOFF){ document.documentElement.classList.add("chatoff"); $("thr-room").insertAdjacentHTML("beforebegin", `<div class="choff"><p>채팅은 잠시 쉬고 있어요. 예측과 분석은 그대로 쓸 수 있어요.</p><button class="fz-save" data-go="fan/my">예측하러 가기</button></div>`); }
   function drawRoom(){
     const all = room === "all", list = Object.entries(FZ.C).flatMap(([id, d]) => (Array.isArray(d?.m?.ALL) ? d.m.ALL : []).map(x => [id, +x[0] || 0, x[4] === true])).filter(x => !x[2]), top = Math.max(0, ...list.filter(x => x[0] !== FZ.uid).map(x => x[1]));
     if(all && top && !document.hidden && !$("fanc").hidden) seenAll(top); const fresh = !all && top > seenAll();

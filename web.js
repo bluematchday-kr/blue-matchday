@@ -17,7 +17,7 @@
     async preds(){ const o = {}, put = (r, k) => { (o[r.uid] = o[r.uid] || {uid: r.uid, p: {}}).p[k] = r.h == null ? [r.w] : [r.h, r.a]; };
       const [old, now] = await Promise.all([all(() => sb.from("preds").select("uid,md,h,a").order("uid").order("md")), all(() => sb.from("picks").select("uid,mk,h,a,w").order("uid").order("mk"))]);
       old.forEach(r => put(r, r.md)); now.forEach(r => put(r, r.mk)); return o; },
-    async chat(){ const o = {}, room = async (tks, n) => tks.length ? must(await sb.from("posts").select("id,uid,tk,t,lab,hidden,created_at").in("hidden", admin ? [false, true] : [false]).in("tk", tks).order("created_at", {ascending: false}).limit(n)) : [];
+    async chat(){ if(C.chat === "closed") return {}; const o = {}, room = async (tks, n) => tks.length ? must(await sb.from("posts").select("id,uid,tk,t,lab,hidden,created_at").in("hidden", admin ? [false, true] : [false]).in("tk", tks).order("created_at", {ascending: false}).limit(n)) : [];
       const d = (await Promise.all([room(window.BM_TK || [], 200), room(["ALL"], 150)])).flat().sort((x, y) => x.created_at < y.created_at ? 1 : -1);
       d.reverse().forEach(r => { const m = (o[r.uid] = o[r.uid] || {uid: r.uid, m: {}}).m; (m[r.tk] = m[r.tk] || []).push([Date.parse(r.created_at), r.t, r.lab, r.id, r.hidden]); }); return o; }
   };
@@ -65,7 +65,7 @@
     hint: () => !sb ? "" : !(me && nick) ? "로그인 없이 닉네임만 정하면 돼요." : `<span><b>${nick}</b> 님으로 저장돼요</span>` + (anon ? `<button data-ac="keep">기록 지키기</button>` : ""),
     async ban(id){ must(await sb.rpc("ban_author", {p: id})); await refresh("chat"); },
     async restore(id){ must(await sb.rpc("restore_post", {p: id})); await refresh("chat"); },
-    async post(tk, t, lab){ must(await sb.from("posts").insert({tk: String(tk), t, lab})); await refresh("chat"); },
+    async post(tk, t, lab){ if(C.chat === "closed") throw new Error("closed"); must(await sb.from("posts").insert({tk: String(tk), t, lab})); await refresh("chat"); },
     async unpost(id){ must(await sb.from("posts").delete().eq("id", id)); await refresh("chat"); },
     async report(id){ const r = await sb.from("reports").insert({post: id}); if(r.error && r.error.code !== "23505") throw r.error; await refresh("chat"); }
   };
@@ -105,7 +105,7 @@
   addEventListener("submit", e => { if(e.target.id === "thr-form") need(e); }, true);
   function bar(){ const a = $("acct"); if(!a) return; if(!sb){ a.hidden = true; return; }
     if(me){ a.innerHTML = `<span></span><button data-ac="nick">${nick ? "닉네임 바꾸기" : "닉네임 정하기"}</button>${anon ? `<button data-ac="keep">기록 지키기</button>` : `<button data-ac="out">로그아웃</button>`}<button data-ac="bye">탈퇴</button>`; a.firstChild.textContent = nick ? `${nick} 님` : "닉네임을 정해 주세요"; }
-    else a.innerHTML = `<span>닉네임만 정하면 예측과 채팅에 참여할 수 있어요.</span><button data-ac="start">닉네임 정하기</button>`; }
+    else a.innerHTML = `<span>닉네임만 정하면 ${C.chat === "closed" ? "예측에" : "예측과 채팅에"} 참여할 수 있어요.</span><button data-ac="start">닉네임 정하기</button>`; }
   document.addEventListener("DOMContentLoaded", async () => {
     $("ac-go").onclick = go; $("ac-no").onclick = () => $("acdlg").close();
     $("ac-old").onclick = () => open("login"); $("ac-nick").onkeydown = e => { if(e.key === "Enter" && !e.isComposing) go(); };
