@@ -10,9 +10,11 @@
   async function all(make){ const out = []; for(let i = 0; i < 20; i++){ const d = must(await make().range(i * 1000, i * 1000 + 999)); out.push(...d); if(d.length < 1000) break; } return out; }
 
   const load = {
-    async preds(){ const o = {}; (await all(() => sb.from("preds").select("uid,md,h,a").order("uid").order("md"))).forEach(r => (o[r.uid] = o[r.uid] || {uid: r.uid, p: {}}).p[r.md] = [r.h, r.a]); return o; },
-    async ratings(){ const o = {}; (await all(() => sb.from("ratings").select("uid,md,r").order("uid").order("md"))).forEach(r => (o[r.uid] = o[r.uid] || {uid: r.uid, r: {}}).r[r.md] = r.r); return o; },
-    async chat(){ const o = {}; const d = must(await sb.from("posts").select("id,uid,tk,t,lab,created_at").eq("hidden", false).order("created_at", {ascending: false}).limit(300));
+    /* picks = every club, keyed by match; preds = Chelsea rounds saved before that (read only) */
+    async preds(){ const o = {}, put = (r, k) => { (o[r.uid] = o[r.uid] || {uid: r.uid, p: {}}).p[k] = [r.h, r.a]; };
+      const [old, now] = await Promise.all([all(() => sb.from("preds").select("uid,md,h,a").order("uid").order("md")), all(() => sb.from("picks").select("uid,mk,h,a").order("uid").order("mk"))]);
+      old.forEach(r => put(r, r.md)); now.forEach(r => put(r, r.mk)); return o; },
+    async chat(){ const o = {}; const d = must(await sb.from("posts").select("id,uid,tk,t,lab,created_at").eq("hidden", false).in("tk", window.BM_TK || []).order("created_at", {ascending: false}).limit(300));
       d.reverse().forEach(r => { const m = (o[r.uid] = o[r.uid] || {uid: r.uid, m: {}}).m; (m[r.tk] = m[r.tk] || []).push([Date.parse(r.created_at), r.t, r.lab, r.id]); }); return o; }
   };
   const subs = {}, last = {};
@@ -22,16 +24,16 @@
     catch(e){ if(last[c] === undefined) subs[c].bad?.(e); } }
   const shown = id => !document.hidden && !$(id)?.closest("section")?.hidden;
   setInterval(() => { if(shown("thr")) refresh("chat"); }, 8000);
-  setInterval(() => { if(!document.hidden){ refresh("preds"); refresh("ratings"); } }, 300000);
+  setInterval(() => { if(!document.hidden){ refresh("preds"); } }, 300000);
 
   const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
   const cur = c => JSON.parse(last[c] || "{}")[me] || {};
   const db = {
     collection: c => ({onSnapshot(ok, bad){ subs[c] = {ok, bad}; refresh(c); }}),
     doc: path => ({async set(v){
-      const c = path.split("/")[0], k = c === "preds" ? "p" : "r", old = cur(c)[k] || {};
-      const rows = Object.entries(v[k]).filter(([md, x]) => !same(x, old[md])).map(([md, x]) => c === "preds" ? {uid: me, md: +md, h: x[0], a: x[1]} : {uid: me, md: +md, r: x});
-      if(rows.length) must(await sb.from(c).upsert(rows, {onConflict: "uid,md"}));
+      const c = path.split("/")[0]; if(c !== "preds") throw new Error("read only");
+      const old = cur(c).p || {}, rows = Object.entries(v.p).filter(([k, x]) => !/^\d+$/.test(k) && !same(x, old[k])).map(([mk, x]) => ({uid: me, mk, h: x[0], a: x[1]}));
+      if(rows.length) must(await sb.from("picks").upsert(rows, {onConflict: "uid,mk"}));
       await refresh(c); }})
   };
   const user = {id: async () => me, async profiles(ids){ const o = {};
@@ -60,7 +62,7 @@
   const say = t => { $("ac-msg").textContent = t; };
   function open(mode){ const d = $("acdlg");
     $("ac-h").textContent = {login: "로그인하고 참여하기", nick: nick ? "닉네임 바꾸기" : "닉네임 정하기", bye: "탈퇴하기"}[mode];
-    $("ac-p").textContent = {login: "예측·평점·스레드 글을 남기려면 카카오 계정으로 로그인해 주세요. 보기만 할 때는 필요 없어요.", nick: "2~12자, 한글·영문·숫자로 정해 주세요. 다른 팬들에게 이 이름만 보여요.", bye: "계정과 예측, 평점, 글이 모두 지워지고 되돌릴 수 없어요."}[mode];
+    $("ac-p").textContent = {login: "예측과 채팅을 남기려면 카카오 계정으로 로그인해 주세요. 보기만 할 때는 필요 없어요.", nick: "2~12자, 한글·영문·숫자로 정해 주세요. 다른 팬들에게 이 이름만 보여요.", bye: "계정과 예측, 채팅 글이 모두 지워지고 되돌릴 수 없어요."}[mode];
     $("ac-agree").hidden = mode !== "login"; $("ac-nick").hidden = mode !== "nick"; $("ac-nick").value = nick || "";
     $("ac-go").textContent = {login: "카카오로 로그인", nick: "저장하기", bye: "모두 지우고 탈퇴"}[mode]; $("ac-go").dataset.mode = mode; $("ac-go").className = "fz-save " + mode; say(""); if(!d.open) d.showModal(); }
   const why = e => e?.code === "23505" ? "이미 쓰고 있는 닉네임이에요." : e?.code === "23514" ? "쓸 수 없는 닉네임이에요. 2~12자, 한글·영문·숫자만 가능해요." : "처리하지 못했어요. 잠시 후 다시 해 주세요.";
@@ -73,13 +75,13 @@
       if(mode === "bye"){ must(await sb.rpc("delete_me")); await sb.auth.signOut({scope: "local"}); location.reload(); }
     }catch(e){ say(why(e)); } finally{ b.disabled = false; } }
   const need = e => { if(!sb || (me && nick)) return; e.preventDefault(); e.stopImmediatePropagation(); open(me ? "nick" : "login"); };
-  addEventListener("click", e => { if(e.target.closest?.("#fz-psave,#fz-rsave,#thr-send,.tm-r")) need(e); }, true);
+  addEventListener("click", e => { if(e.target.closest?.("#fz-psave,#thr-send,.tm-r")) need(e); }, true);
   addEventListener("submit", e => { if(e.target.id === "thr-form") need(e); }, true);
   document.addEventListener("DOMContentLoaded", async () => {
     $("ac-go").onclick = go; $("ac-no").onclick = () => $("acdlg").close();
     await ready; const a = $("acct"); if(!sb){ a.hidden = true; return; }
     if(me){ a.innerHTML = `<span></span><button data-ac="nick">닉네임</button><button data-ac="out">로그아웃</button><button data-ac="bye">탈퇴</button>`; a.firstChild.textContent = nick ? `${nick} 님` : "닉네임을 정해 주세요"; }
-    else a.innerHTML = `<span>로그인하면 예측·평점·스레드에 참여할 수 있어요.</span><button data-ac="login">로그인</button>`;
+    else a.innerHTML = `<span>로그인하면 예측과 채팅에 참여할 수 있어요.</span><button data-ac="login">로그인</button>`;
     a.addEventListener("click", async e => { const m = e.target.dataset?.ac; if(m === "out"){ await sb.auth.signOut({scope: "local"}); location.reload(); } else if(m) open(m); });
     if(me && !nick) open("nick");
   });
