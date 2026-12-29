@@ -6,7 +6,7 @@
 <title>Blue Matchday</title>
 <meta name="description" content="첼시 팬을 위한 비공식 매치데이 허브. 한국시간 일정, 순위, 부상, 스코어 예측과 선수 평점."><meta property="og:title" content="Blue Matchday"><meta property="og:description" content="다음 경기, 순위, 부상, 스코어 예측을 한 곳에서"><meta property="og:image" content="https://bluematchday-kr.github.io/blue-matchday/icon-512.png"><link rel="icon" href="mark.svg" type="image/svg+xml"><link rel="icon" href="icon-192.png" sizes="192x192" type="image/png"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-title" content="블루 매치데이">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@500;600;700;800&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
 --blue:#034694;--navy:#021e45;--mid:#03357a;--win:var(--blue);--wint:var(--acc);--red:#e4002b;--sky:#4d8fe6;
@@ -18,10 +18,10 @@
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:132px;scroll-behavior:smooth}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans KR",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 img{max-width:100%}
-.n{font-family:"Barlow Condensed","Noto Sans KR",sans-serif;font-variant-numeric:tabular-nums}
+.n{font-family:"Sofia Sans Extra Condensed","IBM Plex Sans KR",sans-serif;font-variant-numeric:tabular-nums}
 .band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
 .alt{background:var(--alt)}
 .wrap{max-width:1180px;margin:0 auto}
@@ -45,7 +45,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset
 header{position:sticky;top:0;z-index:10;background:var(--navy);color:#fff;padding:0 max(5vw,16px);box-shadow:0 1px 0 #ffffff14}
 header .wrap{display:flex;align-items:center;gap:16px;height:60px}
 [hidden]{display:none!important}
-.logo{display:flex;align-items:center;gap:10px;background:none;border:0;padding:0;color:#fff;font:800 22px/1 "Barlow Condensed",sans-serif;letter-spacing:.03em;white-space:nowrap}
+.logo{display:flex;align-items:center;gap:10px;background:none;border:0;padding:0;color:#fff;font:800 22px/1 "Sofia Sans Extra Condensed",sans-serif;letter-spacing:.03em;white-space:nowrap}
 .logo img{width:32px;height:32px}
 .logo{min-height:44px;cursor:pointer}
 .peekb{font-size:14px;font-weight:700;color:var(--acc);border-radius:99px;white-space:nowrap}
@@ -109,14 +109,14 @@ header .wrap{display:flex;align-items:center;gap:16px;height:60px}
 .side .ha{font-size:13px;color:#ffffffb3;margin-top:-8px}
 .mid{text-align:center}
 .mid .day{font-size:clamp(15px,1.8vw,19px);font-weight:700}
-.mid .clock{font:800 clamp(56px,8.4vw,108px)/.95 "Barlow Condensed",sans-serif;letter-spacing:-.01em;margin:6px 0 4px}
+.mid .clock{font:800 clamp(56px,8.4vw,108px)/.95 "Sofia Sans Extra Condensed",sans-serif;letter-spacing:-.01em;margin:6px 0 4px}
 .mid .part{font-size:15px;color:#ffffffcc}
 .mid .venue{font-size:14px;color:#ffffffb3;margin-top:10px}
 .strip{max-width:760px;margin:0 auto;border-top:1px solid #ffffff26;display:grid}
 .strip>div{display:grid;grid-template-columns:minmax(0,1fr) 110px minmax(0,1fr);align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid #ffffff1a}
 .strip>div>:first-child{justify-self:end;text-align:right}
 .strip span{text-align:center;font-size:13px;color:#ffffffb3}
-.strip b{font:700 26px/1 "Barlow Condensed",sans-serif}
+.strip b{font:700 26px/1 "Sofia Sans Extra Condensed",sans-serif}
 .form{display:flex;gap:5px}
 .f{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font-size:13px;font-weight:700}
 .f.W{background:#fff;color:var(--blue)}.f.D{background:#ffffff38;color:#fff}.f.L{background:var(--red);color:#fff}
@@ -148,23 +148,23 @@ header .wrap{display:flex;align-items:center;gap:16px;height:60px}
 .pitch{position:relative;aspect-ratio:68/100;width:100%;max-width:460px;margin:0 auto;border-radius:14px;overflow:hidden;background:repeating-linear-gradient(180deg,#237a40 0 8.33%,#1e6e39 8.33% 16.66%)}
 .pitch svg{position:absolute;inset:0;width:100%;height:100%}
 .pl{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:3px;width:84px}
-.pl i{width:clamp(30px,7vw,38px);height:clamp(30px,7vw,38px);border-radius:50%;display:grid;place-items:center;font:700 16px "Barlow Condensed",sans-serif;font-style:normal;border:2px solid #fff;box-shadow:0 3px 8px #0006}
+.pl i{width:clamp(30px,7vw,38px);height:clamp(30px,7vw,38px);border-radius:50%;display:grid;place-items:center;font:700 16px "Sofia Sans Extra Condensed",sans-serif;font-style:normal;border:2px solid #fff;box-shadow:0 3px 8px #0006}
 .pl span{font-size:13px;font-weight:700;color:#fff;text-shadow:0 1px 3px #000d;line-height:1.2;text-align:center;word-break:keep-all}
 .pteam{position:absolute;left:12px;display:flex;align-items:center;gap:6px;color:#fff;font-size:13px;font-weight:700;text-shadow:0 1px 3px #0009}
 .pteam img{width:24px;height:24px;background:#fff;border-radius:50%;padding:2px}
 .bench{font-size:14px;color:var(--mute);margin:14px 0 0;display:grid;gap:4px}
 .bench b{color:var(--ink)}
 .h2hsum{display:flex;align-items:baseline;gap:6px 12px;flex-wrap:wrap;margin-bottom:10px}
-.h2hsum b{font:800 36px/1 "Barlow Condensed",sans-serif}
+.h2hsum b{font:800 36px/1 "Sofia Sans Extra Condensed",sans-serif}
 .h2hsum span{color:var(--mute);font-size:14px}
 .h2hbar{display:flex;height:10px;border-radius:99px;overflow:hidden;gap:2px;margin-bottom:8px}
 .h2hbar i{display:block;height:100%}
 .hstat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0}
 .hstat div{background:var(--alt);border-radius:12px;padding:12px 14px;font-size:13px;color:var(--mute)}
-.hstat b{display:block;font:800 26px/1.1 "Barlow Condensed",sans-serif;color:var(--ink)}
+.hstat b{display:block;font:800 26px/1.1 "Sofia Sans Extra Condensed",sans-serif;color:var(--ink)}
 .h2h{list-style:none;margin:0;padding:0}
 .h2h li{display:grid;grid-template-columns:56px minmax(0,1fr) 60px 40px;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line);font-size:15px}
-.h2h .s{font:700 21px "Barlow Condensed",sans-serif;text-align:center}
+.h2h .s{font:700 21px "Sofia Sans Extra Condensed",sans-serif;text-align:center}
 .h2h .r{font-size:13px;font-weight:700;color:#fff;border-radius:6px;text-align:center;padding:2px 0}
 .r.W{background:var(--win)}.r.D{background:var(--draw)}.r.L{background:var(--loss)}
 .h2h small{color:var(--mute);font-size:13px}
@@ -175,11 +175,11 @@ header .wrap{display:flex;align-items:center;gap:16px;height:60px}
 .sb{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px;text-align:center}
 .sb>div{display:flex;flex-direction:column;align-items:center;gap:8px;font-weight:700}
 .sb img{width:64px;height:64px}
-.sb .fs{font:800 clamp(48px,7vw,72px)/1 "Barlow Condensed",sans-serif}
-.sb .fs small{display:block;font:500 13px "Noto Sans KR",sans-serif;color:var(--mute);margin-top:6px}
+.sb .fs{font:800 clamp(48px,7vw,72px)/1 "Sofia Sans Extra Condensed",sans-serif}
+.sb .fs small{display:block;font:500 13px "IBM Plex Sans KR",sans-serif;color:var(--mute);margin-top:6px}
 .tl{list-style:none;margin:18px 0 0;padding:14px 0 0;border-top:1px solid var(--line);display:grid;gap:8px}
 .tl li{display:grid;grid-template-columns:minmax(0,1fr) 52px minmax(0,1fr);gap:10px;align-items:center;font-size:15px}
-.tl .m{font:700 17px "Barlow Condensed",sans-serif;text-align:center;background:var(--alt);border-radius:8px;padding:2px 0}
+.tl .m{font:700 17px "Sofia Sans Extra Condensed",sans-serif;text-align:center;background:var(--alt);border-radius:8px;padding:2px 0}
 .tl .l{text-align:right}
 .tl small{display:block;color:var(--mute);font-size:13px}
 .tl .red{color:var(--loss)}
@@ -210,9 +210,9 @@ header .wrap{display:flex;align-items:center;gap:16px;height:60px}
 @media(max-width:820px){#termbox{bottom:calc(76px + env(safe-area-inset-bottom,0px))}}
 .xgsum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
 .xgsum div{background:var(--alt);border-radius:12px;padding:12px;font-size:13px;color:var(--mute)}
-.xgsum b{display:block;font:800 24px/1.1 "Barlow Condensed",sans-serif;color:var(--ink)}
+.xgsum b{display:block;font:800 24px/1.1 "Sofia Sans Extra Condensed",sans-serif;color:var(--ink)}
 #trend{display:block;width:100%;height:320px}
-#trend text{font:13px "Noto Sans KR",sans-serif;fill:var(--mute)}
+#trend text{font:13px "IBM Plex Sans KR",sans-serif;fill:var(--mute)}
 
 /* fan zone */
 .fz{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px;align-items:start}
@@ -221,9 +221,9 @@ header .wrap{display:flex;align-items:center;gap:16px;height:60px}
 .fz-tm{display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:700;font-size:14px}
 .fz-tm .crest{width:48px;height:48px}
 .fz-step{display:flex;align-items:center;gap:6px;justify-content:center}
-.fz-step b{font:800 46px/1 "Barlow Condensed",sans-serif;min-width:34px}
+.fz-step b{font:800 46px/1 "Sofia Sans Extra Condensed",sans-serif;min-width:34px}
 .fz-step button{min-width:44px;min-height:44px;padding:0;border-radius:50%;font-size:20px;line-height:1}
-.fz-colon{font:800 30px "Barlow Condensed",sans-serif;color:var(--mute)}
+.fz-colon{font:800 30px "Sofia Sans Extra Condensed",sans-serif;color:var(--mute)}
 .fz-save{width:100%;margin-top:16px;background:var(--blue);color:#fff;border-color:var(--blue);font-weight:700}
 .fz-crowd{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
 .fz-crowd h4,.fz-sub{margin:0 0 8px;font-size:14px;color:var(--mute);font-weight:500}
@@ -231,19 +231,19 @@ header .wrap{display:flex;align-items:center;gap:16px;height:60px}
 .wdl span{display:flex;align-items:center;justify-content:center;overflow:hidden;white-space:nowrap}
 .fz-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 0}
 .fz-facts div{background:var(--alt);border-radius:10px;padding:8px 10px;font-size:13px;color:var(--mute)}
-.fz-facts b{display:block;font:800 22px/1.15 "Barlow Condensed",sans-serif;color:var(--ink)}
+.fz-facts b{display:block;font:800 22px/1.15 "Sofia Sans Extra Condensed",sans-serif;color:var(--ink)}
 .lb{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:14px}
 .lb li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:8px;padding:7px 10px;border-radius:8px;background:var(--alt)}
 .lb li.me{box-shadow:inset 0 0 0 2px var(--acc)}
-.lb b{font-family:"Barlow Condensed",sans-serif;font-size:17px}
+.lb b{font-family:"Sofia Sans Extra Condensed",sans-serif;font-size:17px}
 .fz-row{display:grid;grid-template-columns:minmax(0,1fr) 92px 78px;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--line);font-size:15px}
 .fz-row.head{font-size:13px;color:var(--mute);border-bottom-width:2px}
 .fz-row small{color:var(--mute);font-size:13px;margin-left:6px}
-.fz-row select{appearance:none;-webkit-appearance:none;font:700 17px "Barlow Condensed","Noto Sans KR",sans-serif;color:var(--ink);background:var(--alt) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%235b6b82' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 10px center/10px;border:1px solid transparent;border-radius:10px;min-height:44px;padding:0 24px 0 10px;width:100%;text-align:left;cursor:pointer}
+.fz-row select{appearance:none;-webkit-appearance:none;font:700 17px "Sofia Sans Extra Condensed","IBM Plex Sans KR",sans-serif;color:var(--ink);background:var(--alt) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%235b6b82' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 10px center/10px;border:1px solid transparent;border-radius:10px;min-height:44px;padding:0 24px 0 10px;width:100%;text-align:left;cursor:pointer}
 .fz-row select.on{background-color:light-dark(#e3edff,#0f2a55);border-color:var(--blue);color:var(--acc)}
 .fz-save:disabled{background:var(--alt);color:var(--mute);border-color:var(--line);opacity:1}
-.fz-row .avg{text-align:right;font:700 19px "Barlow Condensed",sans-serif}
-.fz-row .avg small{font:400 13px "Noto Sans KR",sans-serif}
+.fz-row .avg{text-align:right;font:700 19px "Sofia Sans Extra Condensed",sans-serif}
+.fz-row .avg small{font:400 13px "IBM Plex Sans KR",sans-serif}
 .fz-row.motm .nm{font-weight:700;color:var(--acc)}
 .fz-row.motm .nm::after{content:"MOTM";margin-left:8px;font-size:12px;font-weight:800;color:var(--goldk);background:var(--gold);border-radius:99px;padding:2px 7px;vertical-align:2px}
 .fz-gap{padding-top:12px}
@@ -258,7 +258,7 @@ header .wrap{display:flex;align-items:center;gap:16px;height:60px}
 .pl-log em.hit{color:var(--acc)}
 .rk li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:15px}
 .rk small{color:var(--mute);font-size:13px;margin-left:6px}
-.rk b,.rbars b{font:700 18px "Barlow Condensed",sans-serif}
+.rk b,.rbars b{font:700 18px "Sofia Sans Extra Condensed",sans-serif}
 .rbars{display:flex;align-items:flex-end;gap:8px;height:132px}
 .rbars div{flex:1;max-width:56px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px;height:100%;font-size:13px;color:var(--mute)}
 .rbars i{width:100%;background:var(--blue);border-radius:6px 6px 0 0;min-height:3px}
@@ -299,7 +299,7 @@ header .wrap{display:flex;align-items:center;gap:16px;height:60px}
 .grp:first-of-type{border:0;padding-top:0;margin-top:8px}
 .st{padding:9px 0}
 .st .top{display:grid;grid-template-columns:56px minmax(0,1fr) 56px;align-items:baseline}
-.st .top b{font:700 24px/1 "Barlow Condensed",sans-serif;color:var(--mute)}
+.st .top b{font:700 24px/1 "Sofia Sans Extra Condensed",sans-serif;color:var(--mute)}
 .st .top b:last-child{text-align:right}
 .st .top b.win{color:var(--ink)}
 .st .top span{text-align:center;font-size:14px;color:var(--mute)}
@@ -360,21 +360,21 @@ details[open]>summary>.chev{transform:rotate(225deg) translate(-2px,-2px)}
 .rec .d{color:var(--mute);font-size:13px}
 .rec .crest{width:26px;height:26px}
 .rec small{color:var(--mute);font-size:13px}
-.rec b{font:700 19px "Barlow Condensed",sans-serif}
+.rec b{font:700 19px "Sofia Sans Extra Condensed",sans-serif}
 .rec .r{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font-size:13px;font-weight:700;color:#fff}
 .rec .W .r{background:var(--win)}.rec .D .r{background:var(--draw)}.rec .L .r{background:var(--loss)}
 /* standings gaps */
 .goal{display:flex;justify-content:center;margin-top:14px}
 .goal:empty{display:none}
 .goal span{background:#ffffff1f;border:1px solid #ffffff2e;border-radius:99px;padding:7px 16px;font-size:15px}
-.goal b{font:700 19px "Barlow Condensed",sans-serif;margin:0 2px}
+.goal b{font:700 19px "Sofia Sans Extra Condensed",sans-serif;margin:0 2px}
 .gaps{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:20px}
 .gaps>div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:6px;min-width:0}
 .gaps>div>span{font-size:13px;color:var(--mute);font-weight:700}
 .gaps .gt{display:flex;align-items:center;gap:8px;min-width:0}
 .gaps .gt .crest{width:24px;height:24px;flex:none}
 .gaps .gt b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.gaps strong{font:800 28px/1.1 "Barlow Condensed","Noto Sans KR",sans-serif}
+.gaps strong{font:800 28px/1.1 "Sofia Sans Extra Condensed","IBM Plex Sans KR",sans-serif}
 .gaps strong{color:var(--ink)}.gaps strong i{font-style:normal;font-size:.6em;margin-right:6px;vertical-align:.25em;color:var(--mute)}
 .gaps small{font-size:13px;color:var(--mute)}
 @media(max-width:640px){
@@ -450,7 +450,7 @@ h3 .asof{font-size:13px;font-weight:400;color:var(--mute);margin-left:6px}
 @media(max-width:820px){.sqlead{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .sqlead>div{background:var(--navy);color:#fff;border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:2px;min-width:0}
 .sqlead span{font-size:13px;color:#ffffffb3}
-.sqlead b{font:800 34px/1.1 "Barlow Condensed",sans-serif}
+.sqlead b{font:800 34px/1.1 "Sofia Sans Extra Condensed",sans-serif}
 .sqlead em{font-style:normal;font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sqbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
 .sqsort{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mute)}
@@ -459,11 +459,11 @@ h3 .asof{font-size:13px;font-weight:400;color:var(--mute);margin-left:6px}
 @media(max-width:900px){.sqg{grid-template-columns:minmax(0,1fr)}}
 .sqr{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0 14px}
 .sqr>summary{display:grid;grid-template-columns:30px minmax(0,1fr) repeat(3,34px) 14px;gap:8px;align-items:center;min-height:60px}
-.sqr .no{font:800 24px/1 "Barlow Condensed",sans-serif;color:var(--acc);text-align:center}
+.sqr .no{font:800 24px/1 "Sofia Sans Extra Condensed",sans-serif;color:var(--acc);text-align:center}
 .sqr .who b{display:block;font-size:15px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sqr .who small{display:block;color:var(--mute);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sqr .c{text-align:center;font-size:13px;line-height:1.2;color:var(--mute)}
-.sqr .c b{display:block;font:700 20px/1.1 "Barlow Condensed",sans-serif;color:var(--ink)}
+.sqr .c b{display:block;font:700 20px/1.1 "Sofia Sans Extra Condensed",sans-serif;color:var(--ink)}
 .sqr .c b.z{color:var(--mute);font-weight:500}
 .sq-ft{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 20px;margin:0;padding:12px 0 14px;font-size:14px}
 @media(max-width:480px){.sq-ft{grid-template-columns:minmax(0,1fr)}}
@@ -505,9 +505,9 @@ h3 .asof{font-size:13px;font-weight:400;color:var(--mute);margin-left:6px}
 .fz-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:36px}
 @media(max-width:820px){.fz-grid{grid-template-columns:minmax(0,1fr)}}
 .fz-grid.ext .fz-row{grid-template-columns:minmax(0,1fr) 40px 84px 58px}
-.fz-row .ex{text-align:center;font:700 18px "Barlow Condensed",sans-serif;color:var(--mute)}
+.fz-row .ex{text-align:center;font:700 18px "Sofia Sans Extra Condensed",sans-serif;color:var(--mute)}
 .fz-row .ex.top{color:var(--goldk);background:var(--gold);border-radius:8px}
-.fz-row.head .ex,.fz-row.head .avg{font:400 13px "Noto Sans KR",sans-serif;color:var(--mute)}
+.fz-row.head .ex,.fz-row.head .avg{font:400 13px "IBM Plex Sans KR",sans-serif;color:var(--mute)}
 .fz-row.head.two2{visibility:visible}
 @media(max-width:820px){.fz-row.head.two2{display:none}}
 @media(max-width:640px){.fz-row{gap:8px;padding:3px 0}.fz-grid.ext .fz-row{grid-template-columns:minmax(0,1fr) 34px 76px 50px}.fz-row .nm{line-height:1.25}.fz-row.motm .nm::after{margin-left:4px;padding:1px 5px}}
@@ -523,11 +523,11 @@ h3 .asof{font-size:13px;font-weight:400;color:var(--mute);margin-left:6px}
 .hist{margin:0;padding:0;list-style:none;display:grid}
 .hist li{display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
 .hist li:last-child{border:0}
-.hist b{font:700 18px "Barlow Condensed",sans-serif;color:var(--acc)}
+.hist b{font:700 18px "Sofia Sans Extra Condensed",sans-serif;color:var(--acc)}
 
 /* calendar */
 .calbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}
-.calbar .mon{font:800 32px/1 "Barlow Condensed",sans-serif;min-width:120px;text-align:center}
+.calbar .mon{font:800 32px/1 "Sofia Sans Extra Condensed",sans-serif;min-width:120px;text-align:center}
 .calbar .tally{margin-left:auto;color:var(--mute);font-size:14px}
 .tallyrow{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
 .grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
@@ -545,22 +545,22 @@ h3 .asof{font-size:13px;font-weight:400;color:var(--mute);margin-left:6px}
 .ev.up{background:var(--blue);border-color:var(--blue);color:#fff}
 .ev.up.A{background:var(--card);color:var(--ink);border:2px solid var(--blue)}
 .ev.up .t{color:inherit;opacity:.85}
-.ev .r{font:700 15px "Barlow Condensed",sans-serif}
+.ev .r{font:700 15px "Sofia Sans Extra Condensed",sans-serif}
 .ev.W .r{color:var(--wint)}.ev.L .r{color:var(--loss)}.ev.D .r{color:var(--mute)}
 .ev.cup{background:light-dark(#fff4e0,#2a1d05);border-color:var(--warn)}
 .ev[aria-current=true]{outline:3px solid var(--red);outline-offset:1px}
 .agenda{display:grid;gap:8px}
-.agenda .mh{font:800 22px "Barlow Condensed",sans-serif;margin:14px 0 2px}
+.agenda .mh{font:800 22px "Sofia Sans Extra Condensed",sans-serif;margin:14px 0 2px}
 .agenda .mh:first-of-type{margin-top:0}.agenda details{margin-bottom:8px}.agenda summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700;color:var(--mute)}.agenda details>div{display:grid;gap:8px;margin-top:8px}
 .ag{display:grid;grid-template-columns:62px 40px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;text-align:left;min-height:64px;width:100%}
 .ag .dt{text-align:center;line-height:1.15}
-.ag .dt b{display:block;font:700 22px "Barlow Condensed",sans-serif}
+.ag .dt b{display:block;font:700 22px "Sofia Sans Extra Condensed",sans-serif}
 .ag .dt small{color:var(--mute);font-size:13px}
 .ag img{width:40px;height:40px}
 .ag .o{font-weight:700;font-size:16px}
 .ag .o small{display:block;font-weight:400;color:var(--mute);font-size:13px}
-.ag .rt{font:700 20px "Barlow Condensed",sans-serif;text-align:right}
-.ag .rt small{display:block;font:500 13px "Noto Sans KR",sans-serif;color:var(--mute)}
+.ag .rt{font:700 20px "Sofia Sans Extra Condensed",sans-serif;text-align:right}
+.ag .rt small{display:block;font:500 13px "IBM Plex Sans KR",sans-serif;color:var(--mute)}
 .ag.W .rt{color:var(--wint)}.ag.L .rt{color:var(--loss)}.ag.D .rt{color:var(--mute)}
 .ag.next{border:2px solid var(--blue)}
 .ag[aria-current=true]{outline:3px solid var(--red)}
@@ -568,7 +568,7 @@ h3 .asof{font-size:13px;font-weight:400;color:var(--mute);margin-left:6px}
 .detail img{width:72px;height:72px}
 .detail h4{margin:0 0 4px;font-size:20px}
 .detail p{margin:0;color:var(--mute);font-size:15px}
-.detail .big{font:800 44px/1 "Barlow Condensed",sans-serif;text-align:right}
+.detail .big{font:800 44px/1 "Sofia Sans Extra Condensed",sans-serif;text-align:right}
 @media(max-width:600px){.detail{grid-template-columns:56px minmax(0,1fr)}.detail img{width:56px;height:56px}.detail .big{grid-column:1/-1;text-align:left}}
 
 /* table */
@@ -580,7 +580,7 @@ th{font-size:13px;color:var(--mute);font-weight:500;text-align:center;padding:10
 td{padding:8px 6px;border-top:1px solid var(--line);text-align:center;font-variant-numeric:tabular-nums;white-space:nowrap}
 th:nth-child(2),td:nth-child(2){text-align:left}
 td:first-child{width:44px;font-weight:700;color:var(--mute);position:relative}
-td.p{font:700 19px "Barlow Condensed",sans-serif}
+td.p{font:700 19px "Sofia Sans Extra Condensed",sans-serif}
 td .tm{display:flex;align-items:center;gap:10px;font-weight:500}
 td .tm img{width:26px;height:26px}
 tr.che td{background:light-dark(#e8f0fc,#0f2a52)}
@@ -596,7 +596,7 @@ tr.z1 td:first-child::before{background:var(--blue)}tr.z2 td:first-child::before
 .sc div{display:grid;grid-template-columns:26px minmax(0,1fr) 30px;gap:4px 10px;align-items:center;font-size:15px}
 .sc img{width:26px;height:26px}
 .sc small{color:var(--mute);font-size:13px;margin-left:4px}
-.sc b{font:700 22px "Barlow Condensed",sans-serif;text-align:right}
+.sc b{font:700 22px "Sofia Sans Extra Condensed",sans-serif;text-align:right}
 .sc i{grid-column:2/-1;height:6px;border-radius:99px;background:var(--line);overflow:hidden}
 .sc i::after{content:"";display:block;height:100%;width:var(--w);background:var(--blue)}
 .sc .me{font-weight:700;color:var(--acc)}
@@ -617,7 +617,7 @@ tr.z1 td:first-child::before{background:var(--blue)}tr.z2 td:first-child::before
 .mc .ln div{display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:700}
 .mc .ln img{width:64px;height:64px}
 .mc .ln small{font-weight:400;font-size:13px;opacity:.75}
-.mc .sco{font:800 36px/1 "Barlow Condensed",sans-serif}
+.mc .sco{font:800 36px/1 "Sofia Sans Extra Condensed",sans-serif}
 .mc .why{display:flex;gap:6px;flex-wrap:wrap}
 .mc .why span{font-size:13px;padding:3px 9px;border-radius:99px;background:var(--alt);font-weight:500}
 .mc.top .why span{background:#ffffff1f}
@@ -627,7 +627,7 @@ tr.z1 td:first-child::before{background:var(--blue)}tr.z2 td:first-child::before
 .rest .h{display:flex;align-items:center;gap:8px;justify-content:flex-end;text-align:right}
 .rest .a{display:flex;align-items:center;gap:8px}
 .rest img{width:24px;height:24px}
-.rest .m{font:700 18px "Barlow Condensed",sans-serif;text-align:center}
+.rest .m{font:700 18px "Sofia Sans Extra Condensed",sans-serif;text-align:center}
 .rest .w{color:var(--mute);font-size:13px}
 @media(max-width:560px){.rest div{grid-template-columns:minmax(0,1fr) 44px minmax(0,1fr);padding:10px 12px}.rest .w{grid-column:1/-1}}
 
@@ -639,6 +639,203 @@ footer summary{cursor:pointer;color:#fff;font-weight:700;min-height:44px;display
 footer p{margin:6px 0 0;line-height:1.7}
 footer .fl{display:flex;align-items:center;gap:12px;margin-bottom:14px;color:#fff;font-weight:700}
 footer .fl img{width:36px;height:36px}
+/* programme-book look: one blue, hairlines instead of boxes, large figures */
+:root{--navy:#001c4d;--mid:#0a3f9e;--blue:#0a3f9e;--bg:light-dark(#fff,#050d1c);--alt:light-dark(#f3f5f8,#0c182c);--card:light-dark(#fff,#0a1526);
+--ink:light-dark(#0a1220,#eef2f8);--mute:light-dark(#5a6473,#98a4b8);--line:light-dark(#dfe3ea,#1d2a40);--acc:light-dark(#0a3f9e,#86b2ff);--rule:light-dark(#0a1220,#eef2f8);
+--loss:light-dark(#c4203a,#ff6b7f);--warn:light-dark(#9a6200,#e0a03c);--red:#c4203a;--gold:light-dark(#0a3f9e,#86b2ff);--goldk:light-dark(#fff,#050d1c);--shadow:none}
+body{letter-spacing:-.012em}
+h2{font-weight:700;font-size:clamp(30px,4.2vw,50px);letter-spacing:-.04em;line-height:1.12;text-wrap:balance}
+h3{font-weight:700;font-size:19px;letter-spacing:-.025em}
+.band{padding-block:clamp(44px,6vw,92px)}
+.sec-h{margin-bottom:clamp(24px,3vw,40px)}
+
+/* boxes become ruled sections */
+.card{border:0;border-top:2px solid var(--rule);border-radius:0;background:none;box-shadow:none;padding:16px 0 0}
+.pv,.two,.rp,.rpc,.tg,.fz{gap:44px clamp(28px,4vw,64px)}
+.pv,.two,.rp-stats,#rate-card,.thr,.lu{margin-top:44px}
+#trend-card{margin-top:44px!important}
+button{border-radius:6px}
+.seg{background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:0;gap:22px}
+.seg button{border-radius:0;padding:0 2px;color:var(--mute);border-bottom:3px solid transparent;margin-bottom:-1px;min-width:0}
+.seg button[aria-pressed=true]{background:none;color:var(--ink);font-weight:700;border-bottom-color:var(--blue)}
+.subnav{padding-block:4px 0;border-bottom:1px solid var(--line)}
+.subnav .seg{border:0;max-width:none;justify-content:flex-start}.subnav .seg button{flex:none;font-size:16px;min-height:48px;margin:0}
+
+/* header */
+header{background:var(--navy);box-shadow:none}
+.logo{font-weight:700;letter-spacing:.02em}
+.tabs button{border-radius:0;min-height:60px;color:#ffffffa8}
+.tabs button:hover{background:none}
+.tabs button[aria-selected=true]{background:none;box-shadow:inset 0 -3px #fff}
+@media(max-width:640px){
+ .tabs{background:color-mix(in srgb,var(--navy) 94%,transparent);backdrop-filter:blur(14px);box-shadow:0 -1px 0 #ffffff1f;padding-top:0}
+ .tabs button{min-height:58px;padding-top:9px}
+ .tabs button[aria-selected=true]{box-shadow:inset 0 3px #fff}
+ .tabs button[aria-selected=true] svg{background:none;border-radius:0;width:22px;height:22px;padding:0}
+ .band{padding-block:40px}.pv,.two,.rp,.rpc,.tg,.fz{gap:40px}
+}
+
+/* hero */
+.hero{background:var(--navy)}
+.hero.band{padding-top:clamp(20px,2.6vw,34px);padding-bottom:56px}
+.hero .ph{isolation:isolate;background-position:center 30%}
+.hero .ph::before{content:"";position:absolute;inset:0;background:#0b49bd;mix-blend-mode:color}
+.hero .ph::after{background:linear-gradient(180deg,#001c4dd9 0%,#06307fb8 30%,#002059e0 66%,#001c4d 100%)}
+.hero .ph+.wrap{z-index:1}.credit{z-index:1}
+.pill{background:none;padding:0;border-radius:0;font-size:15px}
+.htop{gap:6px 16px;padding-bottom:14px;border-bottom:1px solid #ffffff3d}
+.pill.red{background:none;font-weight:700}
+.pill.live::before{background:#ff5468}
+.pill.offp{background:none;text-decoration:underline;min-height:44px}
+.side .crest{border-radius:0;background:none;box-shadow:none;padding:0;width:clamp(104px,14vw,190px);height:clamp(104px,14vw,190px);filter:drop-shadow(0 14px 18px #000a2499)}
+.side .crest:not([src^="data:"]){background:#fff;border-radius:50%;padding:clamp(14px,2vw,26px)}
+.side .nm{font-weight:700;letter-spacing:-.03em;font-size:clamp(21px,3vw,34px)}
+.side .ha{color:#ffffffc2;margin-top:-6px}
+.mid .clock{font-weight:700;font-size:clamp(76px,11vw,156px);line-height:.84;letter-spacing:-.02em;margin:10px 0 10px}
+.mid .day{font-weight:500}
+.strip{border-top:1px solid #ffffff3d}
+.strip>div{border-bottom:1px solid #ffffff24;padding:11px 0}
+.strip b{font-size:32px}
+.f,.rec .r{border-radius:50%;font-weight:700}
+.f.W{background:#fff;color:#0a3f9e}.f.D{background:none;box-shadow:inset 0 0 0 1.5px #ffffff8c;color:#fff}.f.L{background:#ffffff26;color:#ffffffd9}
+.goal span{background:none;border:0;font-size:16px;padding:0}.goal b{font-size:24px}
+.hcta button{border-radius:6px;min-height:50px;background:none;border-color:#ffffff80;padding:0 24px}
+.meta{color:#ffffffc2}
+
+/* summary, comparison */
+.brief dt{color:var(--mute);font-weight:500}
+.brief dd{font-size:17px}
+.keyc .brief>div{padding:14px 0}
+.st .top b{font-size:32px;color:var(--mute);font-weight:500}.st .top b.win{color:var(--ink);font-weight:700}
+.st .top span{color:var(--ink);font-size:15px}
+.dual div,.dual i{border-radius:0}.dual div{height:4px}.dual i{background:var(--mute);opacity:.55}.dual i.win{opacity:1}
+.grp{border-top:1px solid var(--line)}
+.chip,.xlv{background:none!important;padding:0;border-radius:0}
+.chip.out{color:var(--loss)}.chip.doubt{color:var(--warn)}.chip.back{color:var(--acc)}.chip.ineligible{color:var(--mute)}
+.xlv4{color:light-dark(#0a7a40,#57d38f)}.xlv3{color:var(--acc)}.xlv2{color:var(--warn)}.xlv1{color:var(--mute)}
+.inj summary{min-height:50px}.inj .ret{color:var(--ink);font-weight:500}
+.ycw{background:none;border-top:1px solid var(--line);border-radius:0;padding:12px 0 0}
+.fold>summary{font-size:15px}
+
+/* swipe rows keep a quiet tint so each item reads as one piece */
+.rail>.card,.mc{background:var(--alt);border:0;border-radius:10px;padding:22px}
+.issue .tag{background:none;padding:0;color:var(--acc)}
+.issue h4{font-size:20px;letter-spacing:-.025em}
+.issue p{color:light-dark(#3b4554,#b7c1d1)}
+.pitch{border-radius:4px;background:repeating-linear-gradient(180deg,#0b3a8c 0 8.33%,#0a3580 8.33% 16.66%)}
+.pl.new i{border-color:#fff;box-shadow:0 0 0 4px #7fb0ff}
+.hstat div,.xgsum div,.fz-facts div{background:none;border-radius:0;border-top:1px solid var(--line);padding:10px 0}
+.hstat b{font-size:36px}.xgsum b{font-size:34px}.fz-facts b{font-size:30px}
+
+/* report */
+.sb .fs{font-size:clamp(76px,10vw,124px);letter-spacing:-.02em;font-weight:700;line-height:.9}
+.sb .crest{width:84px;height:84px}
+.tl .m{background:none;font-size:20px}
+#post{background:var(--navy);border:0;padding:clamp(24px,4vw,48px);margin-inline:min(0px,calc((1180px - 100vw)/2));border-radius:0}
+#post .pk-say{border-radius:0;background:none;border-top:1px solid #ffffff33;padding:0}
+@media(max-width:1280px){#post{margin-inline:calc(-1*max(5vw,16px))}}
+.fz-row select{border-radius:6px}.fz-row .ex.top{border-radius:4px}
+.sqlead{gap:0 clamp(20px,3vw,40px)}
+.sqlead>div{background:none;color:var(--ink);border-radius:0;border-top:2px solid var(--rule);padding:12px 0}
+.sqlead span{color:var(--mute)}.sqlead b{font-size:clamp(48px,6vw,76px);font-weight:700;line-height:.95;letter-spacing:-.02em}
+.sqr{border:0;border-bottom:1px solid var(--line);border-radius:0;padding:0;background:none}.sqg{gap:0 48px}
+.sqr .no{font-weight:500;color:var(--mute)}.sqr .c b{font-size:24px}
+
+/* schedule */
+.fdr{background:var(--navy);padding-block:32px 40px}
+.fd{gap:0;border-top:1px solid #ffffff3d}
+.fd>div{background:none;border-radius:0;padding:16px 8px 0;border-left:1px solid #ffffff1f}.fd>div:first-child{border-left:0}
+.fd .crest{width:56px;height:56px;background:none;padding:0;border-radius:0}
+.fd i{background:none;border-top:5px solid var(--d);margin:12px 0 0;padding:6px 0 0;font-weight:500}
+@media(max-width:720px){.fd>div{padding-bottom:18px}.fd>div:nth-child(4){border-left:0}.fd>div:nth-child(n+4){border-top:1px solid #ffffff1f}}
+.cx,.ev .cx{background:none!important;color:inherit;font-size:13px;padding:0;text-decoration:underline;text-underline-offset:3px}
+.grid{gap:0;border-top:2px solid var(--rule)}
+.cell{border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;min-height:118px}
+.cell.today{box-shadow:inset 0 3px var(--red)}
+.ev{border-radius:6px;background:none;border:0}.ev .crest{width:44px;height:44px}
+.ev.up{background:var(--blue)}.ev.up.A{border:1.5px solid var(--blue)}.ev .r{font-size:18px}
+.ag{border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;padding:12px 0}.agenda{gap:0}
+.ag.next{border:0;background:var(--blue);color:#fff;padding:14px 16px;border-radius:6px}.ag.next small,.ag.next .dt small,.ag.next .rt small{color:#ffffffc2}
+.ag .dt b,.ag .rt{font-size:26px}
+.calbar .mon{font-size:40px;font-weight:700}
+
+/* league */
+.gaps{gap:0 clamp(16px,3vw,40px);margin-bottom:44px}
+.gaps>div{background:none;border:0;border-top:2px solid var(--rule);border-radius:0;padding:12px 0}
+.gaps strong{font-size:40px;font-weight:700;letter-spacing:-.02em}.gaps>div>span{font-weight:500}
+@media(max-width:640px){.gaps{gap:14px}.gaps>div{padding:10px 0}.gaps strong{font-size:24px}.gaps>div>span,.gaps small{font-size:13px}}
+table{font-size:16px}td{padding-block:11px;border-color:var(--line)}td.p{font-size:24px}
+td:first-child{font-weight:500}
+tr.che td{background:var(--blue);color:#fff;border-color:var(--blue)}tr.che td .tm,tr.che td:first-child{color:#fff;font-weight:700}
+tr.opp td{background:none}
+.badge{background:none;color:var(--acc);padding:0;font-size:13px;font-weight:700}
+tr.z1 td:first-child::before,tr.z2 td:first-child::before,tr.z3 td:first-child::before{width:3px;border-radius:0;top:0;bottom:0}
+.tbl{padding:0}.zones{padding:14px 0 0}
+.sc i{height:3px;border-radius:0}.sc b{font-size:26px}
+.mc.top{background:var(--blue)}.mc.top .tt b{color:#fff}.mc.top .ln .crest{background:none;padding:0}
+.mc .ln .crest{width:84px;height:84px}.mc .sco{font-size:44px;font-weight:700}
+.mc .why span,.mc.top .why span{background:none;padding:0;border-radius:0}.mc .why{gap:4px 14px}
+.rest div{padding-inline:0}
+.fz-step b{font-size:76px;font-weight:700;min-width:44px}.fz-tm .crest{width:92px;height:92px}.fz-tm{font-size:17px}
+.fz-save,.jump{border-radius:6px;min-height:52px;font-size:16px}
+.sharebtn,.peekb{border-radius:6px}
+.tmsg{border-radius:10px}
+footer{background:var(--navy)}
+
+em.u.u{font:inherit;font-family:"IBM Plex Sans KR",sans-serif;font-size:.62em;font-weight:600;letter-spacing:-.03em;margin-left:.06em;color:inherit}
+.cd .n{font-size:25px;line-height:1}.htop{align-items:baseline}
+h2,h3,h4,.brief dd,.issue p,.keys li,.note,.sec-h p{word-break:keep-all;overflow-wrap:anywhere}
+@media(max-width:640px){
+ .band{padding-block:32px}.sec-h{margin-bottom:22px}.pv,.two,.rp,.rpc,.tg,.fz{gap:32px}.pv,.two,.rp-stats,#rate-card,.thr,.lu{margin-top:32px}#trend-card{margin-top:32px!important}
+ .gaps{margin-bottom:30px}.gaps strong{font-size:29px}
+ .brief dd{font-size:16px;line-height:1.55}.keyc .brief>div,.now .brief>div{padding:10px 0}.keyc .brief>div:first-child,.now .brief>div:first-child{padding-top:0}
+ .htop .cd{width:auto;margin-left:0}.vs{margin:18px 0}.strip>div{padding:8px 0}.hcta{margin-top:18px}.hero.band{padding-bottom:44px}
+ td{padding-block:8px}.cell{min-height:104px}.railh{margin-top:26px}
+ .side .crest{width:96px;height:96px}
+}
+.lu>.seg{overflow-y:hidden;scrollbar-width:none}.rest{margin-top:40px}
+
+/* v2 */
+:root{--gold:#f2b632;--goldk:#0a1220}
+header{border-bottom:3px solid var(--gold)}
+.tabs button[aria-selected=true]{box-shadow:inset 0 -3px var(--gold)}
+.goal b{color:var(--gold)}.mc.top .tt b{color:var(--gold)}
+.fz-row .ex.top,.fz-row.motm .nm::after{background:var(--gold);color:var(--goldk)}
+.badge{background:none;color:var(--acc)}
+.pl.new i{border-color:var(--gold);box-shadow:0 0 0 3px var(--gold)}
+.side .ha{font-size:15px}
+.recd .f.L{background:none;color:var(--mute);box-shadow:inset 0 0 0 1.5px var(--line)}.recd .f.D{background:var(--line);color:var(--ink);box-shadow:none}
+.sb .fs span.lo{color:var(--mute);font-weight:500}.sb .fs{white-space:nowrap}
+.lastb{display:block;margin:16px auto 0;background:none;border:0;color:#ffffffd9;padding:0 8px;font-size:15px}.lastb b{color:#fff;margin:0 4px}
+.sharep{display:flex;margin:10px auto 0;align-items:center;color:var(--acc);font-weight:700}
+.mylog .fz-save{background:none;color:var(--acc);border:1.5px solid var(--acc)}
+.acct button[data-ac=login]{background:var(--ink);color:var(--bg);padding:0 18px;border-radius:6px}
+#mnav .seg{overflow-x:auto;scrollbar-width:none}
+.subnav .seg button{white-space:nowrap}
+.credit{color:#ffffffb3}
+@media(max-width:640px){
+ header .wrap{height:52px}.subnav{top:55px}.peek{top:55px}
+ .tabs{border:0}.tabs button[aria-selected=true]{box-shadow:inset 0 3px var(--gold)}
+ #mnav .seg{justify-content:space-between;gap:8px}
+ .cell{padding:8px 0}.cell .dn{padding-left:6px}.ev{padding:6px 0}.ev .o{letter-spacing:-.07em;font-size:13px;white-space:nowrap}.ev.up.A{border:0;box-shadow:inset 0 0 0 1.5px var(--blue)}
+ .sqlead{gap:0 20px}.sqlead>div{padding:8px 0 10px;border-top-width:1px}.sqlead b{font-size:40px}.sqbar{margin-bottom:6px}
+}
+@media(min-width:641px){.subnav{top:63px}}
+
+/* history tab */
+.hhook h4{font-size:26px;line-height:1.25;margin:4px 0 6px;text-wrap:balance}.hhook p{margin:0;color:var(--mute)}
+.hsame{background:#001c4d;color:#fff;border-top:3px solid var(--gold);padding:16px;margin:20px 0 0}.hsame h4{margin:0 0 4px;font-size:18px}.hsame p{margin:0;font-size:15px;color:#ffffffd9}
+.hsame div{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:12px}.hsame span{font-size:14px;color:#ffffffd9}.hsame span b{display:block;font:700 44px/1 "Sofia Sans Extra Condensed",sans-serif;color:var(--gold)}
+.hh{font-size:18px;margin:28px 0 8px}.hh small{font-size:14px;color:var(--mute);font-weight:500;margin-left:6px}
+#hist summary{display:grid;align-items:center;gap:0 12px;min-height:48px;cursor:pointer;list-style:none}#hist summary::-webkit-details-marker{display:none}
+.hst details,.hdec details{border-top:1px solid var(--line)}.hst summary{grid-template-columns:minmax(0,1fr) 20px;padding:10px 0}.hst summary small{grid-column:1;font-size:13px;color:var(--mute)}.hst summary b{grid-column:1;font-size:17px}.hst summary .chev{grid-column:2;grid-row:1/3}
+.hst p{margin:0 0 12px;font-size:16px;line-height:1.65}.hsrc a{display:inline-flex;align-items:center;min-height:36px;margin-right:16px;font-size:14px;color:var(--mute)}
+.hkey{margin:0 0 6px;font-size:14px;color:var(--mute)}.hkey i{display:inline-block;width:12px;height:12px;margin:0 5px 0 10px;vertical-align:-1px}.hkey i:first-child{margin-left:0}
+.hdec summary{grid-template-columns:70px minmax(0,1fr) auto 20px}.hdec summary b{font-size:15px}.hdec summary small{font-size:14px;color:var(--mute)}
+.hb{display:flex;gap:2px;height:14px;width:var(--w)}.hb i{display:block}.hb .W,.hkey .W{background:var(--blue)}.hb .D,.hkey .D{background:#a9b4c6}.hb .L,.hkey .L{background:var(--ink);opacity:.55}
+.hdec ul{list-style:none;margin:0 0 12px;padding:0}.hdec li{display:flex;justify-content:space-between;padding:7px 0;font-size:15px;color:var(--mute)}.hdec li b{color:var(--ink)}.hdec li b.W{color:var(--acc)}
+.htile{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 20px;margin:22px 0 14px}.htile div{border-top:1px solid var(--line);padding:10px 0}.htile small,.htile span{display:block;font-size:14px;color:var(--mute)}.htile b{font:700 40px/1.1 "Sofia Sans Extra Condensed",sans-serif}
+@media(max-width:640px){.htile{grid-template-columns:1fr 1fr}#mnav .seg{gap:4px}}
 .acct{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;margin:0 0 16px;font-size:15px}.acct span{margin-right:auto}
 .acct button,.tm-r{border:0;background:none;color:var(--acc);font:inherit;font-weight:700;min-height:44px;padding:0 4px;cursor:pointer}
 .tm-r{margin:-12px 0 -12px auto;font-size:13px;font-weight:500;color:var(--mute)}
@@ -684,6 +881,7 @@ footer .fl img{width:36px;height:36px}
   <a class="credit" id="hcredit"></a>
 </section>
 
+<div class="subnav" id="mnav" data-tab="match"><div class="wrap"><div class="seg" role="group" aria-label="프리뷰 바로가기"><button data-jump="brief" aria-pressed="true">요약</button><button data-jump="cmp" aria-pressed="false">전력</button><button data-jump="inj" aria-pressed="false">부상</button><button data-jump="issues" aria-pressed="false">이슈</button><button data-jump="pvseg" data-pv="lu" aria-pressed="false">라인업</button><button data-jump="pvseg" data-pv="hist" aria-pressed="false">역사</button></div></div></div>
 <section class="band" id="preview" data-tab="match">
   <div class="wrap">
     <div class="sec-h"><div><h2 id="pv-title">매치 프리뷰</h2><p id="pv-sub"></p></div><button class="peekb" id="oppbtn" hidden>상대 팀 자세히 보기</button></div>
@@ -695,10 +893,10 @@ footer .fl img{width:36px;height:36px}
     <div class="railh"><h3>이번 경기 이슈</h3><div class="rbtn"><button data-rail="issues" data-dir="-1" aria-label="이전 이슈">‹</button><button data-rail="issues" data-dir="1" aria-label="다음 이슈">›</button></div></div>
     <div class="rail issues" id="issues"></div>
     <div class="card lu">
-      <div class="seg" id="pvseg" role="group" aria-label="프리뷰 보기"><button data-p="lu" aria-pressed="true">라인업</button><button data-p="h2h" aria-pressed="false">맞대결</button><button data-p="hist" aria-pressed="false">역사·맥락</button></div>
+      <div class="seg" id="pvseg" role="group" aria-label="프리뷰 보기"><button data-p="lu" aria-pressed="true">라인업</button><button data-p="h2h" aria-pressed="false">맞대결</button><button data-p="hist" aria-pressed="false">역사</button></div>
       <div class="pp" data-pp="lu"><div class="lugrid"><div class="pitch" id="pitch"></div><div><h3 id="lu-h">예상 라인업</h3><div class="lud" id="lud" hidden></div><div class="bench" id="bench"></div></div></div></div>
       <div class="pp" data-pp="h2h" hidden><div id="h2h"></div></div>
-      <div class="pp" data-pp="hist" hidden><ul class="hist" id="hist"></ul></div>
+      <div class="pp" data-pp="hist" hidden><div id="hist"></div></div>
     </div>
   </div>
 </section>
@@ -730,7 +928,7 @@ footer .fl img{width:36px;height:36px}
 
 <!-- ===== 일정 ===== -->
 <section class="band fdr" data-tab="sched" aria-label="다음 경기 난이도" hidden><div class="wrap">
-  <h3>다음 6경기 난이도 <span><i style="background:#2f6fd0"></i>무난</span><span><i style="background:#7d8796"></i>보통</span><span><i style="background:#e4572e"></i>어려움</span><span><i style="background:#c40f35"></i>매우 어려움</span></h3>
+  <h3>다음 6경기 난이도 <span><i style="background:#4f86e0"></i>무난</span><span><i style="background:#a9b8d0"></i>보통</span><span><i style="background:#ff9b85"></i>어려움</span><span><i style="background:#ff4d63"></i>매우 어려움</span></h3>
   <div class="fd" id="fdr"></div>
 </div></section>
 
@@ -827,7 +1025,7 @@ footer .fl img{width:36px;height:36px}
 <script src="config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js" crossorigin="anonymous"></script>
 <script src="web.js"></script>
-<script>{const v=Date.now();document.write('<script src="core.js?v='+v+'"><\/script><script src="data.js?v='+v+'"><\/script>')}</script>
+<script>{const v=Date.now();document.write('<script src="core.js?v='+v+'"><\/script><script src="data.js?v='+v+'"><\/script><script src="hist.js?v='+v+'"><\/script>')}</script>
 <script>
 {
 const D = window.DATA, T = D.teams;
@@ -837,14 +1035,19 @@ const WK = ["일","월","화","수","목","금","토"];
 const HAVE = new Set();  /* web: own badges, no club crests */
 const tname = c => T[c]?.ko || c;
 /* own shirt drawing in the club's traditional home colours, for clubs without a crest file. b body, s sleeves, c collar, k cuffs, v stripe colour, n stripes */
-const KIT={ARS:{b:"#e30613",s:"#fff",c:"#fff",k:"#e30613"},MCI:{b:"#7ab8e8",s:"#7ab8e8",c:"#fff",k:"#fff"},BHA:{b:"#0057b8",v:"#fff",n:3,s:"#0057b8",c:"#fff",k:"#fff"},LIV:{b:"#c8102e",s:"#c8102e",c:"#c8102e",k:"#c8102e"},AVL:{b:"#7a0f35",s:"#95c5ee",c:"#95c5ee",k:"#7a0f35"},LEE:{b:"#fff",s:"#fff",c:"#ffcd00",k:"#1d428a"},BRE:{b:"#e30613",v:"#fff",n:4,s:"#e30613",c:"#111",k:"#111"},CHE:{b:"#034694",s:"#034694",c:"#fff",k:"#fff"},HUL:{b:"#f5971d",v:"#111",n:3,s:"#f5971d",c:"#111",k:"#111"},NEW:{b:"#fff",v:"#111",n:3,s:"#111",c:"#111",k:"#fff"},TOT:{b:"#fff",s:"#132257",c:"#132257",k:"#fff"},BOU:{b:"#d71920",v:"#111",n:3,s:"#d71920",c:"#111",k:"#111"},NFO:{b:"#dd0000",s:"#dd0000",c:"#fff",k:"#fff"},EVE:{b:"#1a4fc4",s:"#1a4fc4",c:"#ffd94a",k:"#fff"},SUN:{b:"#fff",v:"#eb172b",n:3,s:"#eb172b",c:"#111",k:"#fff"},COV:{b:"#59cbe8",s:"#59cbe8",c:"#0b2545",k:"#0b2545"},MUN:{b:"#da291c",s:"#da291c",c:"#111",k:"#111"},FUL:{b:"#fff",s:"#fff",c:"#111",k:"#111"},CRY:{b:"#1b458f",v:"#d3122e",n:2,s:"#1b458f",c:"#d3122e",k:"#d3122e"},IPS:{b:"#2a5cc0",s:"#fff",c:"#fff",k:"#2a5cc0"}};
-function kit(c){const t=T[c]||{c:"#5b6b82",t:"#fff"},k=KIT[c]||{b:esc(t.c),s:esc(t.c),c:esc(t.t),k:esc(t.t)},B="M35 10Q50 24 65 10L78 15 77 90Q50 95 23 90L22 15Z",O="M35 10Q50 24 65 10L79 15Q90 24 98 43L82 53 77 46V90Q50 95 23 90V46L18 53 2 43Q10 24 21 15Z";
+const KIT={ARS:{b:"#e30613",s:"#fff",c:"#fff",k:"#e30613"},MCI:{b:"#7ab8e8",s:"#7ab8e8",c:"#fff",k:"#fff"},BHA:{b:"#0057b8",v:"#fff",n:3,s:"#0057b8",c:"#fff",k:"#fff"},LIV:{b:"#c8102e",s:"#c8102e",c:"#c8102e",k:"#c8102e"},AVL:{b:"#7a0f35",s:"#95c5ee",c:"#95c5ee",k:"#7a0f35"},LEE:{b:"#fff",s:"#fff",c:"#ffcd00",k:"#1d428a"},BRE:{b:"#e30613",v:"#fff",n:4,s:"#e30613",c:"#111",k:"#111"},CHE:{b:"#034694",s:"#034694",c:"#f2b632",k:"#f2b632"},HUL:{b:"#f5971d",v:"#111",n:3,s:"#f5971d",c:"#111",k:"#111"},NEW:{b:"#fff",v:"#111",n:3,s:"#111",c:"#111",k:"#fff"},TOT:{b:"#fff",s:"#132257",c:"#132257",k:"#fff"},BOU:{b:"#d71920",v:"#111",n:3,s:"#d71920",c:"#111",k:"#111"},NFO:{b:"#dd0000",s:"#dd0000",c:"#fff",k:"#fff"},EVE:{b:"#1a4fc4",s:"#1a4fc4",c:"#ffd94a",k:"#fff"},SUN:{b:"#fff",v:"#eb172b",n:3,s:"#eb172b",c:"#111",k:"#fff"},COV:{b:"#59cbe8",s:"#59cbe8",c:"#0b2545",k:"#0b2545"},MUN:{b:"#da291c",s:"#da291c",c:"#111",k:"#111"},FUL:{b:"#fff",s:"#fff",c:"#111",k:"#111"},CRY:{b:"#1b458f",v:"#d3122e",n:2,s:"#1b458f",c:"#d3122e",k:"#d3122e"},IPS:{b:"#2a5cc0",s:"#fff",c:"#fff",k:"#2a5cc0"}};
+/* 2026/27 change shirt (chelseafc.com: black with gold trim), shown when Chelsea visit a club that plays in blue */
+const AWAY={b:"#16181d",s:"#16181d",c:"#f2b632",k:"#f2b632"}, CLASH=new Set(["IPS","EVE","BHA","CRY"]);
+const inAway=f=>ME==="CHE"?f?.ha==="A"&&CLASH.has(f.opp):f?.opp==="CHE"&&f.ha==="H"&&CLASH.has(ME);
+const cr=(c,f)=>crest(c,c==="CHE"&&inAway(f));
+function kit(c,aw){const t=T[c]||{c:"#5b6b82",t:"#fff"},k=aw?AWAY:KIT[c]||{b:esc(t.c),s:esc(t.c),c:esc(t.t),k:esc(t.t)},B="M35 10Q50 24 65 10L78 15 77 90Q50 95 23 90L22 15Z",O="M35 10Q50 24 65 10L79 15Q90 24 98 43L82 53 77 46V90Q50 95 23 90V46L18 53 2 43Q10 24 21 15Z";
 let v="";if(k.v){const n=k.n,w=56/(2*n+1);for(let i=0;i<n;i++)v+=`<rect x="${(22+w*(2*i+1)).toFixed(2)}" y="5" width="${w.toFixed(2)}" height="90" fill="${k.v}"/>`}
 return `<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="-2 0 104 104"><defs><clipPath id="b"><path d="${B}"/></clipPath><clipPath id="o"><path d="${O}"/></clipPath></defs><path d="${O}" fill="#fff" stroke="#fff" stroke-width="7" stroke-linejoin="round"/><g clip-path="url(#o)"><rect x="-2" width="104" height="104" fill="${k.s}"/><path d="M0 37 21 53 17 61-6 46ZM100 37 79 53 83 61 106 46Z" fill="${k.k}"/><g clip-path="url(#b)"><rect width="100" height="100" fill="${k.b}"/>${v}<path d="M64 10 79 14V95H66Q74 60 64 10Z" fill="#000" opacity=".12"/></g><path d="M22 15 23 47M78 15 77 47" stroke="#000" stroke-opacity=".25" stroke-width="1.500" fill="none"/></g><path d="M35 10Q50 24 65 10" fill="none" stroke="${k.c}" stroke-width="6"/><path d="${O}" fill="none" stroke="#0b1628" stroke-opacity=".55" stroke-width="2" stroke-linejoin="round"/></svg>`}
-const badge = c => "data:image/svg+xml," + encodeURIComponent(kit(c));
-function crest(c){
+const u = s => /\d/.test(s) ? String(s).replace(/(\d)([가-힣][가-힣 ]*)/g, '$1<em class="u">$2</em>') : `<em class="u">${s}</em>`;
+const badge = (c,aw) => "data:image/svg+xml," + encodeURIComponent(kit(c,aw));
+function crest(c,aw){
   if(HAVE.has(c)) return `<img class="crest" src="crests/${c}.png" alt="${esc(tname(c))}" loading="lazy">`;
-  return `<img class="crest" src="${badge(c)}" alt="${esc(tname(c))}">`;
+  return `<img class="crest" src="${badge(c,aw)}" alt="${esc(tname(c))}">`;
 }
 
 /* time — everything in Asia/Seoul */
@@ -985,19 +1188,19 @@ function hero(){
   if(!nx) return "<p>남은 경기가 없습니다.</p>";
   const home = nx.ha==="H", H = home?ME:nx.opp, A = home?nx.opp:ME, k = kst(nx.ko);
   const f5 = c => c===ME ? cheL5 : oppL5(c);
-  const side = (c,lab) => `<div class="side">${crest(c)}<div class="nm">${esc(tname(c))}</div><div class="ha">${lab}</div></div>`;
+  const side = (c,lab) => `<div class="side">${cr(c,nx)}<div class="nm">${esc(tname(c))}</div><div class="ha">${lab}</div></div>`;
   return `<div class="htop"><span class="pill red">${home?"홈 경기":"원정 경기"}</span><span class="pill ${nx.cup ? "cupp" : ""}">${esc(compL(nx))}</span>${D.preview[nx.opp]?.lineups?.official ? `<button class="pill offp" data-lu="1">선발 발표됨</button>` : ""}<span class="cd" id="cd"></span></div>
-  <div class="vs">${side(H,"HOME")}
+  <div class="vs">${side(H,"홈")}
     <div class="mid"><div class="day">${k.h < 6 ? `<span class="nw">${prevWK(k)}요일 밤 →</span> ` : ""}<span class="nw">${k.m}월 ${k.d}일 ${WK[k.wd]}요일</span></div><div class="clock">${hm(k)}</div><div class="part">${part(k.h)} · 한국시간</div><div class="venue">${esc(nx.venue||"")}</div></div>
-  ${side(A,"AWAY")}</div>
+  ${side(A,"원정")}</div>
   <div class="strip">
-    <div><b>${rank[H]}위</b><span>리그 순위</span><b>${rank[A]}위</b></div>
+    <div><b>${u(rank[H]+"위")}</b><span>리그 순위</span><b>${u(rank[A]+"위")}</b></div>
     <div><b>${row[H].pts}</b><span>승점</span><b>${row[A].pts}</b></div>
     <div>${chips(f5(H))}<span>최근 5경기<br>← 최신</span>${chips(f5(A))}</div>
   </div>
   <div class="goal" id="goal"></div>
   <div class="meta">${tvKo(nx) ? `<span>중계 ${esc(tvKo(nx))}</span>` : ""}<span id="fresh"></span></div>
-  <div class="hcta">${liveWin(nx) ? `<button data-go="fan" class="livebtn"><i></i>경기 스레드 열림</button>` : `<button data-go="fan">내 스코어 예측 남기기</button>`}<button data-share="next">공유 카드</button></div>`;
+  <div class="hcta">${liveWin(nx) ? `<button data-go="fan" class="livebtn"><i></i>경기 스레드 열림</button>` : `<button data-go="fan">내 스코어 예측 남기기</button>`}<button data-share="next">공유 카드</button></div>${(l => l?.xi?.length && !OTHER && Date.now() - Date.parse(l.d) < 5 * 864e5 ? `<button class="lastb" data-go="last/game">지난 경기 <b>${esc(l.ha === "H" ? `${MEN} ${l.s[0]}-${l.s[1]} ${tname(l.opp)}` : `${tname(l.opp)} ${l.s[1]}-${l.s[0]} ${MEN}`)}</b> 평점 매기기 ›</button>` : "")(played[played.length - 1])}`;
 }
 $("hero").innerHTML = hero();
 
@@ -1016,8 +1219,8 @@ $("hero").innerHTML = hero();
     if(r < 18) add(`바로 아래 ${r+1}위`, i + 1, false);
     const say = x => x.up ? (x.diff > 0 ? `${x.diff}점 뒤` : x.diff === 0 ? "승점 같음" : `${-x.diff}점 앞`) : (x.diff > 0 ? `${x.diff}점 앞` : x.diff === 0 ? "승점 같음" : `${-x.diff}점 뒤`);
     const g = L[0];
-    if(g) $("goal").innerHTML = `<span>${esc(g.lab)} ${esc(tname(g.c))}${g.up ? `까지 <b>${Math.max(0, g.diff)}점</b>` : `보다 <b>${Math.max(0, g.diff)}점</b> 앞`}${g.gp ? ` · ${esc(g.gp)}` : ""}</span>`;
-    $("gaps").innerHTML = L.map(x => `<div class="${x.up ? "up" : "dn"}"><span>${esc(x.lab)}</span><div class="gt">${crest(x.c)}<b>${esc(tname(x.c))}</b></div><strong><i aria-hidden="true">${x.up ? "▲" : "▼"}</i>${esc(say(x))}</strong><small>${x.gp ? `${OTHER ? `${esc(MEN)} 기준 ` : ""}${esc(x.gp)}` : "같은 경기 수"}</small></div>`).join("");
+    if(g) $("goal").innerHTML = `<span>${esc(g.lab)} ${esc(tname(g.c))}${g.up ? `까지 <b>${u(Math.max(0, g.diff)+"점")}</b>` : `보다 <b>${u(Math.max(0, g.diff)+"점")}</b> 앞`}${g.gp ? ` · ${esc(g.gp)}` : ""}</span>`;
+    $("gaps").innerHTML = L.map(x => `<div class="${x.up ? "up" : "dn"}"><span>${esc(x.lab)}</span><div class="gt">${crest(x.c)}<b>${esc(tname(x.c))}</b></div><strong><i aria-hidden="true">${x.up ? "▲" : "▼"}</i>${u(esc(say(x)))}</strong><small>${x.gp ? `${OTHER ? `${esc(MEN)} 기준 ` : ""}${esc(x.gp)}` : "같은 경기 수"}</small></div>`).join("");
   }
 }
 /* season at a glance (league tab): derived from the table and cup ties */
@@ -1050,16 +1253,16 @@ if(nx){
 }
 
 /* fixture difficulty: by opponent rank, away adds a notch */
-const FD = [["무난","#2f6fd0"],["보통","#7d8796"],["어려움","#e4572e"],["매우 어려움","#c40f35"]];
+const FD = [["무난","#4f86e0"],["보통","#a9b8d0"],["어려움","#ff9b85"],["매우 어려움","#ff4d63"]];
 function fdLevel(f){ const r = rank[f.opp]; let l = r<=4 ? 3 : r<=8 ? 2 : r<=14 ? 1 : 0; if(f.ha==="A" && l<3 && r<=10) l++; return l; }
 $("fdr").innerHTML = upAll.slice(0,6).map(f => { const k = kst(f.ko), [lab,col] = FD[fdLevel(f)];
-  return `<div>${crest(f.opp)}<b>${f.ha==="H"?"vs":"@"} ${esc(tname(f.opp))}</b><small class="nw">${k.m}/${k.d} (${WK[k.wd]})</small><small class="nw">${f.cup ? `<span class="cx">${esc(f.comp)}</span>` : ""}${rank[f.opp] ? `${rank[f.opp]}위` : ""}</small><i style="background:${col}">${lab}</i></div>`; }).join("");
+  return `<div>${crest(f.opp)}<b>${f.ha==="H"?"vs":"@"} ${esc(tname(f.opp))}</b><small class="nw">${k.m}/${k.d} (${WK[k.wd]})</small><small class="nw">${f.cup ? `<span class="cx">${esc(f.comp)}</span>` : ""}${rank[f.opp] ? `${rank[f.opp]}위` : ""}</small><i style="--d:${col}">${lab}</i></div>`; }).join("");
 function tick(){
   const el = $("cd"); if(!el || !nx) return;
   const ms = new Date(nx.ko) - Date.now();
   if(ms <= 0){ el.innerHTML = ms > -2.2*3600e3 ? `<span class="pill red live">경기 진행 중</span>` : `<span class="pill">경기 종료 · 결과 반영 전</span>`; return; }
   const s = Math.floor(ms/1000), d = Math.floor(s/86400), p = n => String(n).padStart(2,"0");
-  el.innerHTML = `<span class="pill">킥오프까지 <b class="n" style="font-size:18px">${d?d+"일 ":""}${p(Math.floor(s%86400/3600))}:${p(Math.floor(s%3600/60))}:${p(s%60)}</b></span>`;
+  el.innerHTML = `<span class="pill">킥오프까지 <b class="n" >${d?u(d+"일 "):""}${p(Math.floor(s%86400/3600))}:${p(Math.floor(s%3600/60))}:${p(s%60)}</b></span>`;
 }
 tick(); setInterval(tick, 1000);
 
@@ -1080,7 +1283,7 @@ function preview(){
     return `<div class="st"><div class="top"><b class="${aw>=0?"win":""}">${a.toFixed(dp)}</b><span>${l}</span><b class="${aw<=0?"win":""}">${b.toFixed(dp)}</b></div>
     <div class="dual"><div><i class="${aw>0?"win":""}" style="width:${a/mx*100}%;--c:${MEC}"></i></div><div><i class="${aw<0?"win":""}" style="width:${b/mx*100}%;--c:${esc(oc)}"></i></div></div></div>`;
   };
-  $("cmp").innerHTML = `<div class="teams"><span>${crest(ME)}${MEN}</span><span>${esc(tname(o))}${crest(o)}</span></div>
+  $("cmp").innerHTML = `<div class="teams"><span>${cr(ME,nx)}${MEN}</span><span>${esc(tname(o))}${cr(o,nx)}</span></div>
     <div class="grp">시즌 전체</div>${g1.map(stat).join("")}
     <p class="note" style="margin-top:8px">색이 칠해진 쪽이 우세 (실점은 적을수록 우세)</p>
     ${g2.length ? `<details class="fold"><summary>${MEN} ${home?"홈":"원정"} vs ${esc(tname(o))} ${home?"원정":"홈"} 성적<i class="chev"></i></summary>${g2.map(stat).join("")}</details>` : ""}`;
@@ -1088,7 +1291,7 @@ function preview(){
   const block = c => { const a = [...(P?.injuries[c] || [])].sort((p,q) => ord[p[2]]-ord[q[2]]), out = a.filter(r => r[2]==="out").length, ban = a.filter(r => r[2]==="ineligible").length;
     const li = ([n,pos,s,why,ret]) => `<li><details><summary><span class="chip ${s}">${L[s]}</span><span class="who"><b>${esc(n)}</b><em>${esc(pos)}</em></span><span class="ret">${esc(ret || "")}</span><i class="chev"></i></summary><p>${gl(why)}${ret && ret.length > 11 ? ` · 복귀 예상 ${esc(ret)}` : ""}</p></details></li>`;
     const more = a.length > 4 ? `<details class="more"><summary>${a.length-3}명 더 보기</summary><ul class="inj">${a.slice(3).map(li).join("")}</ul><button type="button" class="less">접기</button></details>` : "";
-    return `<div><div class="injt">${crest(c)}${esc(tname(c))}<small>${a.length ? ban ? `못 나옴 ${out+ban}명 (부상 등 ${out} · 정지 등 ${ban})` : `못 나옴 ${out}명` : ""}</small></div>${a.length ? `<ul class="inj">${(more ? a.slice(0,3) : a).map(li).join("")}</ul>${more}` : `<p class="note" style="margin:0">보도된 결장자 없음</p>`}${c === ME && YCW?.who.length ? `<p class="ycw"><b>${gl("경고 누적")} 위험</b> ${YCW.who.map(p => esc(p.k)).join(", ")} · ${YCW.lim - 1}장, 한 장 더 받으면 ${YCW.ban}경기 정지</p>` : ""}</div>`; };
+    return `<div><div class="injt">${cr(c,nx)}${esc(tname(c))}<small>${a.length ? ban ? `못 나옴 ${out+ban}명 (부상 등 ${out} · 정지 등 ${ban})` : `못 나옴 ${out}명` : ""}</small></div>${a.length ? `<ul class="inj">${(more ? a.slice(0,3) : a).map(li).join("")}</ul>${more}` : `<p class="note" style="margin:0">보도된 결장자 없음</p>`}${c === ME && YCW?.who.length ? `<p class="ycw"><b>${gl("경고 누적")} 위험</b> ${YCW.who.map(p => esc(p.k)).join(", ")} · ${YCW.lim - 1}장, 한 장 더 받으면 ${YCW.ban}경기 정지</p>` : ""}</div>`; };
   $("inj").innerHTML = block(ME) + block(o);
   $("inj").onclick = e => { const b = e.target.closest(".less"); if(!b) return;
     const d = b.closest(".more"), sm = d.querySelector(":scope>summary"), y = b.getBoundingClientRect().top;
@@ -1106,7 +1309,7 @@ function preview(){
     $("keysf").hidden = !P?.keys?.length;
   }
   $("keys").innerHTML = (P?.keys || []).map(k => { const m = /^(.{4,40}?)( — |: )(.+)$/.exec(k); return m ? `<li><b>${esc(m[1])}</b>${gl(m[3])}</li>` : `<li>${esc(k)}</li>`; }).join("");
-  $("hist").innerHTML = (P?.history || []).map(h => `<li><b>${esc(h.year)}</b><span>${esc(h.text)}</span></li>`).join("");
+  histView(o, P);
   pitch(P?.lineups, home ? ME : o, home ? o : ME);
   h2h(o);
 }
@@ -1126,12 +1329,12 @@ function pitch(LU, H, A){
   }
   const team = (c, top) => {
     const xi = LU[c].xi, n = xi.length, t = T[c] || {c:"#888",t:"#fff"};
-    const bg = c===ME ? MEC : t.c, fg = c===ME ? "#fff" : t.t;
+    const bg = c==="CHE" && inAway(nx) ? AWAY.b : c===ME ? MEC : t.c, fg = c===ME ? "#fff" : t.t;
     return xi.map((row, i) => {
       const y = top ? 5.5 + i*(39/(n-1)) : 94.5 - i*(39/(n-1));
       return row.map(([nm, no], j) => { const x = (j+1)/(row.length+1)*100;
         return `<div class="pl${diffOK && c===ME && inn.includes(nm) ? " new" : ""}" style="left:${x}%;top:${y}%"><i style="background:${esc(bg)};color:${esc(fg)}">${esc(no)}</i><span>${esc(nm)}</span></div>`; }).join("");
-    }).join("") + `<div class="pteam" style="${top?"top:10px":"bottom:10px"}">${crest(c)}${esc(tname(c))} · ${esc(LU[c].f)}</div>`;
+    }).join("") + `<div class="pteam" style="${top?"top:10px":"bottom:10px"}">${cr(c,nx)}${esc(tname(c))} · ${esc(LU[c].f)}</div>`;
   };
   el.innerHTML = lines + team(A, true) + team(H, false);
   el.hidden = false;
@@ -1139,13 +1342,48 @@ function pitch(LU, H, A){
   $("bench").innerHTML = [H, A].filter(c => LU[c].bench).map(c => `<div><b>${esc(tname(c))}</b> · ${esc(LU[c].bench)}</div>`).join("") + `<div style="font-size:13px">${esc(LU.src || "")}</div>`;
   $("bench").innerHTML = `<details class="fold" ${matchMedia("(max-width:820px)").matches ? "" : "open"}><summary>${LU.official ? "라인업 메모와 출처" : "예상 근거와 출처"}<i class="chev"></i></summary>${$("bench").innerHTML}</details>`;
 }
+/* history tab: every league meeting since 1905 (hist.js) plus this season, and hand-checked stories */
+function histView(o, P){
+  const el = $("hist"), old = (P?.history || []).map(h => `<li><b>${esc(h.year)}</b><span>${esc(h.text)}</span></li>`).join("");
+  const raw = !OTHER && window.HIST?.[o];
+  if(!raw){ el.innerHTML = old ? `<ul class="hist">${old}</ul>` : `<p class="note" style="margin:0">정리된 역사 기록이 아직 없어요.</p>`; return; }
+  const uk = new Intl.DateTimeFormat("en-CA", {timeZone: "Europe/London"});
+  const G = raw.split(" ").map(s => { const m = /^(\d{4})(\d\d)(\d\d)([HA])(\d+)-(\d+)(?:\/(\d))?$/.exec(s); return {y: +m[1], m: +m[2], d: +m[3], h: m[4], f: +m[5], a: +m[6], t: +(m[7] || 1)}; });
+  played.filter(f => f.opp === o).forEach(f => { const [y, m, d] = f.d.split("-").map(Number); G.push({y, m, d, h: f.ha, f: f.s[0], a: f.s[1], t: 1}); });
+  const R = g => g.f > g.a ? "W" : g.f < g.a ? "L" : "D", n = (L, r) => L.filter(g => R(g) === r).length, nm = esc(tname(o));
+  const rec = L => [["승", "W"], ["무", "D"], ["패", "L"]].map(([k, r]) => [n(L, r), k]).filter(x => x[0]).map(x => x.join("")).join(" ");
+  const day = g => `${g.y}.${g.m}.${g.d}`, sc = g => `${g.f}-${g.a}`, pl = g => g.h === "H" ? "홈" : "원정";
+  /* headline: how long since the last win at this ground, or the run we are on */
+  const V = G.filter(g => g.h === nx.ha), where = nx.ha === "H" ? "홈" : "원정", lw = V.map(R).lastIndexOf("W"), since = V.slice(lw + 1);
+  let run = 0; for(let i = V.length - 1; i >= 0 && R(V[i]) === "W"; i--) run++;
+  const w = n(G, "W"), l = n(G, "L");
+  const [ti, su] = lw < 0 ? [`${nm}${nx.ha === "H" ? "전" : ""} ${where}, 리그에서 이긴 적이 없다`, `지금까지 ${V.length}경기 ${rec(V)}`]
+    : since.length >= 3 ? [`${nm}${nx.ha === "H" ? "전" : ""} ${where} 리그 승리는 ${V[lw].y}년 ${V[lw].m}월이 마지막`, `그 뒤 리그 ${since.length}경기 ${rec(since)}`]
+    : run >= 3 ? [`${nm} 상대 리그 ${where} ${run}연승 중`, `마지막으로 못 이긴 건 ${V[V.length - run - 1] ? day(V[V.length - run - 1]) : "없음"}`]
+    : [w > l ? `${nm} 상대로 ${w - l}승 앞서 있다` : w < l ? `${nm} 상대로 ${l - w}승 뒤져 있다` : `${nm}와 승패가 똑같다`, `리그 ${where}에서는 ${rec(V)}`];
+  /* same calendar day (UK date) in other years */
+  const [, m0, d0] = uk.format(new Date(nx.ko)).split("-").map(Number), same = G.filter(g => g.m === m0 && g.d === d0);
+  const sameH = same.length ? `<div class="hsame"><h4>${m0}월 ${d0}일의 ${nm}전</h4><p>이번 경기도 영국 날짜로 ${m0}월 ${d0}일이에요. 같은 날 만난 ${same.length}번은 ${rec(same)}.</p><div>${same.map(g => `<span><b>${sc(g)}</b>${g.y}년 ${pl(g)} ${KO[R(g)]}</span>`).join("")}</div></div>` : "";
+  const st = (P?.stories || []).map((s, i) => `<details${i ? "" : " open"}><summary><small>${esc(s.y)}</small><b>${esc(s.t)}</b><i class="chev"></i></summary><p>${gl(s.b)}</p><p class="hsrc">${s.src.filter(x => /^https:\/\//.test(x[1])).map(([a, b]) => `<a href="${esc(b)}" target="_blank" rel="noopener">${esc(a)}</a>`).join("")}</p></details>`).join("");
+  const dec = {}; G.forEach(g => (dec[Math.floor(g.y / 10) * 10] ||= []).push(g));
+  const mx = Math.max(...Object.values(dec).map(L => L.length));
+  const decs = Object.keys(dec).sort((a, b) => b - a).map(k => { const L = dec[k];
+    return `<details><summary><b>${k}년대</b><span class="hb" style="--w:${L.length / mx * 100}%">${["W", "D", "L"].map(r => n(L, r) ? `<i class="${r}" style="flex:${n(L, r)}"></i>` : "").join("")}</span><small>${rec(L)}</small><i class="chev"></i></summary><ul>${[...L].reverse().map(g => `<li><span>${day(g)} ${pl(g)}${g.t > 1 ? ` · ${g.t}부` : ""}</span><b class="${R(g)}">${sc(g)} ${KO[R(g)]}</b></li>`).join("")}</ul></details>`; }).join("");
+  const best = f => G.reduce((p, g) => !p || f(g) > f(p) || (f(g) === f(p) && g.f + g.a >= p.f + p.a) ? g : p, null);
+  const bw = best(g => g.f - g.a), bl = best(g => g.a - g.f), go = best(g => g.f + g.a), fi = G[0];
+  const tile = (lab, g) => `<div><small>${lab}</small><b>${sc(g)}</b><span>${day(g)} ${pl(g)}</span></div>`;
+  el.innerHTML = `<div class="hhook"><h4>${ti}</h4><p>${su}</p></div>${sameH}${st ? `<h4 class="hh">그때 그 경기</h4><div class="hst">${st}</div>` : old ? `<ul class="hist">${old}</ul>` : ""}
+    <h4 class="hh">리그 맞대결 ${G.length}경기 <small>${rec(G)}</small></h4><p class="hkey"><i class="W"></i>승<i class="D"></i>무<i class="L"></i>패 · 연대를 누르면 전 경기가 나와요</p><div class="hdec">${decs}</div>
+    <div class="htile">${R(bw) === "W" ? tile("가장 크게 이긴 경기", bw) : ""}${R(bl) === "L" ? tile("가장 크게 진 경기", bl) : ""}${tile("골이 가장 많았던 경기", go)}${tile("리그 첫 만남", fi)}</div>
+    <p class="note">스코어는 모두 ${MEN} 골이 앞이에요. 리그 경기만 셌고 컵 대회는 빠졌어요. 기록: engsoccerdata(James Curley), football-data.co.uk</p>`;
+}
 function h2h(o){
   const H = D.h2h?.[o], el = $("h2h");
   if(!H || !H.games.length){ el.innerHTML = `<p class="note" style="margin:0">최근 맞대결 기록이 없어요.</p>`; return; }
   const g = H.games, rr = x => x[3]>x[4] ? "W" : x[3]<x[4] ? "L" : "D", cnt = r => g.filter(x => rr(x)===r).length;
   const w = cnt("W"), d = cnt("D"), l = cnt("L"), hm_ = g.filter(x => x[2]==="H"), hw = hm_.filter(x => rr(x)==="W").length, hl = hm_.filter(x => rr(x)==="L").length;
   const gf = g.reduce((s,x) => s+x[3], 0), ga = g.reduce((s,x) => s+x[4], 0);
-  el.innerHTML = `<div class="h2hsum"><b>${w}승 ${d}무 ${l}패</b><span>최근 ${g.length}경기 · ${MEN} 기준</span></div>
+  el.innerHTML = `<div class="h2hsum"><b>${u(`${w}승 ${d}무 ${l}패`)}</b><span>최근 ${g.length}경기 · ${MEN} 기준</span></div>
     <div class="h2hbar"><i style="flex:${w};background:var(--win)"></i><i style="flex:${d};background:var(--draw)"></i><i style="flex:${l};background:var(--loss)"></i></div>
     <div class="hstat">${hm_.length ? `<div><b>${hw}승 ${hm_.length-hw-hl}무 ${hl}패</b>${MEN} 홈에서</div>` : ""}<div><b>${gf} : ${ga}</b>득점 : 실점</div></div>
     <ul class="h2h">${g.map(x => { const r = rr(x), dt = x[1] ? x[1].split("-").map(Number).join(".") : "";
@@ -1174,7 +1412,7 @@ function evHTML(e){
 }
 function drawGrid(){
   const [y,m] = months[mi];
-  $("mon").textContent = `${y}년 ${m}월`;
+  $("mon").innerHTML = u(`${y}년 ${m}월`);
   $("prev").disabled = mi===0; $("next").disabled = mi===months.length-1;
   const first = (new Date(Date.UTC(y,m-1,1)).getUTCDay()+6)%7, days = new Date(Date.UTC(y,m,0)).getUTCDate();
   let h = ["월","화","수","목","금","토","일"].map((d,i) => `<div class="dow ${i>4?"we":""}">${d}</div>`).join("");
@@ -1274,8 +1512,8 @@ if(TR && TR[ME]?.length > 1){
     for(let i=0;i<n;i+=step) s += `<text x="${x(i)}" y="${H-6}" text-anchor="middle">${i+1}R</text>`;
     const path = a => a.map((r,i) => r==null ? "" : `${i && a[i-1]!=null ? "L" : "M"}${x(i).toFixed(1)} ${y(r).toFixed(1)}`).join("");
     Object.keys(TR).filter(c => !hi.includes(c)).forEach(c => s += `<path d="${path(TR[c])}" fill="none" stroke="var(--line)" stroke-width="1.5"/>`);
-    [...hi].reverse().forEach(c => { const a = TR[c] || [], last = a.length-1, col = c===ME ? "var(--acc)" : (T[c]?.c || "#888");
-      s += `<path d="${path(a)}" fill="none" stroke="${esc(col)}" stroke-width="${c===ME?3.5:2.5}" stroke-linejoin="round"/>`;
+    [...hi].reverse().forEach(c => { const a = TR[c] || [], last = a.length-1, col = c===ME ? "var(--acc)" : "var(--mute)";
+      s += `<path d="${path(a)}" fill="none" stroke="${esc(col)}" stroke-width="${c===ME?4:2}" ${c===ME?"":`stroke-dasharray="6 4"`} stroke-linejoin="round"/>`;
       if(a[last] != null) s += `<circle cx="${x(last)}" cy="${y(a[last])}" r="4.5" fill="${esc(col)}"/><text x="${x(last)+8}" y="${y(a[last])+4}" style="fill:${esc(col)};font-weight:700">${esc(tname(c))} ${a[last]}위</text>`; });
     svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.innerHTML = s;
   };
@@ -1297,7 +1535,7 @@ if(TR && TR[ME]?.length > 1){
         const txt = `<span class="${e.type==="red"?"red":e.type==="var"?"var":""}">${e.type==="var" ? `<b>${esc(pname(e.player || ""))}</b><small>골 취소${e.why ? ` · ${esc(e.why)}` : ""}</small>` : esc(pname(e.player || ""))}${e.type==="pen" ? " (PK)" : e.type==="og" ? " (자책골)" : e.type==="red" ? " 퇴장" : ""}${e.assist && e.type!=="red" && e.type!=="var" ? `<small>도움 ${esc(pname(e.assist))}</small>` : ""}</span>`;
         return `<li><span class="l">${left ? txt : ""}</span><span class="m">${mn}</span><span>${left ? "" : txt}</span></li>`; }).join("")}</ul>`;
     } else if(f.sc) tl = `<p class="note">${MEN} 득점: ${esc(f.sc)}</p>`;
-    const board = `<div class="card"><div class="sb"><div>${crest(H)}${esc(tname(H))}</div><div class="fs">${hs} - ${as}<small>FT</small></div><div>${crest(A)}${esc(tname(A))}</div></div>${tl}${!OTHER && f.xi?.length ? `<button class="jump" data-jump="rate-card">선수 평점 매기기</button>` : ""}</div>`;
+    const board = `<div class="card"><div class="sb"><div>${cr(H,f)}${esc(tname(H))}</div><div class="fs"><div class="fsn"><span class="${hs < as ? "lo" : ""}">${hs}</span> - <span class="${as < hs ? "lo" : ""}">${as}</span></div><small>FT</small></div><div>${cr(A,f)}${esc(tname(A))}</div></div>${tl}${!OTHER && f.xi?.length ? `<button class="jump" data-jump="rate-card">선수 평점 매기기</button>` : ""}</div>`;
     /* API stats when we have them; otherwise the sourced numbers in the post-match package ([CHE, OPP]) */
     const PS = !OTHER && D.post?.md === f.md ? D.post.stats : null;
     const S = det?.stats || Object.fromEntries(Object.entries(PS || {}).filter(([, v]) => Array.isArray(v)).map(([k_, v]) => [k_, {che:v[0], opp:v[1]}]));
@@ -1346,7 +1584,9 @@ if(TR && TR[ME]?.length > 1){
   }
 }
 
-document.addEventListener("click", e => { const j = e.target.closest("[data-jump]"); if(j) $(j.dataset.jump).scrollIntoView({block:"start"}); });
+document.addEventListener("click", e => { const j = e.target.closest("[data-jump]"); if(!j) return; if(j.dataset.pv) document.querySelector(`#pvseg [data-p="${j.dataset.pv}"]`)?.click(); const t = $(j.dataset.jump), b = t.id === "issues" ? t.previousElementSibling : t.closest(".card") || t; b.scrollIntoView({block:"start"}); });
+{ const N = $("mnav"), B = [...N.querySelectorAll("[data-jump]")]; if(OTHER){ N.hidden = true; N.removeAttribute("data-tab"); }
+  else { let q = 0; addEventListener("scroll", () => { if(q || N.hidden) return; q = requestAnimationFrame(() => { q = 0; let on = B[0]; B.forEach(b => { if($(b.dataset.jump).getBoundingClientRect().top < 260) on = b; }); if(innerHeight + scrollY >= document.documentElement.scrollHeight - 4) on = B[B.length - 1]; if(on.dataset.pv) on = B.find(b => b.dataset.pv === (document.querySelector('#pvseg [data-p="hist"]').getAttribute("aria-pressed") === "true" ? "hist" : "lu")); B.forEach(b => b.setAttribute("aria-pressed", b === on)); }); }, {passive: true}); } }
 document.addEventListener("click", e => { if(e.target.closest("[data-lu]")){ document.querySelector('#pvseg [data-p="lu"]')?.click(); $("pitch").scrollIntoView({block:"center"}); } });
 
 /* big match */
@@ -1429,7 +1669,7 @@ const SQ = {R: {}, solo: true, draw(){}};  /* solo: nobody but me has rated, so 
       const g = top("g"), a = top("a"), s = top("min", p => p.min ?? (p.app - p.sub) * 90);
       const fr = PL.filter(p => F[p.k]).sort((x, y) => F[y.k].a - F[x.k].a)[0];
       const tile = (l, v, n) => `<div><span>${l}</span><b>${v}</b><em>${n}</em></div>`;
-      return tile("최다 득점", g.g, esc(g.n)) + tile("최다 도움", a.a, esc(a.n)) + (s.min != null ? tile("최다 출전 시간", `${s.min.toLocaleString("ko-KR")}분`, esc(s.n)) : tile("최다 선발", s.app - s.sub, esc(s.n))) +
+      return tile("최다 득점", g.g, esc(g.n)) + tile("최다 도움", a.a, esc(a.n)) + (s.min != null ? tile("최다 출전 시간", u(`${s.min.toLocaleString("ko-KR")}분`), esc(s.n)) : tile("최다 선발", s.app - s.sub, esc(s.n))) +
         (fr ? tile(`${SQ.solo ? "내" : "팬"} 평점 1위`, F[fr.k].a.toFixed(1), esc(fr.n)) : tile(`${SQ.solo ? "내" : "팬"} 평점 1위`, "-", SQ.solo ? "아직 안 매겼어요" : "평점 모으는 중"));
     };
     SQ.draw = () => {
@@ -1528,7 +1768,7 @@ fz: {
     const [h, a] = view(), lock = closed(), has = !!FZ.P[FZ.uid]?.p?.[pm.md];
     const step = side => lock ? "" : `<button data-s="${side}" data-d="-1" aria-label="${side==="h" ? esc(tname(H)) : esc(tname(A))} 골 줄이기">−</button>`;
     const stepUp = side => lock ? "" : `<button data-s="${side}" data-d="1" aria-label="${side==="h" ? esc(tname(H)) : esc(tname(A))} 골 늘리기">+</button>`;
-    $("fz-mine").innerHTML = `<div class="fz-pick"><div class="fz-tm">${crest(H)}${esc(tname(H))}<div class="fz-step">${step("h")}<b>${h}</b>${stepUp("h")}</div></div><span class="fz-colon">:</span><div class="fz-tm">${crest(A)}${esc(tname(A))}<div class="fz-step">${step("a")}<b>${a}</b>${stepUp("a")}</div></div></div>` +
+    $("fz-mine").innerHTML = `<div class="fz-pick"><div class="fz-tm">${cr(H,pm)}${esc(tname(H))}<div class="fz-step">${step("h")}<b>${h}</b>${stepUp("h")}</div></div><span class="fz-colon">:</span><div class="fz-tm">${cr(A,pm)}${esc(tname(A))}<div class="fz-step">${step("a")}<b>${a}</b>${stepUp("a")}</div></div></div>` +
       (lock ? `<p class="note" style="text-align:center">킥오프가 지나 예측이 마감됐어요.</p>` : `<button class="fz-save" id="fz-psave" ${FZ.db ? "" : "disabled"}>${has ? "예측 수정하기" : "예측 저장하기"}</button>`) +
       `<p class="note" style="text-align:center;margin-top:8px">마감: ${esc(longK(pm.ko))} 킥오프</p>`;
   }
@@ -1543,7 +1783,7 @@ fz: {
       if(!FZ.liveP){ $("fz-pst").textContent = "아직 불러오는 중이에요. 잠시 후 다시 눌러 주세요."; return; }
       const cur = FZ.P[FZ.uid]?.p || {};
       b.disabled = true; $("fz-pst").textContent = "저장 중…";
-      try{ await FZ.db.doc("preds/" + FZ.uid).set({uid: FZ.uid, p: {...cur, [pm.md]: mine.slice()}}); $("fz-pst").textContent = `저장했어요 · ${MEN} ${mine[0]} : ${mine[1]} ${tname(pm.opp)}`; }
+      try{ await FZ.db.doc("preds/" + FZ.uid).set({uid: FZ.uid, p: {...cur, [pm.md]: mine.slice()}}); $("fz-pst").innerHTML = `저장했어요 · ${esc(MEN)} ${+mine[0]} : ${+mine[1]} ${esc(tname(pm.opp))} <button class="sharep" data-share="next">내 예측 공유하기</button>`; }
       catch(err){ $("fz-pst").textContent = "저장하지 못했어요. 참여 권한이 없거나 연결이 끊겼어요."; }
       b.disabled = false;
     }
@@ -1748,45 +1988,44 @@ fz: {
   const img = src => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = src; });
   const lastF = played[played.length - 1];
   async function draw(kind){
-    const W = 1080, H = 1350, cv = document.createElement("canvas"); cv.width = W; cv.height = H;
-    const g = cv.getContext("2d"), f = kind === "next" ? nx : lastF;
-    const bg = g.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, "#0a1f44"); bg.addColorStop(1, "#034694");
-    g.fillStyle = bg; g.fillRect(0, 0, W, H);
-    g.globalAlpha = .07; g.fillStyle = "#fff"; for(let i = -H; i < W; i += 90){ g.beginPath(); g.moveTo(i, 0); g.lineTo(i + 40, 0); g.lineTo(i + 40 + H, H); g.lineTo(i + H, H); g.fill(); } g.globalAlpha = 1;
-    const T_ = (t, x, y, size, w = 700, c = "#fff", al = "center") => { g.font = `${w} ${size}px ${FONT}`; g.fillStyle = c; g.textAlign = al; g.fillText(t, x, y); };
-    T_("BLUE MATCHDAY", W / 2, 110, 40, 800, "#9cc0ff");
+    const W = 1080, H = 1350, M = 72, cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+    const g = cv.getContext("2d"), f = kind === "next" ? nx : lastF, NF = '"Sofia Sans Extra Condensed",' + FONT;
+    try{ await Promise.all([document.fonts.load(`700 100px ${NF}`, "0123"), document.fonts.load(`700 60px ${FONT}`, "첼시")]); }catch(e){}
+    g.fillStyle = "#001c4d"; g.fillRect(0, 0, W, H);
+    const T_ = (t, x, y, size, w = 700, c = "#fff", al = "center", ff = FONT) => { g.font = `${w} ${size}px ${ff}`; g.fillStyle = c; g.textAlign = al; g.fillText(t, x, y); };
+    const line = (y, c = "#ffffff55") => { g.fillStyle = c; g.fillRect(M, y, W - 2 * M, 2); };
     if(!f){ T_("경기 정보 없음", W / 2, H / 2, 60); return cv; }
-    const home = f.ha === "H", Hc = home ? ME : f.opp, Ac = home ? f.opp : ME;
-    T_(kind === "next" ? compL(f) : `${f.md}R 결과`, W / 2, 200, 44, 600, "#dbe7ff");
-    const crestAt = async (c, x) => { const im = await img(HAVE.has(c) ? `crests/${c}.png` : badge(c));
-      g.fillStyle = "#ffffff"; g.beginPath(); g.arc(x, 430, 150, 0, Math.PI * 2); g.fill();
-      if(im){ const r = Math.min(200 / im.width, 200 / im.height); g.drawImage(im, x - im.width * r / 2, 430 - im.height * r / 2, im.width * r, im.height * r); }
-      else T_(c, x, 455, 70, 800, T[c]?.c || "#333");
-      T_(tname(c), x, 650, 52, 800); };
-    await crestAt(Hc, 270); await crestAt(Ac, 810);
-    T_("HOME", 270, 705, 30, 600, "#9cc0ff"); T_("AWAY", 810, 705, 30, 600, "#9cc0ff");
+    const home = f.ha === "H", Hc = home ? ME : f.opp, Ac = home ? f.opp : ME, sp = ST[Hc], ph = sp ? await img(`stadiums/${Hc}.jpg`) : null;
+    if(ph){ const r = Math.max(W / ph.width, H / ph.height); g.drawImage(ph, (W - ph.width * r) / 2, (H - ph.height * r) * .4, ph.width * r, ph.height * r);
+      g.globalCompositeOperation = "color"; g.fillStyle = "#0b49bd"; g.fillRect(0, 0, W, H); g.globalCompositeOperation = "source-over"; }
+    const bg = g.createLinearGradient(0, 0, 0, H); [[0, "#001c4de0"], [.32, "#06307fb0"], [.62, "#001f57e8"], [1, "#001c4d"]].forEach(([p, c]) => bg.addColorStop(p, c)); g.fillStyle = bg; g.fillRect(0, 0, W, H);
+    g.fillStyle = "#f2b632"; g.fillRect(0, 0, W, 12);
+    T_("BLUE MATCHDAY", M, 112, 58, 700, "#fff", "left", NF); T_(kind === "next" ? compL(f) : `${compL(f)} 결과`, W - M, 108, 38, 500, "#fff", "right"); line(148);
+    for(const [c, x, lab] of [[Hc, 290, "홈"], [Ac, 790, "원정"]]){
+      const own = !HAVE.has(c), im = await img(own ? badge(c, c === "CHE" && inAway(f)) : `crests/${c}.png`), S = own ? 380 : 250;
+      if(!own){ g.fillStyle = "#fff"; g.beginPath(); g.arc(x, 390, 175, 0, 7); g.fill(); }
+      if(im){ const r = Math.min(S / im.width, S / im.height); g.drawImage(im, x - im.width * r / 2, 390 - im.height * r / 2, im.width * r, im.height * r); }
+      T_(tname(c), x, 655, 66, 700); T_(lab, x, 706, 34, 500, "#ffffffc9"); }
+    line(748);
     if(kind === "next"){
       const k = kst(f.ko);
-      T_("vs", W / 2, 450, 60, 700, "#9cc0ff");
-      T_(`${k.m}월 ${k.d}일 (${WK[k.wd]})`, W / 2, 830, 64, 800);
-      T_(hm(k), W / 2, 980, 150, 800);
-      T_(`한국시간${k.h < 6 ? ` · ${WK[(k.wd + 6) % 7]}요일 밤 경기` : ""}${f.tbc ? " · 잠정" : ""}`, W / 2, 1045, 38, 600, "#dbe7ff");
-      const bits = [rank[Hc] && rank[Ac] ? `${rank[Hc]}위 vs ${rank[Ac]}위` : "", tvKo(f) ? `중계 ${tvKo(f)}` : ""].filter(Boolean).join("  ·  ");
-      if(bits) T_(bits, W / 2, 1110, 36, 500, "#dbe7ff");
+      T_(`${k.h < 6 ? `${WK[(k.wd + 6) % 7]}요일 밤 → ` : ""}${k.m}월 ${k.d}일 ${WK[k.wd]}요일`, W / 2, 826, 50, 500);
+      T_(hm(k), W / 2, 1050, 300, 700, "#fff", "center", NF);
+      const bits = ["한국시간" + (f.tbc ? " · 잠정" : ""), tvKo(f) ? `중계 ${tvKo(f)}` : "", rank[Hc] && rank[Ac] ? `${rank[Hc]}위 vs ${rank[Ac]}위` : ""].filter(Boolean).join("   ");
+      T_(bits, W / 2, 1118, 38, 500, "#ffffffd9");
       if(SHARE.pred && f === nxL){ const [c, o] = SHARE.pred, v = home ? `${c} : ${o}` : `${o} : ${c}`;
-        g.fillStyle = "#ffffff22"; g.beginPath(); g.roundRect(W / 2 - 260, 1150, 520, 96, 48); g.fill(); T_(`내 예측  ${v}`, W / 2, 1215, 46, 800); }
+        g.fillStyle = "#fff"; g.beginPath(); g.roundRect(W / 2 - 250, 1156, 500, 104, 12); g.fill(); T_("내 예측", W / 2 - 40, 1224, 44, 700, "#0a3f9e", "right"); T_(v, W / 2 + 10, 1232, 72, 700, "#0a3f9e", "left", NF); }
       cv.txt = `⚽ ${tname(Hc)} vs ${tname(Ac)}\n${k.m}월 ${k.d}일 (${WK[k.wd]}) ${hm(k)} 한국시간 · ${compL(f)}${tvKo(f) ? ` · 중계 ${tvKo(f)}` : ""}${SHARE.pred && f === nxL ? `\n내 예측 ${home ? SHARE.pred.join(" : ") : [...SHARE.pred].reverse().join(" : ")}` : ""}`;
     } else {
-      const hs = home ? f.s[0] : f.s[1], as = home ? f.s[1] : f.s[0], r = res(f);
-      T_("vs", W / 2, 450, 60, 700, "#9cc0ff"); T_(`${hs} - ${as}`, W / 2, 880, 170, 800);
-      T_({W: "승리", D: "무승부", L: "패배"}[r], W / 2, 975, 60, 800, r === "W" ? "#7ee2a8" : r === "L" ? "#ff9b9b" : "#fff");
-      if(f.sc){ const t = `${MEN} 득점 · ${f.sc}`; g.font = `600 40px ${FONT}`; T_(t.length > 34 ? t.slice(0, 33) + "…" : t, W / 2, 1045, 38, 600, "#dbe7ff"); }
+      const hs = home ? f.s[0] : f.s[1], as = home ? f.s[1] : f.s[0], r = res(f), k = dOnly(f.d), dim = "#ffffff8c";
+      T_("-", W / 2, 1000, 220, 500, dim, "center", NF); T_(String(hs), W / 2 - 80, 1020, 330, 700, hs < as ? dim : "#fff", "right", NF); T_(String(as), W / 2 + 80, 1020, 330, 700, as < hs ? dim : "#fff", "left", NF);
+      T_(`${MEN} ${{W: "승리", D: "무승부", L: "패배"}[r]} · ${k.m}월 ${k.d}일`, W / 2, 1090, 44, 700);
+      if(f.sc){ const t = `득점 ${f.sc}`; T_(t.length > 36 ? t.slice(0, 35) + "…" : t, W / 2, 1146, 36, 500, "#ffffffd9"); }
       const PK = D.post?.md === f.md ? D.post : null, top = PK?.rt?.list?.[0];
-      if(top){ g.fillStyle = "#ffffff22"; g.beginPath(); g.roundRect(W / 2 - 300, 1085, 600, 100, 50); g.fill(); T_(`최고 평점  ${top[0]} ${(+top[1]).toFixed(1)}`, W / 2, 1152, 44, 800); T_(PK.rt.src, W / 2, 1230, 28, 500, "#9cc0ff"); }
-      const k = dOnly(f.d);
+      if(top){ T_(`최고 평점 ${top[0]} ${(+top[1]).toFixed(1)}`, W / 2, 1212, 42, 700, "#f2b632"); T_(PK.rt.src, W / 2, 1254, 28, 500, "#ffffffb3"); }
       cv.txt = `⚽ ${tname(Hc)} ${hs}-${as} ${tname(Ac)} (${f.md}R · ${k.m}/${k.d})${f.sc ? `\n${MEN} 득점: ${f.sc}` : ""}${top ? `\n최고 평점 ${top[0]} ${(+top[1]).toFixed(1)}` : ""}`;
     }
-    T_("한국시간 기준 · Blue Matchday", W / 2, 1300, 30, 500, "#9cc0ff");
+    if(ph) T_(`사진 ${sp.by} · ${sp.lic}`, W / 2, 1316, 26, 500, "#ffffff99");
     return cv;
   }
   async function render(){

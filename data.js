@@ -1328,7 +1328,69 @@ window.DATA = {
           ],
           "bench": "FF Pundit은 플로렌티누 대신 엔시소를 공격형 미드필더로 예상. 경합: 센터백 그리브스, 공격 마에다"
         }
-      }
+      },
+      "stories": [
+        {
+          "y": "2024년 12월",
+          "t": "친정을 무너뜨린 허친슨",
+          "b": "델랍이 12분 페널티킥으로 앞서가고, 53분에는 첼시 출신 허친슨이 델랍의 도움을 받아 쐐기를 박았다. 입스위치가 2002년 이후 처음 거둔 프리미어리그 홈 승리였다. 델랍은 반년 뒤 3천만 파운드에 첼시로 왔다가 2026년 노팅엄으로 떠났다.",
+          "src": [
+            [
+              "ESPN",
+              "https://www.espn.com/soccer/report/_/gameId/704461"
+            ],
+            [
+              "위키백과",
+              "https://en.wikipedia.org/wiki/Liam_Delap"
+            ]
+          ]
+        },
+        {
+          "y": "2011년 1월",
+          "t": "감독 잃은 입스위치에 일곱 골",
+          "b": "로이 킨 감독이 경질된 바로 그 주, 첼시는 FA컵에서 입스위치를 7-0으로 눌렀다. 칼루, 아넬카, 상대 자책골에 스터리지와 램파드가 두 골씩. 이번에도 입스위치는 정식 감독 없이 첼시를 만난다.",
+          "src": [
+            [
+              "Irish Times",
+              "https://www.irishtimes.com/sport/soccer/chelsea-knock-seven-past-ipswich-1.1281262"
+            ],
+            [
+              "Sky Sports",
+              "https://www.skysports.com/football/chelsea-vs-ipswich/229787"
+            ]
+          ]
+        },
+        {
+          "y": "1998년 1월",
+          "t": "포트먼 로드 승부차기, 그리고 우승컵",
+          "b": "리그컵 8강. 플로와 르소의 골로 앞섰지만 2-2로 따라잡혔고, 승부차기에서 4-1로 이겼다. 첼시는 결승에서 미들즈브러를 2-0으로 꺾고 우승했다.",
+          "src": [
+            [
+              "첼시 공식",
+              "https://www.chelseafc.com/en/news/article/every-penalty-shoot-out-involving-chelsea"
+            ],
+            [
+              "11v11",
+              "https://www.11v11.com/matches/ipswich-town-v-chelsea-07-january-1998-33383/"
+            ]
+          ]
+        },
+        {
+          "y": "1962년 4월",
+          "t": "꼴찌 첼시가 도와준 입스위치의 우승",
+          "b": "1부에 처음 올라온 입스위치가 곧바로 우승했다. 우승이 정해진 날, 경쟁팀 번리의 발목을 1-1로 잡은 팀이 그해 최하위로 강등된 첼시였다. 우승팀의 왼쪽 수비수 존 콤프턴도 첼시 출신이었다.",
+          "src": [
+            [
+              "위키백과",
+              "https://en.wikipedia.org/wiki/1961%E2%80%9362_Ipswich_Town_F.C._season"
+            ],
+            [
+              "11v11",
+              "https://www.11v11.com/players/john-compton-34999/"
+            ]
+          ]
+        }
+      ]
     }
   },
   "notes": {
