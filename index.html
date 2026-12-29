@@ -143,8 +143,6 @@ header .wrap{display:flex;align-items:center;gap:16px;height:60px}
 /* lineup + h2h */
 .lu{margin-top:20px}
 .lu>.seg{margin-bottom:18px;max-width:100%;overflow-x:auto}
-.lugrid{display:grid;grid-template-columns:minmax(0,460px) minmax(0,1fr);gap:28px;align-items:start}
-@media(max-width:820px){.lugrid{grid-template-columns:minmax(0,1fr)}.lugrid h3{display:none}}
 .pitch{position:relative;aspect-ratio:68/100;width:100%;max-width:460px;margin:0 auto;border-radius:14px;overflow:hidden;background:repeating-linear-gradient(180deg,#237a40 0 8.33%,#1e6e39 8.33% 16.66%)}
 .pitch svg{position:absolute;inset:0;width:100%;height:100%}
 .pl{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:3px;width:84px}
@@ -755,6 +753,53 @@ h2,h3,h4,.brief dd,.issue p,.keys li,.note,.sec-h p{word-break:keep-all;overflow
  .side .crest{width:96px;height:96px}
 }
 .lu>.seg{overflow-y:hidden;scrollbar-width:none}.rest{margin-top:40px}
+@media(max-width:345px){.vs .side .crest{width:76px;height:76px}.vs .clock{font-size:56px}.strip .f{width:20px;height:20px;min-width:0}.strip>div{gap:8px}}
+
+/* forecast (a coach's board on paper) next to official (floodlit grass) */
+.luseg.luseg{display:none}
+.lupair{display:grid;grid-template-columns:repeat(2,minmax(0,460px));gap:28px;justify-content:center}
+.lus{border-radius:16px;overflow:hidden;border:2px solid var(--line)}
+#lus-pre{border:2px dashed light-dark(#a9b4c4,#4a5a74)}
+#lus-off.on{border-color:#0d6b3c;box-shadow:0 18px 40px -18px #06331dcc}
+.lut{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:56px;padding:8px 16px;background:var(--bg)}
+.lut h3{margin:0;font-size:20px;letter-spacing:-.03em;display:flex;align-items:center;gap:7px}.lut h3 svg{display:none;width:20px;height:20px}
+.lut span{font-size:13px;font-weight:700;padding:4px 11px;border-radius:99px;color:var(--mute);border:1px solid var(--line);white-space:nowrap}
+#lus-pre .lut span{border:1.5px dashed light-dark(#8995a6,#66789a)}
+#lus-off.on .lut{background:#0d6b3c;color:#fff}#lus-off.on .lut h3{color:#fff}#lus-off.on .lut h3 svg{display:block}#lus-off.on .lut span{background:#fff;color:#0a5a32;border-color:#fff}
+.lus .pitch{max-width:none;border-radius:0;aspect-ratio:460/712;background:radial-gradient(85% 34% at 50% 0,#ffffff38,transparent),radial-gradient(85% 34% at 50% 100%,#ffffff24,transparent),repeating-linear-gradient(180deg,#1c7a45 0 7.14%,#176d3c 7.14% 14.28%)}
+.lus .pitch>svg{inset:46px 14px;width:calc(100% - 28px);height:calc(100% - 92px);stroke:#ffffff80}
+.fld{position:absolute;inset:46px 4px}
+.lus .pl{gap:0;width:88px}
+.lus .pl i{position:relative;width:46px;height:46px;border:0;border-radius:0;box-shadow:none;background:none;filter:drop-shadow(0 4px 4px #00000059)}
+.lus .pl i img{position:absolute;inset:0;width:100%;height:100%}
+.lus .pl i b{position:relative;top:1px;font:800 19px/1 "Sofia Sans Extra Condensed",sans-serif;color:#fff;-webkit-text-stroke:3px #0b1220b3;paint-order:stroke fill}
+.lus .pl i.st b{-webkit-text-stroke-width:5px}.lus .pl i.st:not(.dk) b{-webkit-text-stroke-color:#0b1220}.lus .pl i.dk.st b{-webkit-text-stroke-color:#fff}
+.lus .pl i.dk b{color:#10151f;-webkit-text-stroke-color:#ffffffd9}
+.lus .pl span{font-size:14px;letter-spacing:-.02em;padding:1px 6px;border-radius:4px;margin-top:-3px;position:relative}
+.lus .pl.new span{background:var(--gold);color:#14100a;text-shadow:none}
+.lus .pteam{left:16px;right:16px;height:46px;gap:8px;font-size:15px;font-weight:500}.pteam.t{top:0}.pteam.b{bottom:0}
+.lus .pteam img{width:28px;height:28px;background:none;border-radius:0;padding:0}.lus .pteam em{font-style:normal;font-size:14px;opacity:.8}.lus .pteam span{margin-left:auto;font:700 19px "Sofia Sans Extra Condensed",sans-serif}
+.lus .pitch.pre{background:radial-gradient(light-dark(#c9d2de,#1f2f49) 1px,transparent 1.4px) 0 0/16px 16px,var(--alt)}
+.lus .pitch.pre>svg{stroke:light-dark(#b3bfce,#34486a);stroke-dasharray:5 5}
+.pitch.pre .pl i{opacity:.82;filter:saturate(.7)}
+.pitch.pre .pl span,.pitch.pre .pteam{color:var(--ink);text-shadow:none}
+#pitch2.empty{background:radial-gradient(85% 40% at 50% 0,#ffffff1f,transparent),repeating-linear-gradient(180deg,#123b29 0 7.14%,#103524 7.14% 14.28%)}#pitch2.empty>svg{stroke:#ffffff2e}
+.luwait{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:4px;text-align:center;padding:20px;font-size:16px;line-height:1.5;word-break:keep-all}
+.luwait b{font-size:20px}#pitch2 .luwait{color:#ffffffd9}
+.luwait .big{font:700 76px/.95 "Sofia Sans Extra Condensed",sans-serif;color:#fff}.luwait .big small{font:600 20px "IBM Plex Sans KR",sans-serif;margin-left:4px}
+.luwait em{font-style:normal;font-size:14px;color:#ffffffb3;margin-top:12px}
+.lunote{max-width:948px;margin:20px auto 0}.lunote .lud{border-bottom:0;margin:0;padding:0}.lunote .bench{margin-top:16px}
+.lucmp{padding:0 0 16px;margin:0 0 16px;border-bottom:1px solid var(--line)}.lucmp>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 28px}
+.lucmp h3{margin:0 0 12px;font-size:18px}.lucmp h4{margin:0 0 6px;font-size:16px}.lucmp p{word-break:keep-all}.lucmp strong{display:block;font:700 44px/1 "Sofia Sans Extra Condensed",sans-serif;margin:0 0 8px}.lucmp strong small{display:inline;margin:0 0 0 3px;font:600 15px "IBM Plex Sans KR",sans-serif;color:var(--mute)}
+.lucmp p{margin:4px 0 0;font-size:15px;line-height:1.6;display:flex;gap:10px}.lucmp p b{flex:none;width:88px;color:var(--mute)}.lucmp small{display:block;margin-top:10px;font-size:13px;color:var(--mute)}
+@media(max-width:760px){
+ .luseg.luseg{display:flex;margin:0 0 12px}.luseg button{flex:1;min-height:44px}.luseg small{font-size:13px;font-weight:500}
+ .lupair{grid-template-columns:minmax(0,1fr)}.lupair[data-v=pre] #lus-off,.lupair[data-v=off] #lus-pre{display:none}
+ .lucmp>div{gap:14px}.lucmp p{display:block}.lucmp p b{display:block;width:auto;font-size:13px}
+ .lus .pitch{aspect-ratio:337/560}.lus .pitch>svg{inset:40px 10px;width:calc(100% - 20px);height:calc(100% - 80px)}.fld{inset:40px 0}.lus .pteam{height:40px}
+ .lus .pl{width:76px}.lus .pl i{width:33px;height:33px}.lus .pl i b{font-size:15px;-webkit-text-stroke-width:2.5px}.lus .pl span{font-size:13px;line-height:1.15;padding:0 4px;margin-top:-2px}.lus .six .pl i{width:26px;height:26px}
+}
+@media(max-width:345px){.lus .pitch{aspect-ratio:288/560}.lus .pl{width:68px}.lus .pl i{width:30px;height:30px}}
 
 /* v2 */
 :root{--gold:#f2b632;--goldk:#0a1220}
@@ -762,7 +807,7 @@ header{border-bottom:3px solid var(--gold)}
 .tabs button[aria-selected=true]{box-shadow:inset 0 -3px var(--gold)}
 .goal b{color:var(--gold)}.mc.top .tt b{color:var(--gold)}
 .badge{background:none;color:var(--acc)}
-.pl.new i{border-color:var(--gold);box-shadow:0 0 0 3px var(--gold)}
+
 .side .ha{font-size:15px}
 .recd .f.L{background:none;color:var(--mute);box-shadow:inset 0 0 0 1.5px var(--line)}.recd .f.D{background:var(--line);color:var(--ink);box-shadow:none}
 .sb .fs span.lo{color:var(--mute);font-weight:500}.sb .fs{white-space:nowrap}
@@ -929,7 +974,7 @@ h2+.sub{margin-bottom:0}.ot4{font-size:15px;font-weight:500;color:var(--mute);ma
     <div class="rail issues" id="issues"></div>
     <div class="card lu">
       <div class="seg" id="pvseg" role="group" aria-label="프리뷰 보기"><button data-p="lu" aria-pressed="true">라인업</button><button data-p="h2h" aria-pressed="false">맞대결</button><button data-p="hist" aria-pressed="false">역사</button></div>
-      <div class="pp" data-pp="lu"><div class="lugrid"><div class="pitch" id="pitch"></div><div><h3 id="lu-h">예상 라인업</h3><div class="lud" id="lud" hidden></div><div class="bench" id="bench"></div></div></div></div>
+      <div class="pp" data-pp="lu"><div class="seg luseg" id="luseg" role="group" aria-label="예상과 공식 라인업 바꿔 보기"><button data-l="pre" aria-pressed="true">예상</button><button data-l="off" aria-pressed="false">공식</button></div><div class="lupair" id="lupair" data-v="pre"><section class="lus" id="lus-pre" aria-labelledby="lu-h"><div class="lut"><h3 id="lu-h">예상 라인업</h3><span>확정 아님</span></div><div class="pitch pre" id="pitch"></div></section><section class="lus" id="lus-off" aria-labelledby="lu-h2"><div class="lut"><h3 id="lu-h2"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5 8.3 15 16 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>공식 라인업</h3><span id="lu-off"></span></div><div class="pitch" id="pitch2"></div></section></div><div class="lunote"><div class="lucmp" id="lucmp" hidden></div><div class="lud" id="lud" hidden></div><div class="bench" id="bench"></div></div></div>
       <div class="pp" data-pp="h2h" hidden><div id="h2h"></div></div>
       <div class="pp" data-pp="hist" hidden><div id="hist"></div></div>
     </div>
@@ -1075,13 +1120,19 @@ const HAVE = new Set();  /* web: own badges, no club crests */
 const tname = c => T[c]?.ko || c;
 /* own shirt drawing in the club's traditional home colours, for clubs without a crest file. b body, s sleeves, c collar, k cuffs, v stripe colour, n stripes */
 const KIT={ARS:{b:"#e30613",s:"#fff",c:"#fff",k:"#e30613"},MCI:{b:"#7ab8e8",s:"#7ab8e8",c:"#fff",k:"#fff"},BHA:{b:"#0057b8",v:"#fff",n:3,s:"#0057b8",c:"#fff",k:"#fff"},LIV:{b:"#c8102e",s:"#c8102e",c:"#c8102e",k:"#c8102e"},AVL:{b:"#7a0f35",s:"#95c5ee",c:"#95c5ee",k:"#7a0f35"},LEE:{b:"#fff",s:"#fff",c:"#ffcd00",k:"#1d428a"},BRE:{b:"#e30613",v:"#fff",n:4,s:"#e30613",c:"#111",k:"#111"},CHE:{b:"#034694",s:"#034694",c:"#f2b632",k:"#f2b632"},HUL:{b:"#f5971d",v:"#111",n:3,s:"#f5971d",c:"#111",k:"#111"},NEW:{b:"#fff",v:"#111",n:3,s:"#111",c:"#111",k:"#fff"},TOT:{b:"#fff",s:"#132257",c:"#132257",k:"#fff"},BOU:{b:"#d71920",v:"#111",n:3,s:"#d71920",c:"#111",k:"#111"},NFO:{b:"#dd0000",s:"#dd0000",c:"#fff",k:"#fff"},EVE:{b:"#1a4fc4",s:"#1a4fc4",c:"#ffd94a",k:"#fff"},SUN:{b:"#fff",v:"#eb172b",n:3,s:"#eb172b",c:"#111",k:"#fff"},COV:{b:"#59cbe8",s:"#59cbe8",c:"#0b2545",k:"#0b2545"},MUN:{b:"#da291c",s:"#da291c",c:"#111",k:"#111"},FUL:{b:"#fff",s:"#fff",c:"#111",k:"#111"},CRY:{b:"#1b458f",v:"#d3122e",n:2,s:"#1b458f",c:"#d3122e",k:"#d3122e"},IPS:{b:"#2a5cc0",s:"#fff",c:"#fff",k:"#2a5cc0"}};
-/* 2026/27 change shirt (chelseafc.com: black with gold trim), shown when Chelsea visit a club that plays in blue */
-const AWAY={b:"#16181d",s:"#16181d",c:"#f2b632",k:"#f2b632"}, CLASH=new Set(["IPS","EVE","BHA","CRY"]);
-const inAway=f=>ME==="CHE"?f?.ha==="A"&&CLASH.has(f.opp):f?.opp==="CHE"&&f.ha==="H"&&CLASH.has(ME);
-const cr=(c,f)=>crest(c,c==="CHE"&&inAway(f));
-function kit(c,aw){const t=T[c]||{c:"#5b6b82",t:"#fff"},k=aw?AWAY:KIT[c]||{b:esc(t.c),s:esc(t.c),c:esc(t.t),k:esc(t.t)},B="M35 10Q50 24 65 10L78 15 77 90Q50 95 23 90L22 15Z",O="M35 10Q50 24 65 10L79 15Q90 24 98 43L82 53 77 46V90Q50 95 23 90V46L18 53 2 43Q10 24 21 15Z";
-let v="";if(k.v){const n=k.n,w=56/(2*n+1);for(let i=0;i<n;i++)v+=`<rect x="${(22+w*(2*i+1)).toFixed(2)}" y="5" width="${w.toFixed(2)}" height="90" fill="${k.v}"/>`}
-return `<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="-2 0 104 104"><defs><clipPath id="b"><path d="${B}"/></clipPath><clipPath id="o"><path d="${O}"/></clipPath></defs><path d="${O}" fill="#fff" stroke="#fff" stroke-width="7" stroke-linejoin="round"/><g clip-path="url(#o)"><rect x="-2" width="104" height="104" fill="${k.s}"/><path d="M0 37 21 53 17 61-6 46ZM100 37 79 53 83 61 106 46Z" fill="${k.k}"/><g clip-path="url(#b)"><rect width="100" height="100" fill="${k.b}"/>${v}<path d="M64 10 79 14V95H66Q74 60 64 10Z" fill="#000" opacity=".12"/></g><path d="M22 15 23 47M78 15 77 47" stroke="#000" stroke-opacity=".25" stroke-width="1.500" fill="none"/></g><path d="M35 10Q50 24 65 10" fill="none" stroke="${k.c}" stroke-width="6"/><path d="${O}" fill="none" stroke="#0b1628" stroke-opacity=".55" stroke-width="2" stroke-linejoin="round"/></svg>`}
+KIT.GK1={b:"#f6c838",s:"#f6c838",c:"#1a1a1a",k:"#1a1a1a"};KIT.GK2={b:"#ff8a3d",s:"#ff8a3d",c:"#1a1a1a",k:"#1a1a1a"};  /* goalkeepers */
+/* 2026/27 change shirts, simplified from the clubs' launches (Flashscore, ESPN, SI, Planet Football kit guides, checked 2026-12-29). p pattern: pin thin stripes, zig zigzag, chk checks, band diagonal bands, yoke striped shoulders; q its colour(s) */
+const AWAYK={ARS:{b:"#14213f",s:"#14213f",c:"#e0202f",k:"#e0202f",p:"zig",q:"#f2d230"},AVL:{b:"#15161a",s:"#15161a",c:"#95c5ee",k:"#8d1b45"},BOU:{b:"#a58ad6",s:"#a58ad6",c:"#fff",k:"#fff",p:"zig",q:"#c4b0ea"},BRE:{b:"#17233f",s:"#17233f",c:"#f1e6cb",k:"#f1e6cb",p:"pin",q:"#f1e6cb"},BHA:{b:"#fff",s:"#fff",c:"#0057b8",k:"#0057b8",p:"pin",q:"#6fa3dc"},CHE:{b:"#16181d",s:"#16181d",c:"#f2b632",k:"#f2b632"},COV:{b:"#efe8d8",s:"#efe8d8",c:"#14264a",k:"#ff7355"},CRY:{b:"#17181d",s:"#17181d",c:"#d3122e",k:"#2a62c4"},EVE:{b:"#fff",s:"#fff",c:"#f6cf3a",k:"#f6cf3a",p:"pin",q:"#5a6f9e"},FUL:{b:"#c8142b",s:"#17181d",c:"#17181d",k:"#c8142b",p:"chk",q:"#17181d"},HUL:{b:"#fff",s:"#fff",c:"#17181d",k:"#f5971d",p:"yoke",q:"#f5971d"},IPS:{b:"#f3ead2",s:"#f3ead2",c:"#2a5cc0",k:"#2a5cc0",p:"pin",q:"#cdbf9b"},LEE:{b:"#f7c714",s:"#f7c714",c:"#17181d",k:"#17181d"},LIV:{b:"#fff",s:"#fff",c:"#c8102e",k:"#c8102e"},MCI:{b:"#17181d",s:"#17181d",c:"#f0c433",k:"#f0c433"},MUN:{b:"#1c4cc0",s:"#1c4cc0",c:"#fff",k:"#da291c"},NEW:{b:"#2c3a55",s:"#2c3a55",c:"#a6e3b4",k:"#a6e3b4"},NFO:{b:"#12492f",s:"#12492f",c:"#e4202b",k:"#e4202b"},SUN:{b:"#f38bb8",s:"#17181d",c:"#17181d",k:"#f38bb8"},TOT:{b:"#141a33",s:"#141a33",c:"#141a33",k:"#ff4fa0",p:"band",q:["#ff4fa0","#8a4be0","#ff7a2e"]}};
+/* the visitors wear their change shirt, unless it would look like the hosts' shirt */
+const mixK=k=>{const h=x=>{x=x.slice(1);if(x.length===3)x=x.replace(/./g,"$&$&");const n=parseInt(x,16);return[n>>16,n>>8&255,n&255]},a=h(k.b);return[a,...(k.v?[a.map((z,i)=>z*.57+h(k.v)[i]*.43)]:[])]};
+const nearK=(x,y)=>Math.min(...mixK(x).flatMap(a=>mixK(y).map(b=>Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]))));
+const awayOf=(v,h)=>{const A=AWAYK[v],B=KIT[v],H=KIT[h];if(!A||!H)return !!A;const d=nearK(A,H);return d>95||d>=nearK(B,H)};
+const inAway=(c,f)=>{if(!f?.opp||f.ha==="N")return false;const v=f.ha==="A"?ME:f.opp;return c===v&&awayOf(v,f.ha==="A"?f.opp:ME)};
+const cr=(c,f)=>crest(c,inAway(c,f));
+const patK=k=>{const q=k.q;return k.p==="pin"?[26,33,40,47,54,61,68,75].map(x=>`<rect x="${x-.8}" width="1.700" height="100" fill="${q}"/>`).join(""):k.p==="zig"?[30,44,58,72,86].map(y=>`<path d="M18 ${y}l8-9 8 9 8-9 8 9 8-9 8 9 8-9 8 9" fill="none" stroke="${q}" stroke-width="3.500"/>`).join(""):k.p==="chk"?[0,1,2,3,4,5,6].flatMap(r=>[0,1,2,3].map(n=>`<rect x="${22+n*14}" y="${r*14}" width="14" height="14" fill="${(r+n)%2?q:k.b}"/>`)).join(""):k.p==="band"?q.map((x,i)=>`<path d="M14 ${34+i*17}l24 9-6 7 30-3-5 8 28 5v7l-34-4 5-8-30 4 6-8-20-8Z" fill="${x}"/>`).join(""):""};
+function kit(c,aw){const t=T[c]||{c:"#5b6b82",t:"#fff"},k=aw&&AWAYK[c]||KIT[c]||{b:esc(t.c),s:esc(t.c),c:esc(t.t),k:esc(t.t)},B="M35 10Q50 24 65 10L78 15 77 90Q50 95 23 90L22 15Z",O="M35 10Q50 24 65 10L79 15Q90 24 98 43L82 53 77 46V90Q50 95 23 90V46L18 53 2 43Q10 24 21 15Z";
+let v="";if(k.v){const n=k.n,w=56/(2*n+1);for(let i=0;i<n;i++)v+=`<rect x="${(22+w*(2*i+1)).toFixed(2)}" y="5" width="${w.toFixed(2)}" height="90" fill="${k.v}"/>`}v+=patK(k);
+return `<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="-2 0 104 104"><defs><clipPath id="b"><path d="${B}"/></clipPath><clipPath id="o"><path d="${O}"/></clipPath></defs><path d="${O}" fill="#fff" stroke="#fff" stroke-width="7" stroke-linejoin="round"/><g clip-path="url(#o)"><rect x="-2" width="104" height="104" fill="${k.s}"/><path d="M0 37 21 53 17 61-6 46ZM100 37 79 53 83 61 106 46Z" fill="${k.k}"/><g clip-path="url(#b)"><rect width="100" height="100" fill="${k.b}"/>${v}<path d="M64 10 79 14V95H66Q74 60 64 10Z" fill="#000" opacity=".12"/></g>${k.p==="yoke"?`<path d="M20 18 4 44M27 14 10 48M80 18 96 44M73 14 90 48" stroke="${k.q}" stroke-width="4" fill="none"/>`:""}<path d="M22 15 23 47M78 15 77 47" stroke="#000" stroke-opacity=".25" stroke-width="1.500" fill="none"/></g><path d="M35 10Q50 24 65 10" fill="none" stroke="${k.c}" stroke-width="6"/><path d="${O}" fill="none" stroke="#0b1628" stroke-opacity=".55" stroke-width="2" stroke-linejoin="round"/></svg>`}
 const u = s => /\d/.test(s) ? String(s).replace(/(\d)([가-힣][가-힣 ]*)/g, '$1<em class="u">$2</em>') : `<em class="u">${s}</em>`;
 const badge = (c,aw) => "data:image/svg+xml," + encodeURIComponent(kit(c,aw));
 function crest(c,aw){
@@ -1273,6 +1324,9 @@ function autoPV(o){
       watch: ma ? `${ma[1].k} 자리를 누가 메울지, 상대 ${b1.k}(${b1.g}골)을 어떻게 막을지` : `${a1.k}(${a1.g}골)과 ${b1.k}(${b1.g}골)의 득점 대결`},
     lineups: A.lu && B.lu ? {auto: true, src: "지난 경기 선발에서 부상·정지 선수만 바꾼 자동 예상이에요. 감독이 쉬게 하는 선수까지는 알 수 없어요. 자료: ESPN, 판타지 프리미어리그", [ME]: A.lu, [o]: B.lu} : null};
 }
+/* older data kept the official eleven in place of the forecast */
+for(const p of Object.values(D.preview)) if(p?.lineups?.official){ p.official = p.official || p.lineups; p.lineups = null; }
+const OFFP = `<button class="pill offp" data-lu="1">공식 라인업 발표됨</button>`;
 if(nx && CL){ const a = autoPV(nx.opp), p = D.preview[nx.opp]; if(a) D.preview[nx.opp] = {...a, ...Object.fromEntries(Object.entries(p || {}).filter(([, v]) => v))}; }
 /* hand-checked events and figures of the last match win over the automatic ones */
 { const d = D.post && DET[D.post.md]; if(d && !C?.details?.[D.post.md]){ if(D.post.events?.length) d.events = D.post.events; for(const [k, v] of Object.entries(D.post.stats || {})) if(Array.isArray(v)) d.stats[k] = {che: v[0], opp: v[1]}; } }
@@ -1297,7 +1351,7 @@ function hero(){
   const home = nx.ha==="H", H = home?ME:nx.opp, A = home?nx.opp:ME, k = kst(nx.ko);
   const f5 = c => c===ME ? cheL5 : oppL5(c);
   const side = (c,lab) => `<div class="side">${cr(c,nx)}<div class="nm">${esc(tname(c))}</div><div class="ha">${lab}</div></div>`;
-  return `<div class="htop"><span class="pill red">${home?"홈 경기":"원정 경기"}</span><span class="pill ${nx.cup ? "cupp" : ""}">${esc(compL(nx))}</span>${D.preview[nx.opp]?.lineups?.official ? `<button class="pill offp" data-lu="1">선발 발표됨</button>` : ""}<span class="cd" id="cd"></span></div>
+  return `<div class="htop"><span class="pill red">${home?"홈 경기":"원정 경기"}</span><span class="pill ${nx.cup ? "cupp" : ""}">${esc(compL(nx))}</span>${D.preview[nx.opp]?.official ? OFFP : ""}<span class="cd" id="cd"></span></div>
   <div class="vs">${side(H,"홈")}
     <div class="mid"><div class="day">${k.h < 6 ? `<span class="nw">${prevWK(k)}요일 밤 →</span> ` : ""}<span class="nw">${k.m}월 ${k.d}일 ${WK[k.wd]}요일</span></div><div class="clock">${hm(k)}</div><div class="part">${part(k.h)} · 한국시간</div><div class="venue">${esc(nx.venue||"")}</div></div>
   ${side(A,"원정")}</div>
@@ -1426,34 +1480,81 @@ function preview(){
   pitch(P?.lineups, home ? ME : o, home ? o : ME);
   h2h(o);
 }
-/* predicted lineup: home team in the bottom half, away team in the top half */
+/* line-ups: the forecast on the left, the official eleven on the right. ring = a starter nobody forecast. home team in the bottom half */
+const sameP = (a, b) => a[0] === b[0] || (a[1] !== "" && a[1] != null && String(a[1]) === String(b[1]));
 function pitch(LU, H, A){
-  const el = $("pitch");
-  if(!LU || !LU[H] || !LU[A]){ el.closest(".card").querySelector("h3").textContent = "라인업 · 발표 전"; el.hidden = true; $("bench").textContent = ""; return; }
-  const lines = `<svg viewBox="0 0 68 100" preserveAspectRatio="none" fill="none" stroke="#ffffff73" stroke-width=".35"><rect x="3" y="3" width="62" height="94"/><path d="M3 50h62"/><circle cx="34" cy="50" r="8"/><rect x="17" y="3" width="34" height="14"/><rect x="26" y="3" width="16" height="5"/><rect x="17" y="83" width="34" height="14"/><rect x="26" y="92" width="16" height="5"/></svg>`;
-  /* who changes from Chelsea's last starting XI */
-  const last = [...played].reverse().find(f => f.xi?.length >= 11), xiN = LU[ME] ? LU[ME].xi.flat().map(p => p[0]) : [];
-  const st0 = last ? last.xi.slice(0, 11) : [], inn = xiN.filter(n => !st0.includes(n)), off = st0.filter(n => !xiN.includes(n));
-  const diffOK = last && xiN.length === 11 && inn.length === off.length;
-  $("lud").hidden = !diffOK || (LU.auto && !inn.length);
-  if(diffOK){
-    const inj = D.preview[nx.opp]?.injuries?.[ME] || [], whyOff = n => { const r = inj.find(r => r[0] === n || r[0].endsWith(" " + n)); return r?.[2] === "ineligible" ? " <small>(정지)</small>" : r?.[2] === "out" ? " <small>(부상)</small>" : ""; };
-    $("lud").innerHTML = inn.length ? `<h4>${esc(tname(last.opp))}전에서 ${inn.length}명 ${LU.official ? "바뀜" : "바뀔 전망"}</h4><p><b>들어옴</b><span>${inn.map(esc).join(", ")}</span></p><p><b>빠짐</b><span>${off.map(n => esc(n) + whyOff(n)).join(", ")}</span></p><small>금색 테두리가 새로 들어오는 선수</small>` : `<h4>${esc(tname(last.opp))}전 선발 그대로${LU.official ? "" : "일 전망"}</h4>`;
-  }
-  const team = (c, top) => {
-    const xi = LU[c].xi, n = xi.length, t = T[c] || {c:"#888",t:"#fff"};
-    const bg = c==="CHE" && inAway(nx) ? AWAY.b : c===ME ? MEC : t.c, fg = c===ME ? "#fff" : t.t;
-    return xi.map((row, i) => {
-      const y = top ? 5.5 + i*(39/(n-1)) : 94.5 - i*(39/(n-1));
-      return row.map(([nm, no], j) => { const x = (top ? j+1 : row.length-j)/(row.length+1)*100;  /* lines are stored right to left; the bottom team attacks upwards */
-        return `<div class="pl${diffOK && c===ME && inn.includes(nm) ? " new" : ""}" style="left:${x}%;top:${y}%"><i style="background:${esc(bg)};color:${esc(fg)}">${esc(no)}</i><span>${esc(nm)}</span></div>`; }).join("");
-    }).join("") + `<div class="pteam" style="${top?"top:10px":"bottom:10px"}">${cr(c,nx)}${esc(tname(c))} · ${esc(LU[c].f)}</div>`;
+  const P = D.preview[nx.opp] || {}, O = P.official, ok = L => L?.[H]?.xi && L?.[A]?.xi, pre = ok(LU) ? LU : null, off = ok(O) ? O : null, L1 = off || pre, k = kst(new Date(Date.parse(nx.ko) - 36e5).toISOString());
+  const lines = `<svg viewBox="0 0 68 100" preserveAspectRatio="none" fill="none" stroke-width="1.5"><g vector-effect="non-scaling-stroke"><path vector-effect="non-scaling-stroke" d="M1 1H67V99H1ZM1 50H67M16 1V16H52V1M26 1V6.5H42V1M16 99V84H52V99M26 99V93.5H42V99M27 16Q34 21.5 41 16M27 84Q34 78.5 41 84M1 3Q3 3 3 1M65 1Q65 3 67 3M1 97Q3 97 3 99M65 99Q65 97 67 97"/><ellipse vector-effect="non-scaling-stroke" cx="34" cy="50" rx="9" ry="8.4"/></g></svg>`;
+  $("lupair").hidden = $("luseg").hidden = !L1;
+  if(!L1){ $("lucmp").hidden = $("lud").hidden = true; $("bench").innerHTML = `<div>라인업은 아직 나오지 않았어요. 공식 라인업은 킥오프 1시간쯤 전에 발표돼요.</div>`; return; }
+  const lite = h => { const v = parseInt(h.length === 4 ? h.slice(1).replace(/./g, "$&$&") : h.slice(1), 16); return (v >> 16) * .3 + (v >> 8 & 255) * .59 + (v & 255) * .11 > 150; };
+  const team = (L, c, top) => {
+    const xi = L[c].xi, n = xi.length, ref = L === off && pre ? pre[c].xi.flat() : null, aw = inAway(c, nx), K1 = aw && AWAYK[c] || KIT[c], g = top ? "GK2" : "GK1", sh = badge(c, aw), dk = lite(K1?.b || T[c]?.c || "#5b6b82");
+    return `<div class="fld${n > 5 ? " six" : ""}">` + xi.map((row, i) => {
+      const y = top ? 4 + i*(41/(n-1)) : 96 - i*(41/(n-1));
+      return row.map((p, j) => { const x = (top ? j+1 : row.length-j)/(row.length+1)*100;  /* lines are stored right to left; the bottom team attacks upwards */
+        return `<div class="pl${ref && !ref.some(q => sameP(p, q)) ? " new" : ""}" style="left:${x}%;top:${y}%"><i class="${i && !dk ? "" : "dk"}${i && (K1?.v || /zig|chk|band|pin/.test(K1?.p)) ? " st" : ""}"><img src="${i ? sh : badge(g)}" alt="">${p[1] === "" || p[1] == null ? "" : `<b>${esc(p[1])}</b>`}</i><span>${esc(p[0])}</span></div>`; }).join("");
+    }).join("") + `</div><div class="pteam ${top ? "t" : "b"}">${cr(c,nx)}<b>${esc(tname(c))}</b><em>${nx.ha === "N" ? "" : top ? "원정" : "홈"}</em><span>${esc(L[c].f)}</span></div>`;
   };
-  el.innerHTML = lines + team(A, true) + team(H, false);
-  el.hidden = false;
-  $("lu-h").innerHTML = LU.official ? `공식 선발 라인업 <span class="offb">공식${LU.asOf ? ` · ${esc(LU.asOf)} 발표` : ""}</span>` : "예상 라인업";
-  $("bench").innerHTML = [H, A].filter(c => LU[c].bench).map(c => `<div><b>${esc(tname(c))}</b> · ${esc(LU[c].bench)}</div>`).join("") + `<div style="font-size:13px">${esc(LU.src || "")}</div>`;
-  $("bench").innerHTML = `<details class="fold" ${matchMedia("(max-width:820px)").matches ? "" : "open"}><summary>${LU.official ? "라인업 메모와 출처" : "예상 근거와 출처"}<i class="chev"></i></summary>${$("bench").innerHTML}</details>`;
+  const draw = (id, L) => { $(id).innerHTML = lines + (L ? team(L, A, true) + team(L, H, false) : ""); };
+  draw("pitch", pre); draw("pitch2", off);
+  $("pitch").classList.toggle("empty", !pre); $("pitch2").classList.toggle("empty", !off);
+  if(!pre) $("pitch").insertAdjacentHTML("beforeend", `<div class="luwait"><b>예상 라인업 없음</b></div>`);
+  if(!off) $("pitch2").insertAdjacentHTML("beforeend", `<div class="luwait"><span>${k.m}월 ${k.d}일 ${part(k.h)}</span><b class="big">${hm(k)}<small>쯤</small></b><span>공식 라인업이 나와요</span>${window.WEB ? `<em>나오면 여기에 자동으로 채워져요</em>` : OTHER ? `<em>이 팀의 공식 라인업은 공개 사이트에서 볼 수 있어요</em>` : ""}</div>`);
+  $("lu-off").textContent = off ? (off.asOf ? `확정 · ${off.asOf} 발표` : "확정") : "발표 전";
+  $("luseg").querySelector('[data-l="off"]').innerHTML = `공식 <small>${off ? "발표됨" : "발표 전"}</small>`;
+  $("lus-off").classList.toggle("on", !!off); $("luseg").classList.toggle("on", !!off);
+  luShow(off ? "off" : "pre");
+  /* how good was the forecast */
+  const cmp = off && pre ? [ME, nx.opp].map(c => { const a = pre[c].xi.flat(), b = off[c].xi.flat(), add = b.filter(p => !a.some(q => sameP(p, q))), out = a.filter(p => !b.some(q => sameP(p, q)));
+    return `<div><h4>${esc(tname(c))} </h4><strong class="num">${11 - add.length}<small>/11명 적중</small></strong>${add.length ? `<p><b>예상 밖 선발</b><span>${add.map(p => esc(p[0])).join(", ")}</span></p><p><b>선발 제외</b><span>${out.map(p => esc(p[0])).join(", ")}</span></p>` : `<p><span>예상과 똑같이 나왔어요.</span></p>`}</div>`; }).join("") : "";
+  $("lucmp").hidden = !cmp; $("lucmp").innerHTML = cmp && `<h3>예상은 얼마나 맞았을까</h3><div>${cmp}</div>${/<b>예상 밖/.test(cmp) ? `<small>공식 라인업에서 이름이 금색인 선수가 예상 밖 선발이에요.</small>` : ""}`;
+  /* who changes from my club's last starting XI */
+  const last = [...played].reverse().find(f => f.xi?.length >= 11), xiN = L1[ME].xi.flat().map(p => p[0]), st0 = last ? last.xi.slice(0, 11) : [], inn = xiN.filter(n => !st0.includes(n)), gone = st0.filter(n => !xiN.includes(n));
+  const diffOK = last && xiN.length === 11 && inn.length === gone.length;
+  $("lud").hidden = !diffOK || (!off && pre.auto && !inn.length);
+  if(diffOK){
+    const inj = P.injuries?.[ME] || [], whyOff = n => { const r = inj.find(r => r[0] === n || r[0].endsWith(" " + n)); return r?.[2] === "ineligible" ? " <small>(정지)</small>" : r?.[2] === "out" ? " <small>(부상)</small>" : ""; };
+    $("lud").innerHTML = inn.length ? `<h4>${esc(tname(last.opp))}전 선발에서 ${inn.length}명 ${off ? "바뀜" : "바뀔 전망"}</h4><p><b>들어옴</b><span>${inn.map(esc).join(", ")}</span></p><p><b>빠짐</b><span>${gone.map(n => esc(n) + whyOff(n)).join(", ")}</span></p>` : `<h4>${esc(tname(last.opp))}전 선발 그대로${off ? "" : "일 전망"}</h4>`;
+  }
+  const notes = (L, w) => L ? [H, A].filter(c => L[c].bench).map(c => `<div><b>${esc(tname(c))} ${w}</b> · ${esc(L[c].bench)}</div>`).join("") + `<div style="font-size:13px">${esc(L.src || "")}</div>` : "";
+  $("bench").innerHTML = `<details class="fold"><summary>${off ? "교체 명단과 출처" : "예상 근거와 출처"}<i class="chev"></i></summary>${notes(off, "공식")}${notes(pre, "예상")}</details>`;
+}
+function luShow(v){ $("lupair").dataset.v = v; document.querySelectorAll("#luseg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.l === v)); }
+$("luseg").addEventListener("click", e => { const b = e.target.closest("button"); if(b) luShow(b.dataset.l); });
+
+/* official line-ups straight from ESPN, for every club, from 90 minutes before kick-off (public site only) */
+const FORM = {"4-4-2":"1/2563/74811/109","4-3-3":"1/2563/748/10911","4-2-3-1":"1/2563/84/71011/9","4-1-4-1":"1/2563/4/781011/9","4-4-1-1":"1/2563/74811/10/9","4-5-1":"1/2563/7104811/9","4-3-2-1":"1/2563/847/1011/9","4-1-2-1-2":"1/2563/4/711/8/109","4-3-1-2":"1/2563/7411/8/109","4-2-2-2":"1/2563/48/711/109","3-5-2":"1/654/271183/109","3-4-3":"1/654/2783/10911","3-4-2-1":"1/654/2783/1011/9","3-4-1-2":"1/654/2783/9/1011","3-5-1-1":"1/654/271183/10/9","5-3-2":"1/26543/7811/109","5-4-1":"1/26543/781011/9","3-1-4-2":"1/654/11/2783/109","3-3-3-1":"1/654/283/71011/9"};
+function espnXI(r, nm){
+  const st = (r?.roster || []).filter(x => x.starter), form = r?.formation; if(st.length !== 11 || !/^\d(-\d)+$/.test(form || "") || form.split("-").reduce((n, x) => n + +x, 0) !== 10) return null;
+  const ab = x => x.position?.abbreviation || "", want = [1, ...form.split("-").map(Number)], sd = a => ["RB","RM","RW","RWB","RF"].includes(a) ? 0 : ["LB","LM","LW","LWB","LF"].includes(a) ? 4 : a.endsWith("-R") ? 1 : a.endsWith("-L") ? 3 : 2;
+  const at = Object.fromEntries(st.map(x => [+x.formationPlace, x])), F = FORM[form]?.split("/").map((s, i) => i ? s.match(/1[01]|[1-9]/g).map(Number) : [1]);
+  let L = F && F.every((r, i) => r.length === want[i] && r.every(n => at[n])) ? F.map(r => r.map(n => at[n])) : null;
+  if(!L){ const dp = x => { const a = ab(x), b = a.slice(0, 2); return a === "G" ? 0 : a === "RWB" || a === "LWB" || b === "DM" ? 2 : ["CD","RB","LB","SW"].includes(b) ? 1 : ["CM","RM","LM"].includes(b) ? 3 : b === "AM" ? 4 : 5; }, s = [...st].sort((x, y) => dp(x) - dp(y)); let i = 0; L = want.map(n => s.slice(i, i += n)); }
+  const name = x => nm?.[x.athlete.id] || x.athlete.lastName || x.athlete.displayName;
+  return {f: form, xi: L.map(r => [...r].sort((x, y) => sd(ab(x)) - sd(ab(y))).map(x => [name(x), x.jersey || ""])), bench: "교체 명단: " + r.roster.filter(x => !x.starter).map(name).join(", ")};
+}
+function useOfficial(m){
+  const id = CL?.ids?.[ME], R = m?.rosters || [], a = R.find(r => +r.team.id === id), b = R.find(r => +r.team.id !== id), x = espnXI(a, CL?.t[ME]?.nm), y = espnXI(b, CL?.t[nx.opp]?.nm);
+  if(!x || !y) return false;
+  const P = D.preview[nx.opp] = D.preview[nx.opp] || {}, o = {src: "공식 선발 · ESPN 경기 자료", ...(P.official?.asOf ? {asOf: P.official.asOf} : {}), [ME]: x, [nx.opp]: y};
+  if(JSON.stringify(o) === JSON.stringify(P.official)) return true;
+  P.official = o; const v = $("lupair").dataset.v, had = !$("pitch2").classList.contains("empty") && !$("lupair").hidden;
+  pitch(P.lineups, nx.ha === "H" ? ME : nx.opp, nx.ha === "H" ? nx.opp : ME); if(had && v) luShow(v);
+  if(!document.querySelector("#hero .offp")) $("cd")?.insertAdjacentHTML("beforebegin", OFFP);
+  const t = document.querySelector('#pvseg [data-p="lu"]'); if(t){ t.hidden = false; t.textContent = "라인업"; }
+  document.dispatchEvent(new Event("bm-official")); return true;
+}
+if(window.WEB && nx?.ko && !nx.tbc && CL?.ids){
+  const B = "https://site.api.espn.com/apis/site/v2/sports/soccer/all/", ko = Date.parse(nx.ko); let ev = null, got = false, next = 0, busy = false;
+  const look = async () => {
+    const n = Date.now(); if(busy || document.hidden || n < next || n < ko - 54e5 || n > ko + 144e5 || (got && n > ko)) return;
+    busy = true; next = n + (got ? 3e5 : 6e4);
+    try{ const g = async u => { const r = await fetch(u, {credentials: "omit", referrerPolicy: "no-referrer"}); if(!r.ok) throw r.status; return r.json(); };
+      if(!ev){ const s = await g(`${B}scoreboard?dates=${nx.ko.slice(0, 10).replace(/-/g, "")}`); ev = s.events.find(e => Math.abs(Date.parse(e.date) - ko) < 432e5 && e.competitions[0].competitors.some(c => +c.team.id === CL.ids[ME]))?.id; }
+      if(ev && useOfficial(await g(`${B}summary?event=${ev}`))) got = true;
+    }catch(e){} busy = false; };
+  look(); setInterval(look, 15e3); document.addEventListener("visibilitychange", look);
 }
 /* history tab: every league meeting (hist/<my club>.js) plus this season, and hand-checked stories */
 function meets(o){
@@ -1704,7 +1805,7 @@ if(TR && TR[ME]?.length > 1){
 document.addEventListener("click", e => { const j = e.target.closest("[data-jump]"); if(!j) return; if(j.dataset.pv) document.querySelector(`#pvseg [data-p="${j.dataset.pv}"]`)?.click(); const t = $(j.dataset.jump), b = t.id === "issues" ? t.previousElementSibling : t.closest(".card") || t; b.scrollIntoView({block:"start"}); });
 { const N = $("mnav"), B = [...N.querySelectorAll("[data-jump]")]; if(OTHER && !CL){ N.hidden = true; N.removeAttribute("data-tab"); }
   else { let q = 0; addEventListener("scroll", () => { if(q || N.hidden) return; q = requestAnimationFrame(() => { q = 0; let on = B[0]; B.forEach(b => { if($(b.dataset.jump).getBoundingClientRect().top < 260) on = b; }); if(innerHeight + scrollY >= document.documentElement.scrollHeight - 4) on = B[B.length - 1]; if(on.dataset.pv) on = B.find(b => b.dataset.pv === (document.querySelector('#pvseg [data-p="hist"]').getAttribute("aria-pressed") === "true" ? "hist" : "lu")); B.forEach(b => b.setAttribute("aria-pressed", b === on)); }); }, {passive: true}); } }
-document.addEventListener("click", e => { if(e.target.closest("[data-lu]")){ document.querySelector('#pvseg [data-p="lu"]')?.click(); $("pitch").scrollIntoView({block:"center"}); } });
+document.addEventListener("click", e => { if(e.target.closest("[data-lu]")){ document.querySelector('#pvseg [data-p="lu"]')?.click(); $("pvseg").scrollIntoView({block:"start"}); } });
 
 /* big match */
 const BIG6 = ["ARS","CHE","LIV","MCI","MUN","TOT"];
@@ -1930,7 +2031,7 @@ const SHARE = {pred: null};
       const xg = t===H ? l.l : l.m, G = done.filter(g => g[2]===t || g[3]===t), tg = sum(G.map(g => g[2]===t ? g[4] : g[5])), Q = t==="CHE" && CHESQ?.players ? CHESQ : CL?.t[t] ? {md: row[t].p, players: CL.t[t].p.map(p => ({...p, n: p.k}))} : null;
       if(!tg) return [];
       if(Q?.players?.some(p => p.min)){
-        const mean = {FW:.35, MF:.15, DF:.05}, LU = PV?.lineups?.[t] ? {...PV.lineups[t], official: PV.lineups.official} : null, xi = LU?.xi ? new Set(LU.xi.flat().map(p => p[0])) : null, off = LU?.official;
+        const mean = {FW:.35, MF:.15, DF:.05}, LU = PV?.official?.[t] ? {...PV.official[t], official: true} : PV?.lineups?.[t], xi = LU?.xi ? new Set(LU.xi.flat().map(p => p[0])) : null, off = LU?.official;
         const is = (p, a) => a.some(n => n === p.n || n === p.k), gone = inj(t, "out", "ineligible"), dbt = inj(t, "doubt"), sh = [...Q.players].sort((a, b) => (b.sh || 0) - (a.sh || 0));
         return Q.players.filter(p => mean[p.pos] && p.min && !is(p, gone)).map(p => {
           const db = !off && is(p, dbt), st = xi?.has(p.k), av = Math.min(88, p.min / (Q.md || 1)), mins = db || st ? 80 : xi ? 25 : av, r = ((p.g + (p.xg ?? (p.sh || 0) * .11)) / 2 + 4 * mean[p.pos] * Math.min(1.4, tg / G.length / 1.4)) / (p.min / 90 + 4), k = sh.indexOf(p) + 1;
@@ -1982,6 +2083,7 @@ const SHARE = {pred: null};
     $("fz-an").innerHTML = (V.pre && V.post ? `<div class="seg anseg" role="group" aria-label="경기 고르기"><button data-an="pre" aria-pressed="${S==="pre"}">다음 경기</button><button data-an="post" aria-pressed="${S==="post"}">지난 경기 채점</button></div>` : "") +
       (V[S] ? (S==="pre" ? anPre() : anPost()) : `<h2>분석 준비 중</h2><p class="sub">경기 기록이 충분히 모이고 다음 일정이 나오면 열려요.</p>`);
   }
+  document.addEventListener("bm-official", drawAn);  /* likely scorers follow the official eleven */
   $("fz-an").addEventListener("click", e => { const b = e.target.closest("[data-an]"); if(!b) return; S = b.dataset.an; drawAn(); scrollTo(0, 0); $("fz-an").querySelector(`[data-an="${S}"]`).focus({preventScroll: true}); });
 
   /* -- view 2: my prediction, me against the analysis, everyone's predictions -- */
@@ -2127,7 +2229,7 @@ const SHARE = {pred: null};
     g.fillStyle = CA; g.fillRect(0, 0, W, 12);
     T_("MATCHDAY", M, 112, 58, 700, "#fff", "left", NF); T_(kind === "next" ? compL(f) : `${compL(f)} 결과`, W - M, 108, 38, 500, "#fff", "right"); line(148);
     for(const [c, x, lab] of [[Hc, 290, "홈"], [Ac, 790, "원정"]]){
-      const own = !HAVE.has(c), im = await img(own ? badge(c, c === "CHE" && inAway(f)) : `crests/${c}.png`), S = own ? 380 : 250;
+      const own = !HAVE.has(c), im = await img(own ? badge(c, inAway(c, f)) : `crests/${c}.png`), S = own ? 380 : 250;
       if(!own){ g.fillStyle = "#fff"; g.beginPath(); g.arc(x, 390, 175, 0, 7); g.fill(); }
       if(im){ const r = Math.min(S / im.width, S / im.height); g.drawImage(im, x - im.width * r / 2, 390 - im.height * r / 2, im.width * r, im.height * r); }
       T_(tname(c), x, 655, 66, 700); T_(lab, x, 706, 34, 500, "#ffffffc9"); }
@@ -2235,7 +2337,7 @@ const SHARE = {pred: null};
     const p = D.preview[nx?.opp];
     if(!p?.issues) $("issues").hidden = $("issues").previousElementSibling.hidden = true;
     if(!p?.injuries){ $("inj").closest(".card").hidden = true; document.querySelector(".pv").classList.add("solo"); }
-    if(!p?.lineups) document.querySelector('#pvseg [data-p="lu"]').hidden = true;
+    if(!p?.lineups && !p?.official) document.querySelector('#pvseg [data-p="lu"]').hidden = true;
     if(!CL){ document.querySelector('[data-tab-btn="last"] span').textContent = "지난 경기"; document.querySelector("#preview .wrap").insertAdjacentHTML("beforeend", `<p class="note">부상·예상 라인업·선수 기록을 지금 불러오지 못했어요.</p>`); }
   }
   if(BM.ask) open("fav");
@@ -2243,7 +2345,7 @@ const SHARE = {pred: null};
 
 /* ===== preview sub-tabs (lineup / h2h / history) ===== */
 {
-  const hasLU = !$("pitch").hidden;
+  const hasLU = !$("lupair").hidden;
   const pv = p => {
     document.querySelectorAll("#pvseg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.p === p));
     document.querySelectorAll(".pp").forEach(x => x.hidden = x.dataset.pp !== p);
