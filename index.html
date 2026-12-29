@@ -939,6 +939,7 @@ h2+.sub{margin-bottom:0}.ot4{font-size:15px;font-weight:500;color:var(--mute);ma
 .tm-o{border:0;background:none;color:var(--acc);font:inherit;font-weight:700;min-height:44px;padding:0 4px;margin:-12px 0;cursor:pointer}.tmsg.hid p{opacity:.55}.tm-h{flex-wrap:wrap}.tm-h>*{white-space:nowrap}
 #ac-nick{width:100%;font-size:16px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}#ac-no{width:100%;min-height:44px;border:0;background:none;color:var(--mute);font:inherit;cursor:pointer}
 .fz-save.bye{background:#c21f39}
+#snd{padding-top:0;padding-bottom:28px}.snd{display:flex;align-items:center;justify-content:space-between;gap:14px;border-top:2px solid var(--rule);padding-top:16px;word-break:keep-all}.snd>div{min-width:0}.snd b{font-size:17px}.snd p{margin:2px 0 0;font-size:14px;color:var(--mute);overflow-wrap:anywhere}.snd button{flex:none;min-height:44px;padding:0 16px;border:0;border-radius:6px;background:var(--blue);color:#fff;font:inherit;font-size:15px;font-weight:700;cursor:pointer}
 </style>
 <script>
 /* which club is this page for? favourite = localStorage bm-team, a passing look at another club = sessionStorage bm-peek, shared link = ?team=XXX */
@@ -1131,6 +1132,7 @@ h2+.sub{margin-bottom:0}.ot4{font-size:15px;font-weight:500;color:var(--mute);ma
     <p class="note" id="tf-note"></p>
   </div>
 </section>
+<section class="band" data-tab="match" id="snd"><div class="wrap"><div class="snd"><div><b id="snd-h"></b><p id="snd-p" role="status"></p></div><button id="snd-b">링크 보내기</button></div></div></section>
 </main>
 
 <footer class="band">
@@ -2641,5 +2643,13 @@ document.addEventListener("click", e => {
 $("pcred").innerHTML = Object.values(ST).map(s => `<a href="${esc(s.src)}">${esc(s.name)}</a> ${esc(s.by)} (${esc(s.lic)})`).join(" · ");
 }
 </script>
+<script>{
+  const $ = i => document.getElementById(i), n = {"ARS":"아스널","AVL":"아스톤 빌라","BOU":"본머스","BRE":"브렌트퍼드","BHA":"브라이튼","CHE":"첼시","COV":"코번트리","CRY":"팰리스","EVE":"에버턴","FUL":"풀럼","HUL":"헐 시티","IPS":"입스위치","LEE":"리즈","LIV":"리버풀","MCI":"맨시티","MUN":"맨유","NEW":"뉴캐슬","NFO":"노팅엄","SUN":"선덜랜드","TOT":"토트넘"}[BM.me], url = "https://bluematchday-kr.github.io/blue-matchday/" + BM.me.toLowerCase() + "/";
+  $("snd-h").textContent = `다른 ${n} 팬에게 알려주기`; $("snd-p").textContent = `누르면 ${n} 화면이 바로 열려요`;
+  $("snd-b").addEventListener("click", async () => {
+    if(navigator.share && matchMedia("(pointer:coarse)").matches){ try{ await navigator.share({title: `${n} 매치데이`, url}); return; }catch(e){ if(e.name === "AbortError") return; } }
+    try{ await navigator.clipboard.writeText(url); $("snd-p").textContent = "링크를 복사했어요. 붙여 넣어 보내세요."; }catch(e){ $("snd-p").textContent = url; }
+  });
+}</script>
 </body>
 </html>
